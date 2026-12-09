@@ -34,6 +34,9 @@ const firstSentence = (text: string, max = 220) => {
 };
 
 const loadPortfolio = async (): Promise<Portfolio> => {
+  if (process.env.NODE_ENV !== "production") {
+    return portfolioData;
+  }
   try {
     const fromRedis = await withTimeout(getHomepageFromRedis(), 500);
     if (fromRedis) return fromRedis as Portfolio;

@@ -107,6 +107,10 @@ class RedisPool {
       commandsQueueMaxLength: 100,
       disableOfflineQueue: true,
       readonly: false,
+      socket: {
+        connectTimeout: 5000,
+        reconnectStrategy: false,
+      },
     });
 
     client.on("error", async (err) => {
