@@ -19,7 +19,12 @@ export const PROJECT_EXTRAS: Record<string, ProjectExtras> = {
     siteUrl: "https://zaaber.com/",
     role: "Solo founder & engineer",
     years: "2026 — present",
-    carousel: [],
+    carousel: [
+      { src: `${S3}/zaaber/carousel/zaaber-01.webp`, alt: "Zaaber screenshot" },
+      { src: `${S3}/zaaber/carousel/zaaber-02.webp`, alt: "Zaaber screenshot" },
+      { src: `${S3}/zaaber/carousel/zaaber-03.webp`, alt: "Zaaber screenshot" },
+      { src: `${S3}/zaaber/carousel/zaaber-04.webp`, alt: "Zaaber screenshot" },
+    ],
   },
   knokr: {
     siteUrl: "https://knokr.com/",
