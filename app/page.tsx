@@ -62,24 +62,43 @@ export default async function Home() {
   ];
 
   const knokr = findProject("Knokr");
-  const featured: FeaturedProject = {
-    title: "Knokr",
-    url: knokr?.url ?? "/projects/knokr",
-    dates: "2024 — present",
-    live: true,
-    description:
-      "Music-industry discovery and social platform. 60,000+ artists, 1,500+ festivals, 1,000+ venues, and 25,000+ events in one searchable surface.",
-    tags: ["next.js", "postgres", "pgvector", "bullmq", "fastapi"],
-    image: knokr?.image,
-    stats: [
-      { value: "60,000", accent: "+", label: "artists" },
-      { value: "1,500", accent: "+", label: "festivals" },
-      { value: "3.3", accent: "M", label: "graph edges" },
-      { value: "2,800", accent: "~", label: "tests" },
-    ],
-  };
+  const zaaber = findProject("Zaaber");
+  const featured: FeaturedProject[] = [
+    {
+      title: "Knokr",
+      url: knokr?.url ?? "/projects/knokr",
+      dates: "2024 — present",
+      live: true,
+      description:
+        "Music-industry discovery and social platform. 60,000+ artists, 1,500+ festivals, 1,000+ venues, and 25,000+ events in one searchable surface.",
+      tags: ["next.js", "postgres", "pgvector", "bullmq", "fastapi"],
+      image: knokr?.image,
+      stats: [
+        { value: "60,000", accent: "+", label: "artists" },
+        { value: "1,500", accent: "+", label: "festivals" },
+        { value: "3.3", accent: "M", label: "graph edges" },
+        { value: "2,800", accent: "~", label: "tests" },
+      ],
+    },
+    {
+      title: "Zaaber",
+      url: zaaber?.url ?? "/projects/zaaber",
+      dates: "2026 — present",
+      live: true,
+      description:
+        "Geography learning platform for schools. Pupils learn the world by finding places on a blank map — pressing, dragging, pinning, flagging. No multiple choice, no engagement mechanics, encrypted pupil names.",
+      tags: ["next.js", "typescript", "postgres", "d3-geo", "heroui"],
+      image: zaaber?.image,
+      stats: [
+        { value: "600", accent: "+", label: "quiz sets" },
+        { value: "22", label: "languages" },
+        { value: "4,100", label: "tests" },
+        { value: "195", accent: "k", label: "lines TS" },
+      ],
+    },
+  ];
 
-  const activeTitles = ["Zaaber", "Knokr Base", "Knokr Experiments"];
+  const activeTitles = ["Hold'em Odds Trainer", "Knokr Base", "Knokr Experiments"];
   const active: WorkProject[] = activeTitles
     .map((t) => findProject(t))
     .filter(Boolean)

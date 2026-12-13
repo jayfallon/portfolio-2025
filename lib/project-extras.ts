@@ -15,6 +15,12 @@ const cf = (dir: string, prefix: string, n: number, alt: string) =>
   }));
 
 export const PROJECT_EXTRAS: Record<string, ProjectExtras> = {
+  "holdem-odds-trainer": {
+    siteUrl: "https://hold-em.knokr.com/",
+    role: "Solo designer & engineer",
+    years: "2026 — present",
+    carousel: [],
+  },
   zaaber: {
     siteUrl: "https://zaaber.com/",
     role: "Solo founder & engineer",

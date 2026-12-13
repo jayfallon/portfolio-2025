@@ -45,14 +45,18 @@ export default function Work({
   inactive,
   pastClient,
 }: {
-  featured: FeaturedProject;
+  featured: FeaturedProject[];
   active: WorkProject[];
   inDevelopment: WorkProject[];
   inactive: InactiveProject[];
   pastClient: PastProject[];
 }) {
   const total =
-    1 + active.length + inDevelopment.length + inactive.length + pastClient.length;
+    featured.length +
+    active.length +
+    inDevelopment.length +
+    inactive.length +
+    pastClient.length;
 
   return (
     <Section id="work">
@@ -61,19 +65,24 @@ export default function Work({
       <div className="mb-4">
         <StatusDot
           status="active"
-          label={`active · ${1 + active.length}`}
+          label={`active · ${featured.length + active.length}`}
           className="mb-4"
         />
-        <ProjectCardFeatured
-          title={featured.title}
-          url={featured.url}
-          dates={featured.dates}
-          live={featured.live}
-          description={featured.description}
-          tags={featured.tags}
-          image={featured.image}
-          stats={featured.stats}
-        />
+        <div className="flex flex-col gap-4">
+          {featured.map((p) => (
+            <ProjectCardFeatured
+              key={p.title}
+              title={p.title}
+              url={p.url}
+              dates={p.dates}
+              live={p.live}
+              description={p.description}
+              tags={p.tags}
+              image={p.image}
+              stats={p.stats}
+            />
+          ))}
+        </div>
         {active.length > 0 ? (
           <div className="mt-4 grid gap-4 [grid-template-columns:repeat(auto-fit,minmax(300px,1fr))]">
             {active.map((p) => (

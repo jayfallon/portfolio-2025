@@ -180,6 +180,24 @@
       "title": "Projects",
       "items": [
         {
+          "title": "Hold'em Odds Trainer",
+          "category": "Active",
+          "url": "/projects/holdem-odds-trainer",
+          "image": {
+            "src": "https://jf-portfolio-2025.s3.us-east-1.amazonaws.com/holdem-odds-trainer/holdem-odds-trainer-01-sm.webp",
+            "alt": "Hold'em Odds Trainer platform"
+          },
+          "description": "Hold'em Odds Trainer is a web app that teaches the maths behind every call in Texas Hold'em. You sit at a table of up to seven players, the action comes round to you, and you decide whether to fold or call. Before you click, you count your outs, turn them into a chance of winning, and work out the equity the price of the call demands. The app grades each step against an exact calculation and shows which cards helped you and why. Four levels take a first-time learner from guided, step-by-step lessons with every card face-up to timed, multiway hands where opponents' cards stay hidden, as in a real game.",
+          "technologies": [
+            "Next.js",
+            "React",
+            "TypeScript",
+            "CSS",
+            "tsx",
+            "Railway"
+          ]
+        },
+        {
           "title": "Zaaber",
           "category": "Active",
           "url": "/projects/zaaber",
