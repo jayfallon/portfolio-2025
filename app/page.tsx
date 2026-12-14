@@ -1,5 +1,3 @@
-export const dynamic = "force-dynamic";
-
 import Header from "@/components/design/Header";
 import Footer from "@/components/design/Footer";
 import Hero from "@/components/design/Hero";
@@ -14,16 +12,7 @@ import Experience, {
 } from "@/components/design/Experience";
 import AboutPanel from "@/components/design/AboutPanel";
 import EducationGrid from "@/components/design/EducationGrid";
-import { getHomepageFromRedis } from "@/app/actions/get-homepage-from-redis";
 import portfolioData from "@/data/portfolio.json";
-
-type Portfolio = typeof portfolioData;
-
-const withTimeout = <T,>(p: Promise<T>, ms: number): Promise<T | null> =>
-  Promise.race<T | null>([
-    p.catch(() => null),
-    new Promise<null>((resolve) => setTimeout(() => resolve(null), ms)),
-  ]);
 
 const firstSentence = (text: string, max = 220) => {
   const trimmed = text.trim();
@@ -33,21 +22,8 @@ const firstSentence = (text: string, max = 220) => {
   return slice.length < trimmed.length ? slice.replace(/[,;:\s]*$/, "") + "." : slice;
 };
 
-const loadPortfolio = async (): Promise<Portfolio> => {
-  if (process.env.NODE_ENV !== "production") {
-    return portfolioData;
-  }
-  try {
-    const fromRedis = await withTimeout(getHomepageFromRedis(), 500);
-    if (fromRedis) return fromRedis as Portfolio;
-  } catch {
-    // fallthrough to JSON
-  }
-  return portfolioData;
-};
-
-export default async function Home() {
-  const data = await loadPortfolio();
+export default function Home() {
+  const data = portfolioData;
   const { personalInfo, sections } = data;
   const socials = personalInfo.socialLinks;
 
