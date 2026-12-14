@@ -58,6 +58,7 @@ export default function FlightMap() {
     });
 
     let cancelled = false;
+    let cleanup: (() => void) | null = null;
 
     (async () => {
       const world = (await fetch(WORLD_ATLAS).then((r) => r.json())) as Topology;
@@ -79,6 +80,7 @@ export default function FlightMap() {
         // eslint-disable-next-line @typescript-eslint/no-explicit-any
         .attr("d", path(feature(world, world.objects.land as any) as any) ?? "");
 
+      let playing = false;
       const ll = (c: string): [number, number] => [airports[c].lon, airports[c].lat];
       const geom = (f: Flight) => ({
         type: "LineString" as const,
@@ -103,6 +105,14 @@ export default function FlightMap() {
         .attr("d", (f) => path(geom(f) as any) ?? "");
 
       const gAp = svg.append("g");
+      const plane = svg
+        .append("text")
+        .attr("class", "fm-plane")
+        .attr("text-anchor", "middle")
+        .attr("dominant-baseline", "central")
+        .attr("font-size", 18)
+        .text("✈")
+        .style("display", "none");
       const codes = Object.keys(airports);
       const apDots = gAp
         .selectAll<SVGCircleElement, string>("circle")
@@ -194,19 +204,11 @@ export default function FlightMap() {
 
       const tb = root.querySelector("#fm-table tbody") as HTMLTableSectionElement;
       tb.innerHTML = "";
-      trips.forEach((t) => {
+      flights.forEach((f) => {
         tb.insertAdjacentHTML(
           "beforeend",
-          `<tr class="fm-trip-row"><td colspan="2">${t.label} <span style="font-weight:400;color:var(--text-3)">${whenText(t)}</span></td><td class="fm-n">${fmt(t.miles)}</td></tr>`,
+          `<tr><td>${f.seq}</td><td>${[f.from, ...(f.via || []), f.to].join(" → ")}</td><td class="fm-n">${fmt(f.miles)}</td></tr>`,
         );
-        flights
-          .filter((f) => f.trip === t.id)
-          .forEach((f) =>
-            tb.insertAdjacentHTML(
-              "beforeend",
-              `<tr><td>${f.seq}</td><td>${[f.from, ...(f.via || []), f.to].join(" → ")}</td><td class="fm-n">${fmt(f.miles)}</td></tr>`,
-            ),
-          );
       });
 
       $("fm-sub").textContent = `${fmt(meta.total_flights)} flights since 2001. Hover a route for details; drag the timeline to replay them in order.`;
@@ -220,10 +222,15 @@ export default function FlightMap() {
         const cur = flights[n - 1];
         const trip = tripById[cur.trip];
         const showAll = n === flights.length;
+        const onlyCurrent = playing && !showAll;
         arcs
-          .style("display", (f) => (f.seq <= n ? null : "none"))
-          .classed("fm-current", (f) => !showAll && f.trip === trip.id && f.seq <= n);
-        hits.style("display", (f) => (f.seq <= n ? null : "none"));
+          .style("display", (f) =>
+            onlyCurrent ? (f.seq === n ? null : "none") : f.seq <= n ? null : "none",
+          )
+          .classed("fm-current", (f) => !showAll && f.seq === n);
+        hits.style("display", (f) =>
+          onlyCurrent ? (f.seq === n ? null : "none") : f.seq <= n ? null : "none",
+        );
         gArcs.selectAll("path.fm-current").raise();
 
         const seen = new Set<string>();
@@ -240,13 +247,18 @@ export default function FlightMap() {
         );
         apLabels.style("display", (c) => (!showAll && tripCodes.has(c) ? null : "none"));
 
+        const tripCount = trips.indexOf(trip) + 1;
+        const countryCount = new Set(Array.from(seen).map((c) => airports[c].country)).size;
         $("fm-flights").textContent = fmt(n);
         $("fm-miles").textContent = fmt(miles);
-        $("fm-trips").textContent = fmt(trips.indexOf(trip) + 1);
+        $("fm-trips").textContent = fmt(tripCount);
         $("fm-airports").textContent = fmt(seen.size);
-        $("fm-countries").textContent = String(
-          new Set(Array.from(seen).map((c) => airports[c].country)).size,
-        );
+        $("fm-countries").textContent = String(countryCount);
+        $("fm-flights-label").textContent = n === 1 ? "Flight" : "Flights";
+        $("fm-miles-label").textContent = miles === 1 ? "Mile" : "Miles";
+        $("fm-trips-label").textContent = tripCount === 1 ? "Trip" : "Trips";
+        $("fm-airports-label").textContent = seen.size === 1 ? "Airport" : "Airports";
+        $("fm-countries-label").textContent = countryCount === 1 ? "Country" : "Countries";
         $("fm-trip").textContent = showAll ? "All flights" : trip.label;
         $("fm-when").textContent = showAll ? "" : whenText(trip);
         trips.forEach((t) => {
@@ -255,23 +267,82 @@ export default function FlightMap() {
         });
       }
 
-      range.oninput = () => set(+range.value);
+      const playBtn = $("fm-play") as HTMLButtonElement;
+      const FLIGHT_MS = 900;
+      let rafId: number | null = null;
+      const stopPlay = () => {
+        playing = false;
+        if (rafId != null) cancelAnimationFrame(rafId);
+        rafId = null;
+        plane.style("display", "none");
+        playBtn.textContent = "▸ Play";
+        playBtn.setAttribute("aria-label", "Play animation");
+      };
+      const animateFlight = (n: number) => {
+        if (!playing) return;
+        if (n > flights.length) {
+          stopPlay();
+          return;
+        }
+        const f = flights[n - 1];
+        set(n);
+        const arcNode = arcs.filter((d) => d === f).node() as SVGPathElement | null;
+        if (!arcNode) {
+          animateFlight(n + 1);
+          return;
+        }
+        const total = arcNode.getTotalLength();
+        plane.style("display", null).raise();
+        const start = performance.now();
+        const step = (now: number) => {
+          if (!playing) return;
+          const t = Math.min(1, (now - start) / FLIGHT_MS);
+          const here = arcNode.getPointAtLength(t * total);
+          const next = arcNode.getPointAtLength(Math.min(total, t * total + 1));
+          const angle = (Math.atan2(next.y - here.y, next.x - here.x) * 180) / Math.PI;
+          plane.attr("transform", `translate(${here.x},${here.y}) rotate(${angle})`);
+          if (t < 1) rafId = requestAnimationFrame(step);
+          else animateFlight(n + 1);
+        };
+        rafId = requestAnimationFrame(step);
+      };
+      const startPlay = () => {
+        playing = true;
+        playBtn.textContent = "❚❚ Pause";
+        playBtn.setAttribute("aria-label", "Pause animation");
+        const from = +range.value >= flights.length ? 1 : +range.value + 1;
+        animateFlight(from);
+      };
+
+      range.oninput = () => {
+        stopPlay();
+        set(+range.value);
+      };
       const curTrip = () => tripById[flights[+range.value - 1].trip];
       ($("fm-prev") as HTMLButtonElement).onclick = () => {
+        stopPlay();
         const i = trips.indexOf(curTrip());
         set(i > 0 ? trips[i - 1].last! : 1);
       };
       ($("fm-next") as HTMLButtonElement).onclick = () => {
+        stopPlay();
         const t = curTrip();
         set(+range.value === t.last ? (trips[trips.indexOf(t) + 1] || t).last! : t.last!);
       };
-      ($("fm-all") as HTMLButtonElement).onclick = () => set(flights.length);
+      ($("fm-all") as HTMLButtonElement).onclick = () => {
+        stopPlay();
+        set(flights.length);
+      };
+      playBtn.onclick = () => (playing ? stopPlay() : startPlay());
 
       set(flights.length);
+
+      cleanup = stopPlay;
     })();
 
     return () => {
       cancelled = true;
+      cleanup?.();
     };
   }, []);
 
@@ -284,23 +355,23 @@ export default function FlightMap() {
       <div className="fm-stats">
         <div className="fm-stat">
           <b id="fm-flights">–</b>
-          <span>Flights</span>
+          <span id="fm-flights-label">Flights</span>
         </div>
         <div className="fm-stat">
           <b id="fm-miles">–</b>
-          <span>Miles</span>
+          <span id="fm-miles-label">Miles</span>
         </div>
         <div className="fm-stat">
           <b id="fm-trips">–</b>
-          <span>Trips</span>
+          <span id="fm-trips-label">Trips</span>
         </div>
         <div className="fm-stat">
           <b id="fm-airports">–</b>
-          <span>Airports</span>
+          <span id="fm-airports-label">Airports</span>
         </div>
         <div className="fm-stat">
           <b id="fm-countries">–</b>
-          <span>Countries</span>
+          <span id="fm-countries-label">Countries</span>
         </div>
       </div>
 
@@ -314,6 +385,9 @@ export default function FlightMap() {
           <span className="fm-trip-label" id="fm-trip" /> <span className="fm-when" id="fm-when" />
         </div>
         <div className="fm-controls">
+          <button id="fm-play" aria-label="Play animation">
+            ▸ Play
+          </button>
           <button id="fm-prev" aria-label="Previous trip">
             ‹ Prev
           </button>

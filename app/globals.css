@@ -145,9 +145,13 @@ body {
   display: block;
 }
 .fm .fm-land {
-  fill: var(--surface-2);
-  stroke: var(--bg);
+  fill: #050607;
+  stroke: #000;
   stroke-width: 0.5;
+}
+[data-theme="light"] .fm .fm-land {
+  fill: #c8c4b8;
+  stroke: var(--bg);
 }
 .fm .fm-arc {
   fill: none;
@@ -320,8 +324,10 @@ body {
   text-align: right;
   font-family: var(--font-mono);
 }
-.fm .fm-table tr.fm-trip-row td {
-  font-weight: 600;
-  padding-top: 12px;
-  color: var(--text);
+.fm .fm-plane {
+  fill: var(--accent);
+  stroke: var(--bg);
+  stroke-width: 1.5;
+  paint-order: stroke;
+  pointer-events: none;
 }
