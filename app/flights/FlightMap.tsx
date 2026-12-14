@@ -1,0 +1,345 @@
+"use client";
+
+import { useEffect, useRef } from "react";
+import * as d3 from "d3";
+import { feature } from "topojson-client";
+import type { Topology } from "topojson-specification";
+import flightsData from "./flights.json";
+
+type Airport = { name: string; city: string; country: string; lat: number; lon: number };
+type Trip = {
+  id: string;
+  label: string;
+  flights: number;
+  miles: number;
+  start?: string;
+  end?: string;
+  era?: string;
+  first?: number;
+  last?: number;
+  el?: HTMLDivElement;
+};
+type Flight = {
+  seq: number;
+  trip: string;
+  from: string;
+  to: string;
+  via?: string[];
+  miles: number;
+};
+type Meta = { total_flights: number };
+type Data = {
+  airports: Record<string, Airport>;
+  trips: Trip[];
+  flights: Flight[];
+  meta: Meta;
+};
+
+const WORLD_ATLAS = "https://cdn.jsdelivr.net/npm/world-atlas@2/land-110m.json";
+const MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+
+export default function FlightMap() {
+  const rootRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    const root = rootRef.current;
+    if (!root) return;
+    const $ = (id: string) => root.querySelector(`#${id}`) as HTMLElement;
+    const fmt = d3.format(",");
+    const data = flightsData as unknown as Data;
+    const { airports, trips, flights, meta } = data;
+
+    const tripById: Record<string, Trip> = Object.fromEntries(trips.map((t) => [t.id, t]));
+    let k = 0;
+    trips.forEach((t) => {
+      t.first = k + 1;
+      k += t.flights;
+      t.last = k;
+    });
+
+    let cancelled = false;
+
+    (async () => {
+      const world = (await fetch(WORLD_ATLAS).then((r) => r.json())) as Topology;
+      if (cancelled) return;
+
+      const W = 960;
+      const proj = d3
+        .geoNaturalEarth1()
+        .rotate([-30, 0])
+        .fitWidth(W, { type: "Sphere" });
+      const [, yBottom] = proj([-30, -55]) as [number, number];
+      const H = Math.round(yBottom);
+      const path = d3.geoPath(proj);
+      const svg = d3.select(root.querySelector("#fm-svg") as SVGSVGElement).attr("viewBox", `0 0 ${W} ${H}`);
+      svg.selectAll("*").remove();
+      svg
+        .append("path")
+        .attr("class", "fm-land")
+        // eslint-disable-next-line @typescript-eslint/no-explicit-any
+        .attr("d", path(feature(world, world.objects.land as any) as any) ?? "");
+
+      const ll = (c: string): [number, number] => [airports[c].lon, airports[c].lat];
+      const geom = (f: Flight) => ({
+        type: "LineString" as const,
+        coordinates: [f.from, ...(f.via || []), f.to].map(ll),
+      });
+
+      const gArcs = svg.append("g");
+      const arcs = gArcs
+        .selectAll<SVGPathElement, Flight>("path.fm-arc")
+        .data(flights)
+        .join("path")
+        .attr("class", "fm-arc")
+        // eslint-disable-next-line @typescript-eslint/no-explicit-any
+        .attr("d", (f) => path(geom(f) as any) ?? "");
+      const hits = svg
+        .append("g")
+        .selectAll<SVGPathElement, Flight>("path.fm-hit")
+        .data(flights)
+        .join("path")
+        .attr("class", "fm-hit")
+        // eslint-disable-next-line @typescript-eslint/no-explicit-any
+        .attr("d", (f) => path(geom(f) as any) ?? "");
+
+      const gAp = svg.append("g");
+      const codes = Object.keys(airports);
+      const apDots = gAp
+        .selectAll<SVGCircleElement, string>("circle")
+        .data(codes)
+        .join("circle")
+        .attr("class", "fm-ap")
+        .attr("r", 3)
+        .attr("transform", (c) => `translate(${proj(ll(c))})`);
+      const apLabels = gAp
+        .selectAll<SVGTextElement, string>("text")
+        .data(codes)
+        .join("text")
+        .attr("class", "fm-ap-label")
+        .attr("transform", (c) => {
+          const [x, y] = proj(ll(c)) as [number, number];
+          return `translate(${x + 5},${y - 4})`;
+        })
+        .text((c) => c);
+
+      const tip = $("fm-tip") as HTMLElement;
+      const wrap = root.querySelector(".fm-map-wrap") as HTMLElement;
+      const place = (c: string) => `${airports[c].city}, ${airports[c].country}`;
+
+      hits
+        .on("mousemove", (ev, f) => {
+          const t = tripById[f.trip];
+          tip.innerHTML = `<b>${[f.from, ...(f.via || []), f.to].join(" → ")}</b> · ${fmt(f.miles)} mi<br>
+            <span class="fm-muted">${place(f.from)} to ${place(f.to)}</span><br>
+            <span class="fm-muted">Flight ${f.seq} · ${t.label}${t.start ? " · " + whenText(t) : ""}</span>`;
+          tip.style.display = "block";
+          const r = wrap.getBoundingClientRect();
+          let x = ev.clientX - r.left + 14;
+          const y = ev.clientY - r.top + 14;
+          if (x + tip.offsetWidth > r.width) x = ev.clientX - r.left - tip.offsetWidth - 14;
+          tip.style.left = x + "px";
+          tip.style.top = y + "px";
+          arcs.classed("fm-hover", (d) => d === f);
+        })
+        .on("mouseleave", () => {
+          tip.style.display = "none";
+          arcs.classed("fm-hover", false);
+        });
+
+      function fmtDate(s: string) {
+        const [y, m, d] = s.split("-");
+        return d ? `${MONTHS[+m - 1]} ${+d}, ${y}` : m ? `${MONTHS[+m - 1]} ${y}` : y;
+      }
+      function whenText(t: Trip): string {
+        if (t.start && t.end) return `${fmtDate(t.start)} – ${fmtDate(t.end)}`;
+        if (t.start) return fmtDate(t.start);
+        if (t.era === "pre-2015") return t.end ? `ended ${fmtDate(t.end)}` : "2001–2015";
+        const i = trips.indexOf(t);
+        const prev = trips[i - 1];
+        const next = trips[i + 1];
+        const prevYear = (prev?.end || prev?.start || "").slice(0, 4);
+        const nextYear = (next?.start || "").slice(0, 4);
+        return `between ${prevYear} and ${nextYear}`;
+      }
+
+      const strip = $("fm-strip");
+      strip.innerHTML = "";
+      trips.forEach((t) => {
+        const s = document.createElement("div");
+        s.className = "fm-seg";
+        s.style.flexGrow = String(t.flights);
+        s.title = `${t.label} (${t.flights} flights)`;
+        s.onclick = () => set(t.last!);
+        strip.appendChild(s);
+        t.el = s;
+      });
+
+      const axis = $("fm-axis");
+      axis.innerHTML = "";
+      let lastLabel: string | null = null;
+      let lastPct = -99;
+      trips.forEach((t) => {
+        const label = t.start ? t.start.slice(0, 4) : t.era === "pre-2015" ? "2001–15" : null;
+        if (!label || label === lastLabel) return;
+        lastLabel = label;
+        const pct = ((t.first! - 1) / flights.length) * 100;
+        if (pct - lastPct < 4) return;
+        lastPct = pct;
+        const sp = document.createElement("span");
+        sp.style.left = pct + "%";
+        sp.textContent = label;
+        if (pct < 3) sp.style.transform = "none";
+        axis.appendChild(sp);
+      });
+
+      const tb = root.querySelector("#fm-table tbody") as HTMLTableSectionElement;
+      tb.innerHTML = "";
+      trips.forEach((t) => {
+        tb.insertAdjacentHTML(
+          "beforeend",
+          `<tr class="fm-trip-row"><td colspan="2">${t.label} <span style="font-weight:400;color:var(--text-3)">${whenText(t)}</span></td><td class="fm-n">${fmt(t.miles)}</td></tr>`,
+        );
+        flights
+          .filter((f) => f.trip === t.id)
+          .forEach((f) =>
+            tb.insertAdjacentHTML(
+              "beforeend",
+              `<tr><td>${f.seq}</td><td>${[f.from, ...(f.via || []), f.to].join(" → ")}</td><td class="fm-n">${fmt(f.miles)}</td></tr>`,
+            ),
+          );
+      });
+
+      $("fm-sub").textContent = `${fmt(meta.total_flights)} flights since 2001. Hover a route for details; drag the timeline to replay them in order.`;
+
+      const range = $("fm-range") as HTMLInputElement;
+      range.max = String(flights.length);
+
+      function set(n: number) {
+        n = Math.max(1, Math.min(flights.length, n));
+        range.value = String(n);
+        const cur = flights[n - 1];
+        const trip = tripById[cur.trip];
+        const showAll = n === flights.length;
+        arcs
+          .style("display", (f) => (f.seq <= n ? null : "none"))
+          .classed("fm-current", (f) => !showAll && f.trip === trip.id && f.seq <= n);
+        hits.style("display", (f) => (f.seq <= n ? null : "none"));
+        gArcs.selectAll("path.fm-current").raise();
+
+        const seen = new Set<string>();
+        let miles = 0;
+        flights.slice(0, n).forEach((f) => {
+          miles += f.miles;
+          [f.from, ...(f.via || []), f.to].forEach((c) => seen.add(c));
+        });
+        apDots.style("display", (c) => (seen.has(c) ? null : "none"));
+        const tripCodes = new Set(
+          flights
+            .filter((f) => f.trip === trip.id && f.seq <= n)
+            .flatMap((f) => [f.from, ...(f.via || []), f.to]),
+        );
+        apLabels.style("display", (c) => (!showAll && tripCodes.has(c) ? null : "none"));
+
+        $("fm-flights").textContent = fmt(n);
+        $("fm-miles").textContent = fmt(miles);
+        $("fm-trips").textContent = fmt(trips.indexOf(trip) + 1);
+        $("fm-airports").textContent = fmt(seen.size);
+        $("fm-countries").textContent = String(
+          new Set(Array.from(seen).map((c) => airports[c].country)).size,
+        );
+        $("fm-trip").textContent = showAll ? "All flights" : trip.label;
+        $("fm-when").textContent = showAll ? "" : whenText(trip);
+        trips.forEach((t) => {
+          t.el?.classList.toggle("fm-active", !showAll && t === trip);
+          t.el?.classList.toggle("fm-done", (t.last ?? 0) <= n);
+        });
+      }
+
+      range.oninput = () => set(+range.value);
+      const curTrip = () => tripById[flights[+range.value - 1].trip];
+      ($("fm-prev") as HTMLButtonElement).onclick = () => {
+        const i = trips.indexOf(curTrip());
+        set(i > 0 ? trips[i - 1].last! : 1);
+      };
+      ($("fm-next") as HTMLButtonElement).onclick = () => {
+        const t = curTrip();
+        set(+range.value === t.last ? (trips[trips.indexOf(t) + 1] || t).last! : t.last!);
+      };
+      ($("fm-all") as HTMLButtonElement).onclick = () => set(flights.length);
+
+      set(flights.length);
+    })();
+
+    return () => {
+      cancelled = true;
+    };
+  }, []);
+
+  return (
+    <div ref={rootRef} className="fm" id="flight-map">
+      <p className="fm-sub" id="fm-sub">
+        Loading…
+      </p>
+
+      <div className="fm-stats">
+        <div className="fm-stat">
+          <b id="fm-flights">–</b>
+          <span>Flights</span>
+        </div>
+        <div className="fm-stat">
+          <b id="fm-miles">–</b>
+          <span>Miles</span>
+        </div>
+        <div className="fm-stat">
+          <b id="fm-trips">–</b>
+          <span>Trips</span>
+        </div>
+        <div className="fm-stat">
+          <b id="fm-airports">–</b>
+          <span>Airports</span>
+        </div>
+        <div className="fm-stat">
+          <b id="fm-countries">–</b>
+          <span>Countries</span>
+        </div>
+      </div>
+
+      <div className="fm-map-wrap">
+        <svg className="fm-map" id="fm-svg" role="img" aria-label="World map of flight routes" />
+        <div className="fm-tip" id="fm-tip" />
+      </div>
+
+      <div className="fm-now">
+        <div>
+          <span className="fm-trip-label" id="fm-trip" /> <span className="fm-when" id="fm-when" />
+        </div>
+        <div className="fm-controls">
+          <button id="fm-prev" aria-label="Previous trip">
+            ‹ Prev
+          </button>
+          <button id="fm-next" aria-label="Next trip">
+            Next ›
+          </button>
+          <button id="fm-all">Show all</button>
+        </div>
+      </div>
+      <input type="range" id="fm-range" min={1} defaultValue={1} aria-label="Show flights up to" />
+      <div className="fm-strip" id="fm-strip" />
+      <div className="fm-axis" id="fm-axis" />
+
+      <details className="fm-details">
+        <summary>View all flights as a list</summary>
+        <table id="fm-table" className="fm-table">
+          <thead>
+            <tr>
+              <th>#</th>
+              <th>Route</th>
+              <th className="fm-n">Miles</th>
+            </tr>
+          </thead>
+          <tbody />
+        </table>
+      </details>
+    </div>
+  );
+}

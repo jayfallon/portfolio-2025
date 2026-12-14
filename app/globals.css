@@ -101,3 +101,227 @@ body {
 .case-study-body h2 .case-study-section-number::before {
   content: counter(cs-section, decimal-leading-zero);
 }
+
+/* Flight map — scoped to .fm, driven by portfolio tokens */
+.fm {
+  color: var(--text);
+  font-family: var(--font-sans);
+}
+.fm .fm-sub {
+  color: var(--text-3);
+  font-family: var(--font-mono);
+  font-size: 12px;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  margin: 0 0 20px;
+}
+.fm .fm-stats {
+  display: flex;
+  gap: 32px;
+  flex-wrap: wrap;
+  margin-bottom: 16px;
+}
+.fm .fm-stat b {
+  display: block;
+  font-size: 26px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  font-family: var(--font-mono);
+  color: var(--text);
+}
+.fm .fm-stat span {
+  font-size: 11px;
+  color: var(--text-3);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  font-family: var(--font-mono);
+}
+.fm .fm-map-wrap {
+  position: relative;
+}
+.fm svg.fm-map {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+.fm .fm-land {
+  fill: var(--surface-2);
+  stroke: var(--bg);
+  stroke-width: 0.5;
+}
+.fm .fm-arc {
+  fill: none;
+  stroke: var(--text-3);
+  stroke-width: 1;
+  stroke-linecap: round;
+  opacity: 0.6;
+}
+.fm .fm-arc.fm-current {
+  stroke: var(--accent);
+  stroke-width: 2;
+  opacity: 1;
+}
+.fm .fm-arc.fm-hover {
+  stroke: var(--accent);
+  stroke-width: 2.5;
+  opacity: 1;
+}
+.fm .fm-hit {
+  fill: none;
+  stroke: transparent;
+  stroke-width: 10;
+  cursor: pointer;
+}
+.fm .fm-ap {
+  fill: var(--text);
+  stroke: var(--bg);
+  stroke-width: 1.5;
+}
+.fm .fm-ap-label {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  fill: var(--text-2);
+  paint-order: stroke;
+  stroke: var(--bg);
+  stroke-width: 3px;
+  pointer-events: none;
+}
+.fm .fm-tip {
+  position: absolute;
+  pointer-events: none;
+  background: var(--surface-1);
+  color: var(--text);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  padding: 8px 10px;
+  font-size: 13px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
+  white-space: nowrap;
+  display: none;
+  z-index: 10;
+}
+.fm .fm-tip .fm-muted {
+  color: var(--text-3);
+  font-size: 12px;
+}
+.fm .fm-now {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 12px;
+  margin: 16px 0 8px;
+  flex-wrap: wrap;
+}
+.fm .fm-trip-label {
+  font-weight: 600;
+  color: var(--text);
+}
+.fm .fm-when {
+  color: var(--text-3);
+  font-family: var(--font-mono);
+  font-size: 12px;
+}
+.fm .fm-controls {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+}
+.fm button {
+  font: inherit;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: var(--text);
+  background: var(--surface-1);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  padding: 4px 10px;
+  cursor: pointer;
+  transition: border-color 150ms;
+}
+.fm button:hover {
+  border-color: var(--border-2);
+}
+.fm input[type="range"] {
+  width: 100%;
+  accent-color: var(--accent);
+  margin: 4px 0 0;
+}
+.fm .fm-strip {
+  display: flex;
+  gap: 2px;
+  height: 22px;
+  margin-top: 6px;
+}
+.fm .fm-seg {
+  flex-basis: 0;
+  background: var(--border-2);
+  border-radius: 3px;
+  cursor: pointer;
+  opacity: 0.4;
+}
+.fm .fm-seg.fm-done {
+  opacity: 0.8;
+}
+.fm .fm-seg.fm-active {
+  background: var(--accent);
+  opacity: 1;
+}
+.fm .fm-seg:hover {
+  outline: 2px solid var(--accent);
+  outline-offset: 1px;
+}
+.fm .fm-axis {
+  position: relative;
+  height: 18px;
+  font-size: 11px;
+  color: var(--text-3);
+  font-family: var(--font-mono);
+  margin-top: 4px;
+}
+.fm .fm-axis span {
+  position: absolute;
+  transform: translateX(-50%);
+  white-space: nowrap;
+}
+.fm .fm-details {
+  margin-top: 24px;
+  font-size: 14px;
+}
+.fm .fm-details summary {
+  cursor: pointer;
+  color: var(--text-3);
+  font-family: var(--font-mono);
+  font-size: 12px;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+.fm .fm-table {
+  border-collapse: collapse;
+  width: 100%;
+  margin-top: 8px;
+  font-variant-numeric: tabular-nums;
+}
+.fm .fm-table th,
+.fm .fm-table td {
+  text-align: left;
+  padding: 6px 8px;
+  border-bottom: 1px solid var(--border);
+  color: var(--text-2);
+}
+.fm .fm-table th {
+  color: var(--text-3);
+  font-family: var(--font-mono);
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+.fm .fm-table td.fm-n,
+.fm .fm-table th.fm-n {
+  text-align: right;
+  font-family: var(--font-mono);
+}
+.fm .fm-table tr.fm-trip-row td {
+  font-weight: 600;
+  padding-top: 12px;
+  color: var(--text);
+}

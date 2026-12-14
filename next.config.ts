@@ -1,8 +1,14 @@
-/** @type {import('next').NextConfig} */
-const nextConfig = {
+import type { NextConfig } from "next";
+
+const nextConfig: NextConfig = {
+  output: "export",
   images: {
-    domains: ["jf-portfolio-2025.s3.us-east-1.amazonaws.com", "dbf43z1u0dmox.cloudfront.net"],
+    unoptimized: true,
+    remotePatterns: [
+      { protocol: "https", hostname: "jf-portfolio-2025.s3.us-east-1.amazonaws.com" },
+      { protocol: "https", hostname: "dbf43z1u0dmox.cloudfront.net" },
+    ],
   },
 };
 
-module.exports = nextConfig;
+export default nextConfig;
