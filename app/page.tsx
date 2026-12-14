@@ -74,7 +74,7 @@ export default function Home() {
     },
   ];
 
-  const activeTitles = ["Hold'em Odds Trainer", "Knokr Base", "Knokr Experiments"];
+  const activeTitles = ["Knokr Base", "Knokr Experiments"];
   const active: WorkProject[] = activeTitles
     .map((t) => findProject(t))
     .filter(Boolean)
@@ -86,22 +86,21 @@ export default function Home() {
       image: p!.image,
     }));
 
-  const predictor = findProject("Knokr Predictor");
-  const inDevelopment: WorkProject[] = predictor
+  const holdem = findProject("Hold'em Odds Trainer");
+  const inDevelopment: WorkProject[] = holdem
     ? [
         {
-          title: predictor.title,
-          url: predictor.url,
-          description: firstSentence(predictor.description, 180),
-          tags: (predictor.technologies ?? [])
-            .slice(0, 3)
-            .map((t) => t.toLowerCase()),
-          image: predictor.image,
+          title: holdem.title,
+          url: holdem.url,
+          description: firstSentence(holdem.description, 180),
+          tags: (holdem.technologies ?? []).slice(0, 4).map((t) => t.toLowerCase()),
+          image: holdem.image,
         },
       ]
     : [];
 
   const inactiveTitles = [
+    "Knokr Predictor",
     "Knokr Guestlist",
     "Knokr Media",
     "Mojo Boston",
@@ -112,6 +111,7 @@ export default function Home() {
     "Knokr — Earlier Iterations",
   ];
   const yearByTitle: Record<string, string | undefined> = {
+    "Knokr Predictor": "2025",
     "Knokr Guestlist": "2025",
     "Knokr Media": "2025",
     "Mojo Boston": "2025",

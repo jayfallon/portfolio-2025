@@ -181,7 +181,7 @@
       "items": [
         {
           "title": "Hold'em Odds Trainer",
-          "category": "Active",
+          "category": "In Development",
           "url": "/projects/holdem-odds-trainer",
           "image": {
             "src": "https://jf-portfolio-2025.s3.us-east-1.amazonaws.com/hold-em/hold-em-sm-01.webp",
@@ -525,7 +525,7 @@
         },
         {
           "title": "Knokr Predictor",
-          "category": "In Development",
+          "category": "Inactive",
           "url": "/projects/knokr-predictor",
           "status": "Ongoing development",
           "description": "A festival lineup prediction system that generates probable artist bookings for upcoming festival editions using Knokr's music discovery graph. Queries 3.3M pre-computed artist co-occurrence edges weighted across eight signal types (shared festivals, shared venues, band members, local/national scene overlap), combined with Louvain community detection scoring and genre-depth multipliers to rank candidates against a festival's existing lineup profile. Features automatic similar festival discovery, weighted random sampling with square-root flattening for variety, confidence tiering, and per-artist contributing factor breakdowns. Python prediction engine (FastAPI, asyncpg) communicating with a Next.js frontend via Redis queue, both reading from the shared Knokr PostgreSQL database. Deployed to Railway.",
