@@ -6,7 +6,7 @@ Quick-service kiosks are built for fixed menus: pick a burger, pick a size, add 
 
 A touchscreen kiosk, a staff screen and an admin, all in one Next.js app.
 
-**Browse first, order when ready.** After signing in (or continuing as a guest) the customer sees the catalog: one page each for flavors, swirls and toppings, three to a row, each drawn in a clear half pint. Nothing asks them to start an order until they tap something.
+**Browse first, order when ready.** After signing in (or continuing as a guest) the customer sees the catalog: one page each for flavors, swirls and toppings, three to a row, each drawn in a clear half pint. Nothing asks them to start an order until they tap something. A tap opens a panel with the drawing, the description and every size with its price; the customer sets how many and starts there.
 
 **Build it one step at a time.** Size, then the first flavor, the second flavor, a swirl and a topping. Each step moves on by itself once it's full. A picture of the cup at the top of the screen updates with every pick: flavors stacked in the order chosen, a ribbon for each swirl, each topping's pieces scattered through. After adding it, the customer goes to checkout or orders something else.
 
@@ -20,33 +20,42 @@ A touchscreen kiosk, a staff screen and an admin, all in one Next.js app.
 
 **Creations.** Every distinct cup is stored once, keyed by its exact picks in order. Customers can name a creation, keep it private or share it on the menu under their name, and reorder it in one tap. Signed-in customers see their usual, something made for their taste (built from what they order most) and something new to try; guests see what's popular.
 
-**Drinks.** Espresso drinks hot, iced and blended, Harney & Sons teas and house sodas, each with sizes, a milk choice and extras. Each drink is drawn in flat layers in the vessel it's served in, like a coffee poster: a small cup for one-shot drinks, a mug for milk drinks and teas, a tall glass with ice for iced drinks.
+**Drinks.** Espresso drinks hot, iced and blended, Harney & Sons teas and house sodas, each with sizes, a milk choice and extras. Every espresso drink starts with a choice of three roasts, each from a named grower. Each drink is drawn in flat layers in the vessel it's served in, like a coffee poster: a small cup for one-shot drinks, a mug for milk drinks and teas, a tall glass with ice for iced drinks.
 
-**Loyalty and messages.** Points on every signed-in order, three levels that earn faster, rewards (money off, a free half pint, a free pint) spent at checkout, and deals by level, product or size. In-product messages tell the customer how close they are to a reward, suggest upsizing when it's a better deal, and offer something to go with the order. Managers can write their own.
+**Ordering for a group.** Coffee for five people is one flow, not five. The customer sets the count in the panel and builds the first drink. Then they choose: make the rest the same as the first, or customize each, with every other drink starting blank and going through each step ("Latte 2 of 3"). Every item can carry a "Made for" name, printed on the receipt, the staff ticket and the cup label. In the cart, any line can be edited or deleted.
 
-**Behind the counter.** A live order queue with in-progress, ready and picked-up states, printable tickets, honey-gold cup labels that read "MADE FOR" and the customer's name, and a ready text to the customer (simulated in the demo).
+**Kinkajú Club (loyalty).** Honey is the club's currency: 100 Honey is $1. Members earn Honey on every dollar paid, faster as they move up three tiers (Cub, Climber, Canopy) by yearly spend, and spend it at checkout like cash. Members see Honey prices on the menu and their recent activity on their account. New members get welcome Honey. A guest who joins right after paying keeps the Honey from that order. A half pint is free on the member's birthday. Honey expires after a year without a purchase, with a text warning a month before.
 
-**Admin.** Products with their sizes, steps and per-size limits; options and stock; categories; loyalty levels, rewards and deals; messages; and staff accounts.
+**Creation codes.** Every saved creation gets a short code (like SWOON-27) that anyone can type on the kiosk to order that exact cup. When someone orders another member's creation, the creator earns Honey, and the ticket and label read "Recipe by" with their name.
+
+**Deals and messages.** Deals by category, product or size come off automatically at checkout. In-product messages suggest upsizing when it's a better deal, show how much Honey an order earns (a guest is asked to sign in or join), and offer something to go with the order. Managers can write their own.
+
+**Behind the counter.** A live order queue with in-progress, ready and picked-up states, printable tickets, honey-gold cup labels that read "MADE FOR" and the customer's name (with "Recipe by" for a shared creation, and a gold seal for Canopy members), and a ready text to the customer (simulated in the demo).
+
+**Admin.** Products with their sizes, steps and per-size limits; options and stock; categories; Club settings and deals; messages; and staff accounts.
 
 ## Key decisions
 
 - **A creation is the unit, not a product.** A cup's identity is its product, size and every pick in order. Storing each distinct combination once makes "your usual", sharing, reordering and popularity all simple lookups instead of guesses.
 - **Show the product, not a form.** Every flavor, swirl, topping and drink is drawn in CSS, so the customer sees their cup change as they choose and sees the same picture at checkout and on the receipt. There are no photos to shoot or keep in sync with the menu.
 - **One choice per screen.** Flavors are picked one at a time and steps advance on their own. On a touchscreen this is faster than a dense form and never shows a choice that isn't allowed for the size.
-- **Prices come from the server.** The browser sends only picks. Prices, deals, rewards and stock are recalculated on the server for every cart and again when the order is placed, and a reward's points are re-checked inside the same database transaction that spends them.
+- **Prices come from the server.** The browser sends only picks. Prices, deals, Honey and stock are recalculated on the server for every cart and again when the order is placed, and the Honey being spent is re-checked inside the same database transaction that spends it.
 - **Ice cream and sorbet are separate products.** They have separate flavor lists and never mix in one cup, which matches how the machines are actually loaded.
 - **Phone and PIN, no passwords.** Customers sign in with a phone number and a four-digit PIN on a large keypad; guests can order without an account at any point.
-- **Built for touch.** Every tap target is at least 64px, grids are three across, and the kiosk clears itself for the next customer after an order.
+- **Built for touch.** Every tap target is at least 64px, grids are three across, and the kiosk clears itself for the next customer after an order. Sign-out happens on the server at the end of every visit, so the next person at the kiosk never sees the last one's account.
+- **One component library, enforced.** Every control is a HeroUI component, never a plain HTML button, input or select. A test scans the source and fails if one slips in.
 
 ## Architecture
 
 - Next.js 16 App Router with Cache Components: catalog pages are server-rendered, and everything that reads the session or the cart sits behind its own Suspense boundary.
 - Server actions handle pricing, orders, saving creations, staff updates and every admin change. There's no separate API.
-- PostgreSQL with Drizzle ORM. The schema covers products, sizes, steps and per-size limits; option groups and options; creations and their picks; orders, order items and deals; points ledger, levels and rewards; messages; and users. Migrations run on every start.
+- PostgreSQL with Drizzle ORM. The schema covers products, sizes, steps and per-size limits; option groups and options; creations and their picks; orders, order items and deals; the Honey ledger, Club settings and members' birthdays; messages; and users. Migrations run on every start.
 - Better Auth handles customers (phone number and PIN) and staff and admins (email and password, with roles).
 - The menu lives in a single `catalog.json`. A seed script loads it into an empty database, so a fresh deploy comes up with the full menu.
 - The drawings are plain React and CSS: `drink-art.ts` describes each drink's vessel and layers, `topping-art.ts` each swirl's color and each topping's pieces, and `item-art.ts` turns a product and its picks into one picture, used live while ordering, at checkout and on the receipt.
 - Styling is HeroUI components with Tailwind CSS and a small set of brand tokens (honey, cocoa, cream), with Outfit and DM Mono self-hosted through next/font.
+- Honey lives in a ledger: every earn, spend, bonus, creator reward, refund and expiry is an entry, and a balance is their sum. An hourly job started from `instrumentation.ts` sends expiry warnings and expires balances.
+- Playwright end-to-end tests cover ordering, groups, cart edits, Honey, sign-out and the HeroUI-only rule. Tests that create accounts run only locally; the rest also run against the live site after each deploy.
 - Postgres runs in Docker locally. The app and database are hosted on Railway, and every push to `main` deploys automatically.
 
 ## What it enables
