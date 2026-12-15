@@ -13,6 +13,7 @@ import Experience, {
 import AboutPanel from "@/components/design/AboutPanel";
 import EducationGrid from "@/components/design/EducationGrid";
 import portfolioData from "@/data/portfolio.json";
+import coversData from "@/lib/covers.generated.json";
 
 const firstSentence = (text: string, max = 220) => {
   const trimmed = text.trim();
@@ -20,6 +21,16 @@ const firstSentence = (text: string, max = 220) => {
   const stop = dot > -1 && dot < max ? dot + 1 : Math.min(trimmed.length, max);
   const slice = trimmed.slice(0, stop);
   return slice.length < trimmed.length ? slice.replace(/[,;:\s]*$/, "") + "." : slice;
+};
+
+type Cover = { src: string; alt: string };
+const covers = coversData as Record<string, Cover | null>;
+const slugFromUrl = (url: string) => url.replace(/^\/projects\//, "");
+// Prefer whatever the S3 sync discovered; fall back to the hardcoded
+// image in portfolio.json only if sync didn't find anything.
+const imageFor = (p: { url: string; image?: Cover }): Cover | undefined => {
+  const slug = slugFromUrl(p.url);
+  return covers[slug] ?? p.image;
 };
 
 export default function Home() {
@@ -48,7 +59,7 @@ export default function Home() {
       description:
         "Music-industry discovery and social platform. 60,000+ artists, 1,500+ festivals, 1,000+ venues, and 25,000+ events in one searchable surface.",
       tags: ["next.js", "postgres", "pgvector", "bullmq", "fastapi"],
-      image: knokr?.image,
+      image: knokr ? imageFor(knokr) : undefined,
       stats: [
         { value: "60,000", accent: "+", label: "artists" },
         { value: "1,500", accent: "+", label: "festivals" },
@@ -64,7 +75,7 @@ export default function Home() {
       description:
         "Geography learning platform for schools. Pupils learn the world by finding places on a blank map — pressing, dragging, pinning, flagging. No multiple choice, no engagement mechanics, encrypted pupil names.",
       tags: ["next.js", "typescript", "postgres", "d3-geo", "heroui"],
-      image: zaaber?.image,
+      image: zaaber ? imageFor(zaaber) : undefined,
       stats: [
         { value: "600", accent: "+", label: "quiz sets" },
         { value: "22", label: "languages" },
@@ -83,7 +94,7 @@ export default function Home() {
       url: p!.url,
       description: firstSentence(p!.description, 180),
       tags: (p!.technologies ?? []).slice(0, 4).map((t) => t.toLowerCase()),
-      image: p!.image,
+      image: imageFor(p!),
     }));
 
   const inDevelopmentTitles = ["Kinkajú Café & Crème", "Hold'em Odds Trainer"];
@@ -95,7 +106,7 @@ export default function Home() {
       url: p!.url,
       description: firstSentence(p!.description, 180),
       tags: (p!.technologies ?? []).slice(0, 4).map((t) => t.toLowerCase()),
-      image: p!.image,
+      image: imageFor(p!),
     }));
 
   const inactiveTitles = [
@@ -129,7 +140,7 @@ export default function Home() {
       year: yearByTitle[p!.title],
       description: firstSentence(p!.description, 160),
       tagline: (p!.technologies ?? []).slice(0, 2).join(" · ").toLowerCase(),
-      image: p!.image,
+      image: imageFor(p!),
     }));
 
   const pastClient: PastProject[] = [

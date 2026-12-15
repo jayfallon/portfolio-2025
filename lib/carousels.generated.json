@@ -1,70 +1,222 @@
 {
-  "kinkaju": [],
+  "kinkaju": [
+    {
+      "src": "https://jf-portfolio-2025.s3.us-east-1.amazonaws.com/kinkaju/carousel/kinkaju-01.webp",
+      "alt": "Kinkajú Café & Crème screenshot"
+    },
+    {
+      "src": "https://jf-portfolio-2025.s3.us-east-1.amazonaws.com/kinkaju/carousel/kinkaju-02.webp",
+      "alt": "Kinkajú Café & Crème screenshot"
+    }
+  ],
   "holdem-odds-trainer": [
-    { "src": "https://jf-portfolio-2025.s3.us-east-1.amazonaws.com/hold-em/carousel/hold-em-01.webp", "alt": "Hold'em Odds Trainer screenshot" },
-    { "src": "https://jf-portfolio-2025.s3.us-east-1.amazonaws.com/hold-em/carousel/hold-em-02.webp", "alt": "Hold'em Odds Trainer screenshot" },
-    { "src": "https://jf-portfolio-2025.s3.us-east-1.amazonaws.com/hold-em/carousel/hold-em-03.webp", "alt": "Hold'em Odds Trainer screenshot" }
+    {
+      "src": "https://jf-portfolio-2025.s3.us-east-1.amazonaws.com/hold-em/carousel/hold-em-01.webp",
+      "alt": "Hold'em Odds Trainer screenshot"
+    },
+    {
+      "src": "https://jf-portfolio-2025.s3.us-east-1.amazonaws.com/hold-em/carousel/hold-em-02.webp",
+      "alt": "Hold'em Odds Trainer screenshot"
+    },
+    {
+      "src": "https://jf-portfolio-2025.s3.us-east-1.amazonaws.com/hold-em/carousel/hold-em-03.webp",
+      "alt": "Hold'em Odds Trainer screenshot"
+    },
+    {
+      "src": "https://jf-portfolio-2025.s3.us-east-1.amazonaws.com/hold-em/carousel/hold-em-04.webp",
+      "alt": "Hold'em Odds Trainer screenshot"
+    }
   ],
   "zaaber": [
-    { "src": "https://jf-portfolio-2025.s3.us-east-1.amazonaws.com/zaaber/carousel/zaaber-01.webp", "alt": "Zaaber screenshot" },
-    { "src": "https://jf-portfolio-2025.s3.us-east-1.amazonaws.com/zaaber/carousel/zaaber-02.webp", "alt": "Zaaber screenshot" },
-    { "src": "https://jf-portfolio-2025.s3.us-east-1.amazonaws.com/zaaber/carousel/zaaber-03.webp", "alt": "Zaaber screenshot" },
-    { "src": "https://jf-portfolio-2025.s3.us-east-1.amazonaws.com/zaaber/carousel/zaaber-04.webp", "alt": "Zaaber screenshot" }
+    {
+      "src": "https://jf-portfolio-2025.s3.us-east-1.amazonaws.com/zaaber/carousel/zaaber-01.webp",
+      "alt": "Zaaber screenshot"
+    },
+    {
+      "src": "https://jf-portfolio-2025.s3.us-east-1.amazonaws.com/zaaber/carousel/zaaber-02.webp",
+      "alt": "Zaaber screenshot"
+    },
+    {
+      "src": "https://jf-portfolio-2025.s3.us-east-1.amazonaws.com/zaaber/carousel/zaaber-03.webp",
+      "alt": "Zaaber screenshot"
+    },
+    {
+      "src": "https://jf-portfolio-2025.s3.us-east-1.amazonaws.com/zaaber/carousel/zaaber-04.webp",
+      "alt": "Zaaber screenshot"
+    }
   ],
   "knokr": [
-    { "src": "https://jf-portfolio-2025.s3.us-east-1.amazonaws.com/knokr/carousel/knokr-01.webp", "alt": "Knokr screenshot" },
-    { "src": "https://jf-portfolio-2025.s3.us-east-1.amazonaws.com/knokr/carousel/knokr-02.webp", "alt": "Knokr screenshot" },
-    { "src": "https://jf-portfolio-2025.s3.us-east-1.amazonaws.com/knokr/carousel/knokr-03.webp", "alt": "Knokr screenshot" },
-    { "src": "https://jf-portfolio-2025.s3.us-east-1.amazonaws.com/knokr/carousel/knokr-04.webp", "alt": "Knokr screenshot" },
-    { "src": "https://jf-portfolio-2025.s3.us-east-1.amazonaws.com/knokr/carousel/knokr-05.webp", "alt": "Knokr screenshot" },
-    { "src": "https://jf-portfolio-2025.s3.us-east-1.amazonaws.com/knokr/carousel/knokr-06.webp", "alt": "Knokr screenshot" }
+    {
+      "src": "https://jf-portfolio-2025.s3.us-east-1.amazonaws.com/knokr/carousel/knokr-01.webp",
+      "alt": "Knokr screenshot"
+    },
+    {
+      "src": "https://jf-portfolio-2025.s3.us-east-1.amazonaws.com/knokr/carousel/knokr-02.webp",
+      "alt": "Knokr screenshot"
+    },
+    {
+      "src": "https://jf-portfolio-2025.s3.us-east-1.amazonaws.com/knokr/carousel/knokr-03.webp",
+      "alt": "Knokr screenshot"
+    },
+    {
+      "src": "https://jf-portfolio-2025.s3.us-east-1.amazonaws.com/knokr/carousel/knokr-04.webp",
+      "alt": "Knokr screenshot"
+    },
+    {
+      "src": "https://jf-portfolio-2025.s3.us-east-1.amazonaws.com/knokr/carousel/knokr-05.webp",
+      "alt": "Knokr screenshot"
+    },
+    {
+      "src": "https://jf-portfolio-2025.s3.us-east-1.amazonaws.com/knokr/carousel/knokr-06.webp",
+      "alt": "Knokr screenshot"
+    }
   ],
   "knokr-base": [
-    { "src": "https://jf-portfolio-2025.s3.us-east-1.amazonaws.com/base/carousel/base-01.webp", "alt": "Knokr Base screenshot" },
-    { "src": "https://jf-portfolio-2025.s3.us-east-1.amazonaws.com/base/carousel/base-02.webp", "alt": "Knokr Base screenshot" },
-    { "src": "https://jf-portfolio-2025.s3.us-east-1.amazonaws.com/base/carousel/base-03.webp", "alt": "Knokr Base screenshot" },
-    { "src": "https://jf-portfolio-2025.s3.us-east-1.amazonaws.com/base/carousel/base-04.webp", "alt": "Knokr Base screenshot" },
-    { "src": "https://jf-portfolio-2025.s3.us-east-1.amazonaws.com/base/carousel/base-05.webp", "alt": "Knokr Base screenshot" },
-    { "src": "https://jf-portfolio-2025.s3.us-east-1.amazonaws.com/base/carousel/base-06.webp", "alt": "Knokr Base screenshot" },
-    { "src": "https://jf-portfolio-2025.s3.us-east-1.amazonaws.com/base/carousel/base-07.webp", "alt": "Knokr Base screenshot" },
-    { "src": "https://jf-portfolio-2025.s3.us-east-1.amazonaws.com/base/carousel/base-08.webp", "alt": "Knokr Base screenshot" }
+    {
+      "src": "https://jf-portfolio-2025.s3.us-east-1.amazonaws.com/base/carousel/base-01.webp",
+      "alt": "Knokr Base screenshot"
+    },
+    {
+      "src": "https://jf-portfolio-2025.s3.us-east-1.amazonaws.com/base/carousel/base-02.webp",
+      "alt": "Knokr Base screenshot"
+    },
+    {
+      "src": "https://jf-portfolio-2025.s3.us-east-1.amazonaws.com/base/carousel/base-03.webp",
+      "alt": "Knokr Base screenshot"
+    },
+    {
+      "src": "https://jf-portfolio-2025.s3.us-east-1.amazonaws.com/base/carousel/base-04.webp",
+      "alt": "Knokr Base screenshot"
+    },
+    {
+      "src": "https://jf-portfolio-2025.s3.us-east-1.amazonaws.com/base/carousel/base-05.webp",
+      "alt": "Knokr Base screenshot"
+    },
+    {
+      "src": "https://jf-portfolio-2025.s3.us-east-1.amazonaws.com/base/carousel/base-06.webp",
+      "alt": "Knokr Base screenshot"
+    },
+    {
+      "src": "https://jf-portfolio-2025.s3.us-east-1.amazonaws.com/base/carousel/base-07.webp",
+      "alt": "Knokr Base screenshot"
+    },
+    {
+      "src": "https://jf-portfolio-2025.s3.us-east-1.amazonaws.com/base/carousel/base-08.webp",
+      "alt": "Knokr Base screenshot"
+    }
   ],
   "knokr-experiments": [
-    { "src": "https://jf-portfolio-2025.s3.us-east-1.amazonaws.com/experiments/carousel/knokr-experiments-01.webp", "alt": "Knokr Experiments screenshot" }
+    {
+      "src": "https://jf-portfolio-2025.s3.us-east-1.amazonaws.com/experiments/carousel/knokr-experiments-01.webp",
+      "alt": "Knokr Experiments screenshot"
+    }
   ],
   "knokr-predictor": [
-    { "src": "https://jf-portfolio-2025.s3.us-east-1.amazonaws.com/predictor/carousel/predictor-01.webp", "alt": "Knokr Predictor screenshot" },
-    { "src": "https://jf-portfolio-2025.s3.us-east-1.amazonaws.com/predictor/carousel/predictor-02.webp", "alt": "Knokr Predictor screenshot" }
+    {
+      "src": "https://jf-portfolio-2025.s3.us-east-1.amazonaws.com/predictor/carousel/predictor-01.webp",
+      "alt": "Knokr Predictor screenshot"
+    },
+    {
+      "src": "https://jf-portfolio-2025.s3.us-east-1.amazonaws.com/predictor/carousel/predictor-02.webp",
+      "alt": "Knokr Predictor screenshot"
+    }
   ],
   "mojo-boston": [
-    { "src": "https://jf-portfolio-2025.s3.us-east-1.amazonaws.com/mojo-boston/carousel/mojo-01.webp", "alt": "Mojo Boston screenshot" },
-    { "src": "https://jf-portfolio-2025.s3.us-east-1.amazonaws.com/mojo-boston/carousel/mojo-02.webp", "alt": "Mojo Boston screenshot" },
-    { "src": "https://jf-portfolio-2025.s3.us-east-1.amazonaws.com/mojo-boston/carousel/mojo-03.webp", "alt": "Mojo Boston screenshot" },
-    { "src": "https://jf-portfolio-2025.s3.us-east-1.amazonaws.com/mojo-boston/carousel/mojo-04.webp", "alt": "Mojo Boston screenshot" },
-    { "src": "https://jf-portfolio-2025.s3.us-east-1.amazonaws.com/mojo-boston/carousel/mojo-05.webp", "alt": "Mojo Boston screenshot" },
-    { "src": "https://jf-portfolio-2025.s3.us-east-1.amazonaws.com/mojo-boston/carousel/mojo-06.webp", "alt": "Mojo Boston screenshot" },
-    { "src": "https://jf-portfolio-2025.s3.us-east-1.amazonaws.com/mojo-boston/carousel/mojo-07.webp", "alt": "Mojo Boston screenshot" },
-    { "src": "https://jf-portfolio-2025.s3.us-east-1.amazonaws.com/mojo-boston/carousel/mojo-08.webp", "alt": "Mojo Boston screenshot" }
+    {
+      "src": "https://jf-portfolio-2025.s3.us-east-1.amazonaws.com/mojo-boston/carousel/mojo-01.webp",
+      "alt": "Mojo Boston screenshot"
+    },
+    {
+      "src": "https://jf-portfolio-2025.s3.us-east-1.amazonaws.com/mojo-boston/carousel/mojo-02.webp",
+      "alt": "Mojo Boston screenshot"
+    },
+    {
+      "src": "https://jf-portfolio-2025.s3.us-east-1.amazonaws.com/mojo-boston/carousel/mojo-03.webp",
+      "alt": "Mojo Boston screenshot"
+    },
+    {
+      "src": "https://jf-portfolio-2025.s3.us-east-1.amazonaws.com/mojo-boston/carousel/mojo-04.webp",
+      "alt": "Mojo Boston screenshot"
+    },
+    {
+      "src": "https://jf-portfolio-2025.s3.us-east-1.amazonaws.com/mojo-boston/carousel/mojo-05.webp",
+      "alt": "Mojo Boston screenshot"
+    },
+    {
+      "src": "https://jf-portfolio-2025.s3.us-east-1.amazonaws.com/mojo-boston/carousel/mojo-06.webp",
+      "alt": "Mojo Boston screenshot"
+    },
+    {
+      "src": "https://jf-portfolio-2025.s3.us-east-1.amazonaws.com/mojo-boston/carousel/mojo-07.webp",
+      "alt": "Mojo Boston screenshot"
+    },
+    {
+      "src": "https://jf-portfolio-2025.s3.us-east-1.amazonaws.com/mojo-boston/carousel/mojo-08.webp",
+      "alt": "Mojo Boston screenshot"
+    }
   ],
   "knokr-fetch": [
-    { "src": "https://jf-portfolio-2025.s3.us-east-1.amazonaws.com/knokr-fetch/carousel/fetch-01.webp", "alt": "Knokr Fetch screenshot" },
-    { "src": "https://jf-portfolio-2025.s3.us-east-1.amazonaws.com/knokr-fetch/carousel/fetch-02.webp", "alt": "Knokr Fetch screenshot" },
-    { "src": "https://jf-portfolio-2025.s3.us-east-1.amazonaws.com/knokr-fetch/carousel/fetch-03.webp", "alt": "Knokr Fetch screenshot" }
+    {
+      "src": "https://jf-portfolio-2025.s3.us-east-1.amazonaws.com/knokr-fetch/carousel/fetch-01.webp",
+      "alt": "Knokr Fetch screenshot"
+    },
+    {
+      "src": "https://jf-portfolio-2025.s3.us-east-1.amazonaws.com/knokr-fetch/carousel/fetch-02.webp",
+      "alt": "Knokr Fetch screenshot"
+    },
+    {
+      "src": "https://jf-portfolio-2025.s3.us-east-1.amazonaws.com/knokr-fetch/carousel/fetch-03.webp",
+      "alt": "Knokr Fetch screenshot"
+    }
   ],
   "orchestra": [
-    { "src": "https://jf-portfolio-2025.s3.us-east-1.amazonaws.com/orchestra/carousel/orchestra-01.webp", "alt": "Orchestra screenshot" },
-    { "src": "https://jf-portfolio-2025.s3.us-east-1.amazonaws.com/orchestra/carousel/orchestra-02.webp", "alt": "Orchestra screenshot" },
-    { "src": "https://jf-portfolio-2025.s3.us-east-1.amazonaws.com/orchestra/carousel/orchestra-03.webp", "alt": "Orchestra screenshot" }
+    {
+      "src": "https://jf-portfolio-2025.s3.us-east-1.amazonaws.com/orchestra/carousel/orchestra-01.webp",
+      "alt": "Orchestra screenshot"
+    },
+    {
+      "src": "https://jf-portfolio-2025.s3.us-east-1.amazonaws.com/orchestra/carousel/orchestra-02.webp",
+      "alt": "Orchestra screenshot"
+    },
+    {
+      "src": "https://jf-portfolio-2025.s3.us-east-1.amazonaws.com/orchestra/carousel/orchestra-03.webp",
+      "alt": "Orchestra screenshot"
+    }
   ],
   "nuncio": [
-    { "src": "https://jf-portfolio-2025.s3.us-east-1.amazonaws.com/nuncio/carousel/nuncio-01.webp", "alt": "Nuncio screenshot" },
-    { "src": "https://jf-portfolio-2025.s3.us-east-1.amazonaws.com/nuncio/carousel/nuncio-02.webp", "alt": "Nuncio screenshot" },
-    { "src": "https://jf-portfolio-2025.s3.us-east-1.amazonaws.com/nuncio/carousel/nuncio-03.webp", "alt": "Nuncio screenshot" }
+    {
+      "src": "https://jf-portfolio-2025.s3.us-east-1.amazonaws.com/nuncio/carousel/nuncio-01.webp",
+      "alt": "Nuncio screenshot"
+    },
+    {
+      "src": "https://jf-portfolio-2025.s3.us-east-1.amazonaws.com/nuncio/carousel/nuncio-02.webp",
+      "alt": "Nuncio screenshot"
+    },
+    {
+      "src": "https://jf-portfolio-2025.s3.us-east-1.amazonaws.com/nuncio/carousel/nuncio-03.webp",
+      "alt": "Nuncio screenshot"
+    }
   ],
   "connections-plus": [
-    { "src": "https://jf-portfolio-2025.s3.us-east-1.amazonaws.com/connections/carousel/connections-01.webp", "alt": "Connections Plus screenshot" },
-    { "src": "https://jf-portfolio-2025.s3.us-east-1.amazonaws.com/connections/carousel/connections-02.webp", "alt": "Connections Plus screenshot" },
-    { "src": "https://jf-portfolio-2025.s3.us-east-1.amazonaws.com/connections/carousel/connections-03.webp", "alt": "Connections Plus screenshot" },
-    { "src": "https://jf-portfolio-2025.s3.us-east-1.amazonaws.com/connections/carousel/connections-04.webp", "alt": "Connections Plus screenshot" }
+    {
+      "src": "https://jf-portfolio-2025.s3.us-east-1.amazonaws.com/connections/carousel/connections-01.webp",
+      "alt": "Connections Plus screenshot"
+    },
+    {
+      "src": "https://jf-portfolio-2025.s3.us-east-1.amazonaws.com/connections/carousel/connections-02.webp",
+      "alt": "Connections Plus screenshot"
+    },
+    {
+      "src": "https://jf-portfolio-2025.s3.us-east-1.amazonaws.com/connections/carousel/connections-03.webp",
+      "alt": "Connections Plus screenshot"
+    },
+    {
+      "src": "https://jf-portfolio-2025.s3.us-east-1.amazonaws.com/connections/carousel/connections-04.webp",
+      "alt": "Connections Plus screenshot"
+    },
+    {
+      "src": "https://jf-portfolio-2025.s3.us-east-1.amazonaws.com/connections/carousel/connections-3a.webp",
+      "alt": "Connections Plus screenshot"
+    }
   ]
 }

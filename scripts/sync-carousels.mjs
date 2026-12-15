@@ -1,13 +1,20 @@
 #!/usr/bin/env node
 /**
- * Discover carousel images by listing jf-portfolio-2025 S3 prefixes and
- * write lib/carousels.generated.json so lib/project-extras.ts can pick
- * them up. Runs as `prebuild`.
+ * Discover both the home-card cover image AND the case-study carousel
+ * slides by listing jf-portfolio-2025 S3 prefixes. Writes two files
+ * that the app consumes at build time:
  *
- * Requires AWS_ACCESS_KEY_ID + AWS_SECRET_ACCESS_KEY in the environment
- * (set in Railway's build variables). If they are absent — e.g. a fresh
- * clone without secrets — the script no-ops and the committed JSON
- * continues to drive the build.
+ *   lib/carousels.generated.json — slug → [{src, alt}, ...]
+ *   lib/covers.generated.json    — slug → {src, alt} | null
+ *
+ * S3 layout per project:
+ *   <dir>/<anything>-sm*.webp   → home-card cover (600×371ish)
+ *   <dir>/carousel/*.webp       → case-study carousel slides
+ *
+ * Runs as `prebuild`. Uses the AWS SDK's default credential chain
+ * (Railway env vars, ~/.aws/credentials for local dev, etc.). If no
+ * credentials resolve or the list call fails, the script warns and
+ * falls back to the committed JSON — the build never breaks.
  */
 import { S3Client, ListObjectsV2Command } from "@aws-sdk/client-s3";
 import fs from "node:fs";
@@ -17,51 +24,73 @@ import { fileURLToPath } from "node:url";
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const BUCKET = "jf-portfolio-2025";
 const S3_BASE = `https://${BUCKET}.s3.us-east-1.amazonaws.com`;
-const OUT = path.join(__dirname, "..", "lib", "carousels.generated.json");
+const CAROUSEL_OUT = path.join(__dirname, "..", "lib", "carousels.generated.json");
+const COVER_OUT = path.join(__dirname, "..", "lib", "covers.generated.json");
 
-// slug → { prefix, alt }. Only projects with a clean /carousel/ subdir
-// on S3 participate; others keep their manual carousel in project-extras.
+// slug → { dir, title }. dir only differs from slug for legacy knokr-* folders.
 const PROJECTS = {
-  kinkaju: { prefix: "kinkaju/carousel/", alt: "Kinkajú Café & Crème screenshot" },
-  "holdem-odds-trainer": { prefix: "hold-em/carousel/", alt: "Hold'em Odds Trainer screenshot" },
-  zaaber: { prefix: "zaaber/carousel/", alt: "Zaaber screenshot" },
-  knokr: { prefix: "knokr/carousel/", alt: "Knokr screenshot" },
-  "knokr-base": { prefix: "base/carousel/", alt: "Knokr Base screenshot" },
-  "knokr-experiments": { prefix: "experiments/carousel/", alt: "Knokr Experiments screenshot" },
-  "knokr-predictor": { prefix: "predictor/carousel/", alt: "Knokr Predictor screenshot" },
-  "mojo-boston": { prefix: "mojo-boston/carousel/", alt: "Mojo Boston screenshot" },
-  "knokr-fetch": { prefix: "knokr-fetch/carousel/", alt: "Knokr Fetch screenshot" },
-  orchestra: { prefix: "orchestra/carousel/", alt: "Orchestra screenshot" },
-  nuncio: { prefix: "nuncio/carousel/", alt: "Nuncio screenshot" },
-  "connections-plus": { prefix: "connections/carousel/", alt: "Connections Plus screenshot" },
+  kinkaju: { dir: "kinkaju", title: "Kinkajú Café & Crème" },
+  "holdem-odds-trainer": { dir: "hold-em", title: "Hold'em Odds Trainer" },
+  zaaber: { dir: "zaaber", title: "Zaaber" },
+  knokr: { dir: "knokr", title: "Knokr" },
+  "knokr-base": { dir: "base", title: "Knokr Base" },
+  "knokr-experiments": { dir: "experiments", title: "Knokr Experiments" },
+  "knokr-predictor": { dir: "predictor", title: "Knokr Predictor" },
+  "mojo-boston": { dir: "mojo-boston", title: "Mojo Boston" },
+  "knokr-fetch": { dir: "knokr-fetch", title: "Knokr Fetch" },
+  orchestra: { dir: "orchestra", title: "Orchestra" },
+  nuncio: { dir: "nuncio", title: "Nuncio" },
+  "connections-plus": { dir: "connections", title: "Connections Plus" },
 };
-
-const hasCreds = !!(process.env.AWS_ACCESS_KEY_ID && process.env.AWS_SECRET_ACCESS_KEY);
-if (!hasCreds) {
-  console.log("[sync-carousels] AWS creds not set — using committed lib/carousels.generated.json");
-  process.exit(0);
-}
 
 const s3 = new S3Client({ region: "us-east-1" });
 
-const result = {};
-let totalSlides = 0;
-
-for (const [slug, { prefix, alt }] of Object.entries(PROJECTS)) {
-  try {
-    const res = await s3.send(new ListObjectsV2Command({ Bucket: BUCKET, Prefix: prefix }));
-    const keys = (res.Contents ?? [])
-      .map((o) => o.Key)
-      .filter((k) => /\.webp$/i.test(k ?? ""))
-      .sort();
-    result[slug] = keys.map((key) => ({ src: `${S3_BASE}/${key}`, alt }));
-    totalSlides += keys.length;
-    console.log(`[sync-carousels] ${slug}: ${keys.length} slides`);
-  } catch (err) {
-    console.error(`[sync-carousels] ${slug} FAILED:`, err?.message ?? err);
-    process.exit(1);
-  }
+async function listKeys(prefix, delimiter) {
+  const res = await s3.send(
+    new ListObjectsV2Command({ Bucket: BUCKET, Prefix: prefix, Delimiter: delimiter }),
+  );
+  return (res.Contents ?? []).map((o) => o.Key).filter(Boolean);
 }
 
-fs.writeFileSync(OUT, JSON.stringify(result, null, 2) + "\n");
-console.log(`[sync-carousels] wrote ${OUT} (${Object.keys(result).length} projects, ${totalSlides} slides)`);
+const carousels = {};
+const covers = {};
+let totalSlides = 0;
+let totalCovers = 0;
+
+try {
+  for (const [slug, { dir, title }] of Object.entries(PROJECTS)) {
+    // Cover: files directly under <dir>/ (no slash subpath). Delimiter: "/"
+    // keeps the response flat so we don't recurse into /carousel/.
+    const rootKeys = await listKeys(`${dir}/`, "/");
+    const coverKey = rootKeys.filter((k) => /\.webp$/i.test(k) && /-sm/i.test(k)).sort()[0];
+    covers[slug] = coverKey
+      ? { src: `${S3_BASE}/${coverKey}`, alt: `${title} platform` }
+      : null;
+    if (coverKey) totalCovers += 1;
+
+    // Carousel: everything under <dir>/carousel/
+    const carouselKeys = await listKeys(`${dir}/carousel/`, undefined);
+    const slides = carouselKeys.filter((k) => /\.webp$/i.test(k)).sort();
+    carousels[slug] = slides.map((key) => ({
+      src: `${S3_BASE}/${key}`,
+      alt: `${title} screenshot`,
+    }));
+    totalSlides += slides.length;
+
+    console.log(
+      `[sync-carousels] ${slug}: ${slides.length} slide${slides.length === 1 ? "" : "s"}` +
+        (coverKey ? ` + cover` : ` (no cover found)`),
+    );
+  }
+
+  fs.writeFileSync(CAROUSEL_OUT, JSON.stringify(carousels, null, 2) + "\n");
+  fs.writeFileSync(COVER_OUT, JSON.stringify(covers, null, 2) + "\n");
+  console.log(
+    `[sync-carousels] wrote ${totalCovers} covers + ${totalSlides} slides across ${Object.keys(PROJECTS).length} projects`,
+  );
+} catch (err) {
+  const msg = err?.message ?? String(err);
+  console.warn(`[sync-carousels] skipped — ${msg}`);
+  console.warn("[sync-carousels] using committed lib/*.generated.json");
+  process.exit(0);
+}

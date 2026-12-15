@@ -1,0 +1,50 @@
+{
+  "kinkaju": {
+    "src": "https://jf-portfolio-2025.s3.us-east-1.amazonaws.com/kinkaju/kinkaju-01-sm.webp",
+    "alt": "Kinkajú Café & Crème platform"
+  },
+  "holdem-odds-trainer": {
+    "src": "https://jf-portfolio-2025.s3.us-east-1.amazonaws.com/hold-em/hold-em-01-sm.webp",
+    "alt": "Hold'em Odds Trainer platform"
+  },
+  "zaaber": {
+    "src": "https://jf-portfolio-2025.s3.us-east-1.amazonaws.com/zaaber/zaaber-01-sm.webp",
+    "alt": "Zaaber platform"
+  },
+  "knokr": {
+    "src": "https://jf-portfolio-2025.s3.us-east-1.amazonaws.com/knokr/knok-01-sm.webp",
+    "alt": "Knokr platform"
+  },
+  "knokr-base": {
+    "src": "https://jf-portfolio-2025.s3.us-east-1.amazonaws.com/base/base-01-sm.webp",
+    "alt": "Knokr Base platform"
+  },
+  "knokr-experiments": {
+    "src": "https://jf-portfolio-2025.s3.us-east-1.amazonaws.com/experiments/knokr-experiments-01-sm.webp",
+    "alt": "Knokr Experiments platform"
+  },
+  "knokr-predictor": {
+    "src": "https://jf-portfolio-2025.s3.us-east-1.amazonaws.com/predictor/predictor-01-sm.webp",
+    "alt": "Knokr Predictor platform"
+  },
+  "mojo-boston": {
+    "src": "https://jf-portfolio-2025.s3.us-east-1.amazonaws.com/mojo-boston/mojo-01-sm.webp",
+    "alt": "Mojo Boston platform"
+  },
+  "knokr-fetch": {
+    "src": "https://jf-portfolio-2025.s3.us-east-1.amazonaws.com/knokr-fetch/fetch-01-sm.webp",
+    "alt": "Knokr Fetch platform"
+  },
+  "orchestra": {
+    "src": "https://jf-portfolio-2025.s3.us-east-1.amazonaws.com/orchestra/orchestra-01-sm.webp",
+    "alt": "Orchestra platform"
+  },
+  "nuncio": {
+    "src": "https://jf-portfolio-2025.s3.us-east-1.amazonaws.com/nuncio/nuncio-01-sm.webp",
+    "alt": "Nuncio platform"
+  },
+  "connections-plus": {
+    "src": "https://jf-portfolio-2025.s3.us-east-1.amazonaws.com/connections/connections-01-sm.webp",
+    "alt": "Connections Plus platform"
+  }
+}
