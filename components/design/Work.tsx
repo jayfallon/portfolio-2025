@@ -114,7 +114,7 @@ export default function Work({
             label={`inactive · ${inactive.length}`}
             className="mb-4"
           />
-          <div className="grid gap-3 [grid-template-columns:repeat(auto-fill,minmax(250px,1fr))]">
+          <div className="grid grid-cols-1 gap-3 md:grid-cols-2 lg:grid-cols-3">
             {inactive.map((p) => (
               <ProjectCardInactive key={p.title} {...p} />
             ))}
