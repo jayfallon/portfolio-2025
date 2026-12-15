@@ -48,11 +48,8 @@
       "title": "About",
       "content": [
         "I'm a principal-level engineer who designs and operates multi-service production platforms end-to-end. Twenty-plus years of engineering experience across enterprise ([Dassault Systèmes](https://www.3ds.com), [Bose](https://www.bose.com), [State Street](https://www.statestreet.com), [Cengage](https://www.cengagegroup.com), [GitHub](https://github.com)) and consumer health ([Form Health](https://www.formhealth.co)), with interdisciplinary education — a [BS in Business Administration](https://www.northeastern.edu/) (International Business, Finance) from Northeastern and an [MLA in Digital Media Design](https://extension.harvard.edu/academics/programs/digital-media-design-graduate-program/) from Harvard Extension School.",
-
         "Currently building [Knokr](https://knokr.com), a music-industry platform managing 60,000+ artists, 1,500+ festivals, 1,000+ venues, and 25,000+ events. Federated architecture from day one: three Next.js apps (admin CMS, public site, media library) and a Python/FastAPI prediction service, all backed by four BullMQ workers sharing a single Postgres/Redis/S3 backbone. Solo architect and engineer — sole owner of schema, services, infrastructure, and the ~2,800 tests that hold it all together.",
-
         "Deep on backend architecture, data modeling, and applied ML. pgvector with HNSW indexes power sub-100ms semantic search, CLIP image search, and \"more like this\" recommendations across the platform. A graph engine over 3.3M festival co-occurrence edges runs Node2Vec embeddings and Louvain community detection to surface emerging artists. Database-driven routing (URLs defined in the database, not the filesystem), six-tier RBAC with Redis-cached permissions delivering 90–95% latency reduction, and a multi-strategy data ingestion pipeline aggregating festival, venue, and event data from dozens of sources.",
-
         "A long front-end track record informs how I build APIs and design systems — but the work I'm doing now is engineering at the foundation: schema design, service boundaries, queue topology, vector indexes, graph algorithms, and operational ergonomics. I'm seeking founding engineer, principal IC, or staff backend roles where one engineer can own architecture and ship across the stack."
       ]
     },
@@ -115,7 +112,13 @@
           "url": "https://www.formhealth.co",
           "dateRange": "2022 — 2024",
           "description": "Rewrote the front-end from scratch for the site redesign and built a componentized design-system library used across the platform. Worked closely with marketing and product on the customer-facing platform for a medical weight-loss company; built and maintained the marketing site infrastructure and shared component library. Implemented Storybook documentation and supporting tooling to standardize component usage and reduce front-end fragmentation across teams.",
-          "technologies": ["Next.js", "TypeScript", "Tailwind CSS", "Prismic", "Storybook"]
+          "technologies": [
+            "Next.js",
+            "TypeScript",
+            "Tailwind CSS",
+            "Prismic",
+            "Storybook"
+          ]
         },
         {
           "title": "Senior Software Engineering Manager",
@@ -123,7 +126,12 @@
           "url": "https://www.3ds.com/",
           "dateRange": "2021 — 2023",
           "description": "Senior IC role despite the manager title — hands-on engineer working alongside director-level peers on the SOLIDWORKS Cloud Platform. Implemented and maintained UI features across products to enforce design-system consistency and reduce accumulated technical debt. Designed and built a new content management system serving the entire product suite, replacing fragmented per-product docs. Partnered with new product teams on consumer-facing UIs while keeping product and design language consistent across the portfolio.",
-          "technologies": ["Angular.js", "JavaScript", "CSS", "Cassandra"]
+          "technologies": [
+            "Angular.js",
+            "JavaScript",
+            "CSS",
+            "Cassandra"
+          ]
         },
         {
           "title": "Software Engineer (Contract)",
@@ -131,7 +139,18 @@
           "url": "https://www.3ds.com/",
           "dateRange": "2019 — 2021",
           "description": "Contractor across two products in the SOLIDWORKS Apps for Kids suite. Rewrote the entire front-end in Angular 1.x; built a componentized design system to unify the separate applications. Consolidated disparate API streams into one structure for easier maintenance. Rewrote the end-to-end test suite with Mocha, Chai, and Puppeteer. Sole engineer on Classroom — a teacher-facing app for 30,000 students aged 8–14 with COPPA-compliant data and account flows. Containerized an Express suite of 12 interdependent services using Docker Compose, replacing manual per-service startup.",
-          "technologies": ["Angular.js", "JavaScript", "Node.js", "Express", "Docker", "Docker Compose", "Mocha", "Chai", "Puppeteer", "Cassandra"]
+          "technologies": [
+            "Angular.js",
+            "JavaScript",
+            "Node.js",
+            "Express",
+            "Docker",
+            "Docker Compose",
+            "Mocha",
+            "Chai",
+            "Puppeteer",
+            "Cassandra"
+          ]
         },
         {
           "title": "Software Engineering & Consulting",
@@ -139,7 +158,17 @@
           "url": "#",
           "dateRange": "2000 — 2019",
           "description": "Engineering and consulting roles spanning financial services, education, consumer audio, and pharmaceuticals. Full-stack web development, design system architecture, and front-end engineering at scale. Stack depth from this period includes six years of Angular.js, four years of Ruby on Rails, multi-year Express.js applications, and the full pre-React CSS lineage (CSS, SCSS, PostCSS, Stylus). Clients and employers via direct hire and consulting: Bose Corporation, State Street Global Advisors, Cengage Learning, Boston Technologies, netNumina Solutions (Fidelity, State Street, Johnson & Johnson, Pfizer, ADQSR), and Style Me Pretty.",
-          "technologies": ["Angular.js", "Ruby on Rails", "Express.js", "JavaScript", "Node.js", "CSS", "SCSS", "PostCSS", "Stylus"]
+          "technologies": [
+            "Angular.js",
+            "Ruby on Rails",
+            "Express.js",
+            "JavaScript",
+            "Node.js",
+            "CSS",
+            "SCSS",
+            "PostCSS",
+            "Stylus"
+          ]
         }
       ]
     },
@@ -155,7 +184,12 @@
           "endDate": "2019",
           "dateRange": "2017 — 2019",
           "description": "Completed Master of Liberal Arts degree in Digital Media Design through Harvard Extension School, focusing on user experience design, interaction design, and digital media production. Developed comprehensive understanding of design principles, user research methodologies, and digital product development.",
-          "specializations": ["UX Design", "Digital Media", "Interaction Design", "User Research"],
+          "specializations": [
+            "UX Design",
+            "Digital Media",
+            "Interaction Design",
+            "User Research"
+          ],
           "status": "completed"
         },
         {
@@ -167,7 +201,12 @@
           "endDate": "1998",
           "dateRange": "1993 — 1998",
           "description": "Completed Bachelor of Science degree in Business Administration with majors in International Business and Finance, focusing on global operations and marketing. Participated in Northeastern's renowned cooperative education program, completing assignments at Boston's Better Snacks, FMRC, and PictureTel, gaining hands-on experience in operations, marketing, technical documentation, and internationalization.",
-          "specializations": ["International Business", "Finance", "Operations", "Marketing"],
+          "specializations": [
+            "International Business",
+            "Finance",
+            "Operations",
+            "Marketing"
+          ],
           "status": "completed",
           "highlights": [
             "Cooperative education program participation",
@@ -183,10 +222,6 @@
           "title": "Kinkajú Café & Crème",
           "category": "In Development",
           "url": "/projects/kinkaju",
-          "image": {
-            "src": "https://jf-portfolio-2025.s3.us-east-1.amazonaws.com/kinkaju/kinkaju-01-sm.webp",
-            "alt": "Kinkajú Café & Crème platform"
-          },
           "description": "Kinkajú Café & Crème is a self-order kiosk for a premium soft serve and espresso shop. Customers build a cup one choice at a time: a size, then flavors layered in the order they're chosen, then swirls and toppings, and watch it take shape as they go. With 30 flavors, 25 swirls and 56 toppings there are about 580 quadrillion possible cups, so every combination becomes a \"creation\" that can be named, saved, shared and reordered. Signing in with a phone number and PIN unlocks the customer's usual order, suggestions made for their taste, and loyalty points and rewards. Behind the counter, staff get a live order queue, printed tickets and named cup labels; managers get an admin for the menu, stock, loyalty, messages and staff. Everything is drawn in CSS, from clear containers filled with each flavor's color to layered espresso drinks.",
           "technologies": [
             "Next.js",
@@ -207,10 +242,6 @@
           "title": "Hold'em Odds Trainer",
           "category": "In Development",
           "url": "/projects/holdem-odds-trainer",
-          "image": {
-            "src": "https://jf-portfolio-2025.s3.us-east-1.amazonaws.com/hold-em/hold-em-sm-01.webp",
-            "alt": "Hold'em Odds Trainer platform"
-          },
           "description": "Hold'em Odds Trainer is a web app that teaches the maths behind every call in Texas Hold'em. You sit at a table of up to seven players, the action comes round to you, and you decide what to do. On the flop and turn you count your outs, turn them into a chance of winning, and work out the equity the price of a call demands. On the river you count the hands that beat you and choose to check, bet for value or bluff. In Play mode you take one whole hand from the blinds to the river against computer opponents, working out your odds again on every street. The app grades each step against an exact calculation and shows which cards helped you and why. Four levels take a first-time learner from guided, step-by-step lessons with every card face-up to timed, multiway hands where opponents' cards stay hidden, as in a real game. It's built mobile-first, with a two-column layout on laptops and light and dark themes.",
           "technologies": [
             "Next.js",
@@ -226,10 +257,6 @@
           "title": "Zaaber",
           "category": "Active",
           "url": "/projects/zaaber",
-          "image": {
-            "src": "https://jf-portfolio-2025.s3.us-east-1.amazonaws.com/zaaber/zaaber-01-sm.webp",
-            "alt": "Zaaber platform preview"
-          },
           "description": "A geography learning platform for schools. Pupils learn the world by finding places on a blank map — pressing a country, dragging its outline into place, dropping a pin on a city or picking its flag. There are no multiple-choice lists to guess from. Teachers build lessons and courses from more than 600 quiz sets covering every country, continent and ocean, and follow their class's progress in live reports. It works in 22 languages, including right-to-left Arabic and Urdu, and is designed from the first day for children's privacy: no advertising, no trackers, no leaderboards, and pupils' names are encrypted so that only their own teacher can read them.",
           "technologies": [
             "Next.js 16",
@@ -255,10 +282,6 @@
           "category": "Featured",
           "url": "/projects/knokr",
           "description": "The public-facing knokr.com — a music-industry discovery and social platform consolidating 60,000+ artists, 1,500+ festivals, 1,000+ venues, and 25,000+ events into one searchable surface. City-context homepage threads through every section — Hottest Ticket, What's On, Hottest Venues, Latest Updated, Social Events — so picking a city reshapes the whole site. Discovery via semantic vector search and full-text PostgreSQL indexes; CLIP-based image search across user-contributed albums. Calendar with RSVPs ties into a BullMQ-backed reminder pipeline that DMs attendees at T−7d, T−1d, and T−1h in the venue's local timezone. Albums link explicitly to entities (artists, festivals, venues, cities, events) with NSFW + near-duplicate moderation, three-tier contribution policies, and save-to-album that re-uses S3 keys. User-to-user messaging gated by mutual-friend checks, with image upload through CloudFront. Animated Leaflet festival map, dream lineup builder, geographic radius-based discovery, and a conversational recommendation engine round out the consumer surface.",
-          "image": {
-            "src": "https://jf-portfolio-2025.s3.us-east-1.amazonaws.com/knokr/knokr-01-sm.webp",
-            "alt": "Knokr Lineups platform preview"
-          },
           "technologies": [
             "Next.js 16",
             "React 19",
@@ -302,10 +325,6 @@
           "category": "Active",
           "url": "/projects/knokr-base",
           "description": "The administrative backbone of the Knokr ecosystem — a multi-tenant back office managing the full lifecycle of data across 60,000+ artists, 1,500+ festivals, 1,000+ venues, and 25,000+ events. Each user gets their own site at /f/[username]; entities (venues, artists, festivals, sponsors) manage their own branded presence with database-driven routing where URLs are defined in the database rather than file paths. Six-tier RBAC (SUPER_ADMIN, ADMIN, PUBLISHER, EDITOR, AUTHOR, READER) with three-layer route protection (middleware → layout → component) and Redis-cached permissions delivering 90–95% latency reductions. Four BullMQ workers handle graph computation, CLIP and OpenAI embeddings, insights aggregation, and social-card generation as independent Railway services. Includes Road Trips for multi-city tour planning, Fan Clubs auto-created per entity, Commemorative Tickets for verified attendance, an Entity Request workflow, and a Page Builder with draft/publish. Shares its Postgres/Redis/S3 infrastructure with knokr-lineups (public site) and knokr-media (photo platform).",
-          "image": {
-            "src": "/base/base-01-sm.webp",
-            "alt": "Knokr platform preview"
-          },
           "technologies": [
             "Next.js 16",
             "React 19",
@@ -491,11 +510,13 @@
           "category": "Active",
           "url": "/projects/knokr-experiments",
           "description": "Standalone applications built to test emerging technologies and validate ideas before integrating them into the Knokr platform. Each experiment is scoped to a specific problem, built fast, and deployed independently.",
-          "image": {
-            "src": "/experiments/knokr-experiments-01-sm.webp",
-            "alt": "Knokr Experiments preview"
-          },
-          "technologies": ["Next.js", "TypeScript", "Redis", "CSS", "Canvas"]
+          "technologies": [
+            "Next.js",
+            "TypeScript",
+            "Redis",
+            "CSS",
+            "Canvas"
+          ]
         },
         {
           "title": "Mojo Boston",
@@ -503,10 +524,6 @@
           "url": "/projects/mojo-boston",
           "status": "No longer under active development",
           "description": "A turnkey festival website exploring PayloadCMS as a white-label foundation for festival organizers. Built for a client's one-day festival, the project started from Payload's stock website template (blog + 4 basic blocks) and required substantial rework — 24 custom block components, a complete S3 media system replacing Payload's broken upload pipeline, live database integration pulling lineup, schedule, and venue data from Knokr's shared PostgreSQL infrastructure, interactive Leaflet venue maps, and a brand-specific design system. The experiment validated both the value of the Knokr data layer for powering external sites and the limitations of adapting a generic CMS for domain-specific use cases — informing the architecture for purpose-built festival site tooling.",
-          "image": {
-            "src": "/mojo-boston/mojo-01-sm.webp",
-            "alt": "Mojo Boston festival website preview"
-          },
           "technologies": [
             "Next.js 16",
             "PayloadCMS 3.80",
@@ -554,10 +571,6 @@
           "url": "/projects/knokr-predictor",
           "status": "Ongoing development",
           "description": "A festival lineup prediction system that generates probable artist bookings for upcoming festival editions using Knokr's music discovery graph. Queries 3.3M pre-computed artist co-occurrence edges weighted across eight signal types (shared festivals, shared venues, band members, local/national scene overlap), combined with Louvain community detection scoring and genre-depth multipliers to rank candidates against a festival's existing lineup profile. Features automatic similar festival discovery, weighted random sampling with square-root flattening for variety, confidence tiering, and per-artist contributing factor breakdowns. Python prediction engine (FastAPI, asyncpg) communicating with a Next.js frontend via Redis queue, both reading from the shared Knokr PostgreSQL database. Deployed to Railway.",
-          "image": {
-            "src": "/predictor/predictor-01-sm.webp",
-            "alt": "Predictor platform preview"
-          },
           "technologies": [
             "FastAPI",
             "asyncpg",
@@ -607,10 +620,6 @@
           "url": "/projects/knokr-fetch",
           "status": "No longer under active development",
           "description": "An intelligent event data extraction system that automatically harvests, verifies, deduplicates, and stages concert and tour event data from artist websites across the music industry. Python FastAPI backend with a multi-strategy extraction pipeline: JSON-LD structured data first, then platform widget detection (Bandsintown, Songkick, Seated), custom HTML parsing, and Claude LLM fallback for unstructured pages. Headless Chrome via Selenium for JavaScript-rendered content. Parallel job processing with asyncio semaphore-gated concurrency, WebSocket real-time progress streaming, and subprocess isolation per artist. Processes 52K artists with 99%+ accuracy on structured sources, handles 13+ international date formats, and deduplicates by content composite key rather than URL. PostgreSQL for production data, SQLite for local job persistence.",
-          "image": {
-            "src": "/knokr-fetch/fetch-01-sm.webp",
-            "alt": "Knokr Fetch platform preview"
-          },
           "technologies": [
             "Python",
             "FastAPI",
@@ -654,17 +663,12 @@
             "architecture": "Python, FastAPI, asyncio, Selenium, BeautifulSoup 4, Anthropic Claude API, httpx, psycopg2, SQLite, WebSocket, PostgreSQL. Single-service deployment with parallel job processing, subprocess isolation, and persistent job storage."
           }
         },
-
         {
           "title": "Orchestra",
           "category": "Inactive",
           "url": "/projects/orchestra",
           "status": "Live — no longer under active development",
           "description": "A focused experiment in mapping artist relationships within the music industry. Enables users to search across 50,000+ artists and contribute band member connections through a curated submission process, building primary, secondary, and tertiary relationship networks. Built as a standalone platform to rapidly test community-driven data contribution workflows and graph-based artist discovery — learnings that directly informed the comparison models and artist relationship features in Knokr Base.",
-          "image": {
-            "src": "/orchestra/orchestra-01-sm.webp",
-            "alt": "Orchestra platform preview"
-          },
           "technologies": [
             "Next.js 16",
             "React 19",
@@ -684,10 +688,6 @@
           "url": "/projects/nuncio",
           "status": "Live — no longer under active development",
           "description": "An open event curation platform built to test AI-powered data extraction and public content distribution at speed. Users create and share unlimited event lists with AI-assisted tour date extraction from images, embeddable widgets, and export formats including JSON-LD, iCal, and RSS feeds. Served as a proving ground for the image extraction pipeline and structured data patterns later adopted in Knokr's lineup extraction system.",
-          "image": {
-            "src": "/nuncio/nuncio-01-sm.webp",
-            "alt": "Nuncio platform preview"
-          },
           "technologies": [
             "Next.js 16",
             "TypeScript",
@@ -708,10 +708,6 @@
           "url": "/projects/connections-plus",
           "status": "No longer under active development",
           "description": "A daily word puzzle game inspired by NYT Connections, featuring a multi-level progression system where red herring words accumulate across four difficulty tiers. Full-stack build with an admin interface for AI-assisted puzzle creation, calendar-based content scheduling, and anonymous player progress tracking. A fun side project that still exercises the full stack — auth, state management, content tooling, and polished UI with animations.",
-          "image": {
-            "src": "/connections/connections-01-sm.webp",
-            "alt": "Connections Plus game interface preview"
-          },
           "technologies": [
             "Next.js 16",
             "TypeScript",
@@ -761,7 +757,13 @@
             "src": "/form-health/formhealth-homepage.png",
             "alt": "Form Health website preview"
           },
-          "technologies": ["Next.js", "TypeScript", "Tailwind CSS", "Prismic", "Storybook"]
+          "technologies": [
+            "Next.js",
+            "TypeScript",
+            "Tailwind CSS",
+            "Prismic",
+            "Storybook"
+          ]
         },
         {
           "title": "SOLIDWORKS Cloud Platform",
@@ -772,7 +774,13 @@
             "src": "/solidworks/solidworks-homepage.png",
             "alt": "SOLIDWORKS platform preview"
           },
-          "technologies": ["Angular.js", "JavaScript", "Node.js", "Express.js", "CSS"]
+          "technologies": [
+            "Angular.js",
+            "JavaScript",
+            "Node.js",
+            "Express.js",
+            "CSS"
+          ]
         },
         {
           "title": "Apps for Kids Platform",
