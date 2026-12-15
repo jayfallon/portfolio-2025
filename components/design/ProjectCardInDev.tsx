@@ -20,31 +20,31 @@ export default function ProjectCardInDev({
   return (
     <Link
       href={url}
-      className="flex flex-wrap items-center gap-5 rounded-card border border-dashed border-line-2 bg-surface-1 p-3.5 transition-colors duration-200 hover:border-accent"
+      className="flex flex-col overflow-hidden rounded-card border border-dashed border-line-2 bg-surface-1 transition-all duration-200 hover:-translate-y-0.5 hover:border-accent"
     >
-      <div className="flex-[0_0_200px] overflow-hidden rounded-md border border-line">
+      <div className="border-b border-dashed border-line-2">
         {image ? (
           <div className="relative w-full" style={{ aspectRatio: "1.6" }}>
             <Image
               src={resolveImageSrc(image.src)}
               alt={image.alt}
               fill
-              sizes="200px"
+              sizes="(min-width: 1024px) 400px, 100vw"
               className="object-cover object-top"
             />
           </div>
         ) : (
-          <Placeholder caption="screenshot" aspect="1.6" />
+          <Placeholder caption={`screenshot · ${title.toLowerCase()}`} aspect="1.6" />
         )}
       </div>
-      <div className="flex flex-[1_1_300px] flex-col gap-2">
-        <div className="flex items-center gap-2.5">
+      <div className="flex flex-col gap-2.5 px-[22px] pb-[22px] pt-5">
+        <div className="flex items-center justify-between gap-2.5">
           <h3 className="text-card-title text-fg">{title}</h3>
           <span className="rounded-full bg-accent-bg px-2 py-0.5 font-mono text-mono-xs text-accent-text">
             wip
           </span>
         </div>
-        <p className="m-0 text-small text-fg-2">{description}</p>
+        <p className="m-0 text-pretty text-small text-fg-2">{description}</p>
         <div className="mt-0.5 flex flex-wrap gap-1.5">
           {tags.map((t) => (
             <Tag key={t}>{t}</Tag>

@@ -187,12 +187,13 @@
             "src": "https://jf-portfolio-2025.s3.us-east-1.amazonaws.com/hold-em/hold-em-sm-01.webp",
             "alt": "Hold'em Odds Trainer platform"
           },
-          "description": "Hold'em Odds Trainer is a web app that teaches the maths behind every call in Texas Hold'em. You sit at a table of up to seven players, the action comes round to you, and you decide whether to fold or call. Before you click, you count your outs, turn them into a chance of winning, and work out the equity the price of the call demands. The app grades each step against an exact calculation and shows which cards helped you and why. Four levels take a first-time learner from guided, step-by-step lessons with every card face-up to timed, multiway hands where opponents' cards stay hidden, as in a real game.",
+          "description": "Hold'em Odds Trainer is a web app that teaches the maths behind every call in Texas Hold'em. You sit at a table of up to seven players, the action comes round to you, and you decide what to do. On the flop and turn you count your outs, turn them into a chance of winning, and work out the equity the price of a call demands. On the river you count the hands that beat you and choose to check, bet for value or bluff. In Play mode you take one whole hand from the blinds to the river against computer opponents, working out your odds again on every street. The app grades each step against an exact calculation and shows which cards helped you and why. Four levels take a first-time learner from guided, step-by-step lessons with every card face-up to timed, multiway hands where opponents' cards stay hidden, as in a real game. It's built mobile-first, with a two-column layout on laptops and light and dark themes.",
           "technologies": [
             "Next.js",
             "React",
             "TypeScript",
             "CSS",
+            "next/font",
             "tsx",
             "Railway"
           ]

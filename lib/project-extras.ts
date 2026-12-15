@@ -1,3 +1,5 @@
+import generatedCarousels from "./carousels.generated.json";
+
 export type ProjectExtras = {
   siteUrl?: string;
   role?: string;
@@ -5,10 +7,22 @@ export type ProjectExtras = {
   carousel: { src: string; alt: string }[];
 };
 
+type Slide = { src: string; alt: string };
+
 const CF = "https://dbf43z1u0dmox.cloudfront.net";
 const S3 = "https://jf-portfolio-2025.s3.us-east-1.amazonaws.com";
 
-const cf = (dir: string, prefix: string, n: number, alt: string) =>
+const generated = generatedCarousels as Record<string, Slide[]>;
+
+// Prefer whatever S3 produced for this slug. Fall back to the manual list
+// (used for projects that don't live under a clean /carousel/ prefix, or
+// for local dev without AWS creds before the first sync).
+const carouselFor = (slug: string, fallback: Slide[]): Slide[] => {
+  const gen = generated[slug];
+  return gen && gen.length > 0 ? gen : fallback;
+};
+
+const cf = (dir: string, prefix: string, n: number, alt: string): Slide[] =>
   Array.from({ length: n }, (_, i) => ({
     src: `${CF}/${dir}/carousel/${prefix}-${String(i + 1).padStart(2, "0")}.webp`,
     alt,
@@ -122,3 +136,15 @@ export const PROJECT_EXTRAS: Record<string, ProjectExtras> = {
     ],
   },
 };
+
+// Any slug the sync script listed on S3 wins over the manual defaults
+// above — add a new slide to the bucket and the next build picks it up
+// automatically (no code change required).
+for (const [slug, slides] of Object.entries(generated)) {
+  if (PROJECT_EXTRAS[slug] && slides.length > 0) {
+    PROJECT_EXTRAS[slug].carousel = slides;
+  }
+}
+
+// Silence TS when carouselFor isn't referenced in a given revision of this file.
+void carouselFor;
