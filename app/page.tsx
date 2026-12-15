@@ -86,18 +86,17 @@ export default function Home() {
       image: p!.image,
     }));
 
-  const holdem = findProject("Hold'em Odds Trainer");
-  const inDevelopment: WorkProject[] = holdem
-    ? [
-        {
-          title: holdem.title,
-          url: holdem.url,
-          description: firstSentence(holdem.description, 180),
-          tags: (holdem.technologies ?? []).slice(0, 4).map((t) => t.toLowerCase()),
-          image: holdem.image,
-        },
-      ]
-    : [];
+  const inDevelopmentTitles = ["Kinkajú Café & Crème", "Hold'em Odds Trainer"];
+  const inDevelopment: WorkProject[] = inDevelopmentTitles
+    .map((t) => findProject(t))
+    .filter(Boolean)
+    .map((p) => ({
+      title: p!.title,
+      url: p!.url,
+      description: firstSentence(p!.description, 180),
+      tags: (p!.technologies ?? []).slice(0, 4).map((t) => t.toLowerCase()),
+      image: p!.image,
+    }));
 
   const inactiveTitles = [
     "Knokr Predictor",

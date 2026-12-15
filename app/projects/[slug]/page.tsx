@@ -21,6 +21,7 @@ type Project = (typeof portfolioData.sections.projects.items)[number];
 type KeyDecision = { title: string; detail: string };
 
 const PROJECT_ORDER = [
+  "kinkaju",
   "holdem-odds-trainer",
   "zaaber",
   "knokr",

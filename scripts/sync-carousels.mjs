@@ -22,6 +22,7 @@ const OUT = path.join(__dirname, "..", "lib", "carousels.generated.json");
 // slug → { prefix, alt }. Only projects with a clean /carousel/ subdir
 // on S3 participate; others keep their manual carousel in project-extras.
 const PROJECTS = {
+  kinkaju: { prefix: "kinkaju/carousel/", alt: "Kinkajú Café & Crème screenshot" },
   "holdem-odds-trainer": { prefix: "hold-em/carousel/", alt: "Hold'em Odds Trainer screenshot" },
   zaaber: { prefix: "zaaber/carousel/", alt: "Zaaber screenshot" },
   knokr: { prefix: "knokr/carousel/", alt: "Knokr screenshot" },
