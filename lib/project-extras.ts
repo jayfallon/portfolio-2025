@@ -30,7 +30,7 @@ const cf = (dir: string, prefix: string, n: number, alt: string): Slide[] =>
 
 export const PROJECT_EXTRAS: Record<string, ProjectExtras> = {
   kinkaju: {
-    siteUrl: "https://glacelier-production.up.railway.app",
+    siteUrl: "https://kinkaju.cc/",
     role: "Solo designer & engineer",
     years: "2026 — present",
     carousel: [],
