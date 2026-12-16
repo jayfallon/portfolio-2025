@@ -37,7 +37,7 @@ export default function Hero({
             "radial-gradient(ellipse 70% 80% at 25% 10%, #000 20%, transparent 75%)",
         }}
       />
-      <div className="relative mx-auto flex max-w-container flex-col items-stretch gap-12 px-6 pb-[clamp(48px,6vw,88px)] pt-[clamp(56px,8vw,120px)] min-[1100px]:flex-row min-[1100px]:flex-wrap min-[1100px]:items-end">
+      <div className="relative mx-auto flex max-w-container flex-col items-stretch gap-6 px-6 pb-[clamp(48px,6vw,88px)] pt-[clamp(56px,8vw,120px)] min-[1100px]:flex-row min-[1100px]:flex-wrap min-[1100px]:items-end min-[1100px]:gap-12">
         <div className="min-w-0 flex-[1_1_580px]">
           <div className="mb-5 font-mono text-mono-md text-fg-3">
             <span className="text-accent-text">$</span> whoami
