@@ -27,6 +27,13 @@ export default function FlightsPage() {
       <main className="mx-auto max-w-container px-6 py-[clamp(56px,7vw,96px)]">
         <SectionHeader number="05" title="Where I've flown" />
         <FlightMap />
+        <p className="mt-10 max-w-prose text-sm leading-relaxed text-[var(--text-3)]">
+          <span className="text-[var(--text-2)]">Note:</span> flights before 2001
+          aren&rsquo;t logged here. Earlier trips took me to Buffalo, the Azores,
+          Lisbon, Madrid, Charleston, Atlanta, Jacksonville (NC), San Francisco,
+          Norfolk, Cherry Point &rarr; Frankfurt &rarr; Brussels &rarr; Al Jubayl,
+          San Bernardino, Miami, St. Thomas, and St. Croix, among others.
+        </p>
       </main>
       <Footer socials={socialLinks} />
     </>
