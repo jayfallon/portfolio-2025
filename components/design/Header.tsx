@@ -42,7 +42,7 @@ export default function Header({
       <div className="mx-auto flex h-header max-w-container items-center gap-7 px-6">
         <Wordmark />
 
-        <nav className="hidden items-center gap-1 font-mono text-mono-md md:flex">
+        <nav className="hidden items-center gap-1 font-mono text-mono-md min-[1100px]:flex">
           {nav.map((item, i) => (
             <Link
               key={item.href}
@@ -57,7 +57,7 @@ export default function Header({
 
         <div className="flex-1" />
 
-        <div className="hidden items-center gap-2 font-mono text-mono-sm md:flex">
+        <div className="hidden items-center gap-2 font-mono text-mono-sm min-[1100px]:flex">
           <Link
             href={resumeHref}
             className="shrink-0 whitespace-nowrap rounded-btn border border-line-2 px-2.5 py-1.5 text-fg transition-colors duration-150 hover:border-fg-3"
@@ -89,7 +89,7 @@ export default function Header({
           aria-label="Toggle menu"
           aria-expanded={open}
           onClick={() => setOpen((o) => !o)}
-          className="grid h-8 w-8 place-items-center rounded-btn border border-line bg-surface-1 text-fg md:hidden"
+          className="grid h-8 w-8 place-items-center rounded-btn border border-line bg-surface-1 text-fg min-[1100px]:hidden"
         >
           {open ? <X className="h-4 w-4" /> : <Menu className="h-4 w-4" />}
         </button>
@@ -98,7 +98,7 @@ export default function Header({
       {open ? (
         <nav
           className={cn(
-            "border-t border-line px-6 pb-5 pt-2 font-mono text-[15px] md:hidden",
+            "border-t border-line px-6 pb-5 pt-2 font-mono text-[15px] min-[1100px]:hidden",
             "flex flex-col",
           )}
           aria-label="Mobile navigation"
