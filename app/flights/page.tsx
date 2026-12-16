@@ -31,8 +31,8 @@ export default function FlightsPage() {
           <span className="text-[var(--text-2)]">Note:</span> flights before 2001
           aren&rsquo;t logged here. Earlier trips took me to Buffalo, the Azores,
           Lisbon, Madrid, Charleston, Atlanta, Jacksonville (NC), San Francisco,
-          Norfolk, Cherry Point &rarr; Frankfurt &rarr; Brussels &rarr; Al Jubayl,
-          San Bernardino, Miami, St. Thomas, and St. Croix, among others.
+          Norfolk, Cherry Point, Frankfurt, Brussels, Al Jubayl, San Bernardino,
+          Miami, St. Thomas, and St. Croix, among others.
         </p>
       </main>
       <Footer socials={socialLinks} />
