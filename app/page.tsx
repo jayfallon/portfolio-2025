@@ -175,7 +175,7 @@ export default function Home() {
 
   return (
     <>
-      <Header nav={nav} socials={socials} resumeHref="/resume" />
+      <Header nav={nav} />
       <main>
         <Hero
           name={personalInfo.name}

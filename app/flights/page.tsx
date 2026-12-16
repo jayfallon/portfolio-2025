@@ -23,7 +23,7 @@ export default function FlightsPage() {
 
   return (
     <>
-      <Header nav={nav} socials={socialLinks} resumeHref="/resume" />
+      <Header nav={nav} />
       <main className="mx-auto max-w-container px-6 py-[clamp(56px,7vw,96px)]">
         <SectionHeader number="05" title="Where I've flown" />
         <FlightMap />

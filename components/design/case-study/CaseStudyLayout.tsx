@@ -12,7 +12,7 @@ export default function CaseStudyLayout({ children }: { children: React.ReactNod
   ];
   return (
     <>
-      <Header nav={nav} socials={socialLinks} resumeHref="/resume" />
+      <Header nav={nav} />
       <main className="mx-auto max-w-container px-6 pb-[clamp(56px,7vw,96px)] pt-[clamp(32px,4vw,56px)]">
         {children}
       </main>
