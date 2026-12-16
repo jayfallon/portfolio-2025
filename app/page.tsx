@@ -50,6 +50,7 @@ export default function Home() {
 
   const knokr = findProject("Knokr");
   const zaaber = findProject("Zaaber");
+  const holdem = findProject("Hold'em Odds Trainer");
   const featured: FeaturedProject[] = [
     {
       title: "Knokr",
@@ -83,9 +84,25 @@ export default function Home() {
         { value: "195", accent: "k", label: "lines TS" },
       ],
     },
+    {
+      title: "Hold'em Odds Trainer",
+      url: holdem?.url ?? "/projects/holdem-odds-trainer",
+      dates: "2026 — present",
+      live: true,
+      description:
+        "Teaches the maths behind every call in Texas Hold'em. Count outs, estimate equity and price every decision from the blinds to the river, across four levels and a 6-max table.",
+      tags: ["next.js", "typescript", "react", "css", "railway"],
+      image: holdem ? imageFor(holdem) : undefined,
+      stats: [
+        { value: "4", label: "levels" },
+        { value: "990", label: "river hands" },
+        { value: "6-max", label: "table" },
+        { value: "77", label: "tests" },
+      ],
+    },
   ];
 
-  const activeTitles = ["Knokr Base", "Knokr Experiments", "Hold'em Odds Trainer"];
+  const activeTitles = ["Knokr Base", "Knokr Experiments"];
   const active: WorkProject[] = activeTitles
     .map((t) => findProject(t))
     .filter(Boolean)
