@@ -144,10 +144,14 @@ body {
   height: auto;
   display: block;
 }
+.fm .fm-world {
+  transition: none;
+}
 .fm .fm-land {
   fill: #050607;
   stroke: #000;
   stroke-width: 0.5;
+  vector-effect: non-scaling-stroke;
 }
 [data-theme="light"] .fm .fm-land {
   fill: #c8c4b8;
@@ -159,6 +163,7 @@ body {
   stroke-width: 1;
   stroke-linecap: round;
   opacity: 0.6;
+  vector-effect: non-scaling-stroke;
 }
 .fm .fm-arc.fm-current {
   stroke: var(--accent);
@@ -175,11 +180,13 @@ body {
   stroke: transparent;
   stroke-width: 10;
   cursor: pointer;
+  vector-effect: non-scaling-stroke;
 }
 .fm .fm-ap {
   fill: var(--text);
   stroke: var(--bg);
   stroke-width: 1.5;
+  vector-effect: non-scaling-stroke;
 }
 .fm .fm-ap-label {
   font-family: var(--font-mono);

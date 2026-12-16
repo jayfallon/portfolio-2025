@@ -74,7 +74,8 @@ export default function FlightMap() {
       const path = d3.geoPath(proj);
       const svg = d3.select(root.querySelector("#fm-svg") as SVGSVGElement).attr("viewBox", `0 0 ${W} ${H}`);
       svg.selectAll("*").remove();
-      svg
+      const gWorld = svg.append("g").attr("class", "fm-world");
+      gWorld
         .append("path")
         .attr("class", "fm-land")
         // eslint-disable-next-line @typescript-eslint/no-explicit-any
@@ -87,7 +88,7 @@ export default function FlightMap() {
         coordinates: [f.from, ...(f.via || []), f.to].map(ll),
       });
 
-      const gArcs = svg.append("g");
+      const gArcs = gWorld.append("g");
       const arcs = gArcs
         .selectAll<SVGPathElement, Flight>("path.fm-arc")
         .data(flights)
@@ -95,7 +96,7 @@ export default function FlightMap() {
         .attr("class", "fm-arc")
         // eslint-disable-next-line @typescript-eslint/no-explicit-any
         .attr("d", (f) => path(geom(f) as any) ?? "");
-      const hits = svg
+      const hits = gWorld
         .append("g")
         .selectAll<SVGPathElement, Flight>("path.fm-hit")
         .data(flights)
@@ -104,8 +105,8 @@ export default function FlightMap() {
         // eslint-disable-next-line @typescript-eslint/no-explicit-any
         .attr("d", (f) => path(geom(f) as any) ?? "");
 
-      const gAp = svg.append("g");
-      const plane = svg
+      const gAp = gWorld.append("g");
+      const plane = gWorld
         .append("text")
         .attr("class", "fm-plane")
         .attr("text-anchor", "middle")
@@ -155,6 +156,55 @@ export default function FlightMap() {
           tip.style.display = "none";
           arcs.classed("fm-hover", false);
         });
+
+      const tripAirportCodes = (t: Trip) => {
+        const s = new Set<string>();
+        flights
+          .filter((f) => f.trip === t.id)
+          .forEach((f) => [f.from, ...(f.via || []), f.to].forEach((c) => s.add(c)));
+        return s;
+      };
+      const tripExtent = (t: Trip): [[number, number], [number, number]] => {
+        const pts = Array.from(tripAirportCodes(t)).map((c) => proj(ll(c)) as [number, number]);
+        const xs = pts.map((p) => p[0]);
+        const ys = pts.map((p) => p[1]);
+        return [
+          [Math.min(...xs), Math.min(...ys)],
+          [Math.max(...xs), Math.max(...ys)],
+        ];
+      };
+      let currentZoomTrip: string | null = null;
+      let currentK = 1;
+      const applyZoom = (k: number, tx: number, ty: number, dur: number) => {
+        currentK = k;
+        gWorld
+          .transition()
+          .duration(dur)
+          .ease(d3.easeCubicInOut)
+          .attr("transform", `translate(${tx},${ty}) scale(${k})`);
+        apDots.transition().duration(dur).attr("r", 3 / k);
+        apLabels.transition().duration(dur).attr("font-size", 10 / k);
+        plane.transition().duration(dur).attr("font-size", 18 / k);
+      };
+      const zoomToTrip = (t: Trip, dur = 700) => {
+        if (currentZoomTrip === t.id) return;
+        currentZoomTrip = t.id;
+        const [[x0, y0], [x1, y1]] = tripExtent(t);
+        const PAD = 50;
+        const w = Math.max(50, x1 - x0) + PAD * 2;
+        const h = Math.max(50, y1 - y0) + PAD * 2;
+        const k = Math.min(Math.min(W / w, H / h), 6);
+        const cx = (x0 + x1) / 2;
+        const cy = (y0 + y1) / 2;
+        const tx = W / 2 - cx * k;
+        const ty = H / 2 - cy * k;
+        applyZoom(k, tx, ty, dur);
+      };
+      const zoomToWorld = (dur = 700) => {
+        if (currentZoomTrip === null) return;
+        currentZoomTrip = null;
+        applyZoom(1, 0, 0, dur);
+      };
 
       function fmtDate(s: string) {
         const [y, m, d] = s.split("-");
@@ -246,6 +296,9 @@ export default function FlightMap() {
             .flatMap((f) => [f.from, ...(f.via || []), f.to]),
         );
         apLabels.style("display", (c) => (!showAll && tripCodes.has(c) ? null : "none"));
+
+        if (showAll) zoomToWorld();
+        else zoomToTrip(trip);
 
         const tripCount = trips.indexOf(trip) + 1;
         const countryCount = new Set(Array.from(seen).map((c) => airports[c].country)).size;
