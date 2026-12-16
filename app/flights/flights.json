@@ -5,7 +5,7 @@
   "distance": "great-circle (haversine, R=3958.8 mi), airport to airport",
   "notes": "Trip 'start' is the date logged at the start of each trip; flights within a trip are in order but individually undated. Pre-2015 trips (first flight after 9/11 through Columbus Day 2015) are undated.",
   "total_flights": 197,
-  "total_miles": 302975,
+  "total_miles": 306001,
   "total_trips": 33,
   "total_airports": 56
  },
@@ -422,7 +422,7 @@
    "end": null,
    "era": "pre-2015",
    "flights": 4,
-   "miles": 3946
+   "miles": 6972
   },
   {
    "id": "t03",
@@ -517,7 +517,7 @@
   {
    "id": "t12",
    "seq": 12,
-   "label": "Korea, Vietnam & Cambodia",
+   "label": "Korea, Thailand, Vietnam & Cambodia",
    "start": "2011",
    "end": "2012",
    "era": "pre-2015",
@@ -797,8 +797,8 @@
    "seq": 8,
    "trip": "t02",
    "from": "LHR",
-   "to": "AMS",
-   "miles": 230
+   "to": "BOS",
+   "miles": 3256
   },
   {
    "id": "f009",

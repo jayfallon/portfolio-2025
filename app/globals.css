@@ -190,11 +190,11 @@ body {
 }
 .fm .fm-ap-label {
   font-family: var(--font-mono);
-  font-size: 10px;
+  font-size: 7px;
   fill: var(--text-2);
   paint-order: stroke;
   stroke: var(--bg);
-  stroke-width: 3px;
+  stroke-width: 1.5px;
   pointer-events: none;
 }
 .fm .fm-tip {

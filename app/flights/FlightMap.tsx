@@ -191,7 +191,7 @@ export default function FlightMap() {
           .ease(d3.easeCubicInOut)
           .attr("transform", `translate(${tx},${ty}) scale(${k})`);
         apDots.transition().duration(dur).attr("r", 3 / k);
-        apLabels.transition().duration(dur).attr("font-size", 10 / k);
+        apLabels.transition().duration(dur).attr("font-size", 7 / k);
         plane.transition().duration(dur).attr("font-size", 18 / k);
       };
       const zoomToTrip = (t: Trip, dur = 700) => {
