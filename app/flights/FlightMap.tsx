@@ -2,6 +2,7 @@
 
 import { useEffect, useRef } from "react";
 import * as d3 from "d3";
+import "d3-transition";
 import { feature } from "topojson-client";
 import type { Topology } from "topojson-specification";
 import flightsData from "./flights.json";
