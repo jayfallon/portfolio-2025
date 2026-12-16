@@ -95,9 +95,9 @@ export default function Home() {
       image: holdem ? imageFor(holdem) : undefined,
       stats: [
         { value: "4", label: "levels" },
-        { value: "990", label: "river hands" },
-        { value: "6-max", label: "table" },
-        { value: "77", label: "tests" },
+        { value: "4", label: "play modes" },
+        { value: "1–6", label: "opponents" },
+        { value: "exact", label: "equity" },
       ],
     },
   ];
