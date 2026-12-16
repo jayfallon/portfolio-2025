@@ -60,7 +60,7 @@ export default function Header({
         <div className="hidden items-center gap-2 font-mono text-mono-sm md:flex">
           <Link
             href={resumeHref}
-            className="rounded-btn border border-line-2 px-2.5 py-1.5 text-fg transition-colors duration-150 hover:border-fg-3"
+            className="shrink-0 whitespace-nowrap rounded-btn border border-line-2 px-2.5 py-1.5 text-fg transition-colors duration-150 hover:border-fg-3"
           >
             resume ↗
           </Link>
