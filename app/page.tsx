@@ -96,8 +96,8 @@ export default function Home() {
       stats: [
         { value: "4", label: "levels" },
         { value: "4", label: "play modes" },
-        { value: "1–6", label: "opponents" },
-        { value: "exact", label: "equity" },
+        { value: "1 vs many", label: "opponents" },
+        { value: "77", label: "tests" },
       ],
     },
   ];
