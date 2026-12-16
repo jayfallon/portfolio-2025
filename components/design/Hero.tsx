@@ -37,13 +37,13 @@ export default function Hero({
             "radial-gradient(ellipse 70% 80% at 25% 10%, #000 20%, transparent 75%)",
         }}
       />
-      <div className="relative mx-auto flex max-w-container flex-col items-stretch gap-6 px-6 pb-[clamp(48px,6vw,88px)] pt-[clamp(56px,8vw,120px)] min-[1100px]:flex-row min-[1100px]:flex-wrap min-[1100px]:items-end min-[1100px]:gap-12">
+      <div className="relative mx-auto flex max-w-container flex-col items-stretch gap-6 px-6 pb-8 pt-10 min-[1100px]:flex-row min-[1100px]:flex-wrap min-[1100px]:items-end min-[1100px]:gap-12 min-[1100px]:pb-[clamp(48px,6vw,88px)] min-[1100px]:pt-[clamp(56px,8vw,120px)]">
         <div className="min-w-0 flex-[1_1_580px]">
-          <div className="mb-5 font-mono text-mono-md text-fg-3">
+          <div className="mb-3 font-mono text-mono-md text-fg-3 min-[1100px]:mb-5">
             <span className="text-accent-text">$</span> whoami
           </div>
           <h1 className="font-sans text-display text-fg">{name}</h1>
-          <div className="mt-6 flex flex-wrap items-center gap-x-2.5 gap-y-1.5 font-mono text-mono-md text-fg-2">
+          <div className="mt-4 flex flex-wrap items-center gap-x-2.5 gap-y-1.5 font-mono text-mono-md text-fg-2 min-[1100px]:mt-6">
             {titles.map((t, i) => (
               <span key={t} className="inline-flex items-center gap-2.5">
                 {i > 0 ? <span className="text-fg-3">/</span> : null}
@@ -51,8 +51,8 @@ export default function Hero({
               </span>
             ))}
           </div>
-          <p className="mt-6 max-w-[580px] text-lead text-fg-2">{lead}</p>
-          <div className="mt-8 flex flex-wrap gap-2.5">
+          <p className="mt-4 max-w-[580px] text-lead text-fg-2 min-[1100px]:mt-6">{lead}</p>
+          <div className="mt-5 flex flex-wrap gap-2.5 min-[1100px]:mt-8">
             <Button href={resumeHref} variant="primary">
               View resume <span aria-hidden>↗</span>
             </Button>
