@@ -171,28 +171,86 @@ export default function FlightMap() {
         apLabels.transition().duration(dur).attr("font-size", 7 / k);
         plane.transition().duration(dur).attr("font-size", 18 / k);
       };
+      const zoomToExtent = (
+        x0: number,
+        y0: number,
+        x1: number,
+        y1: number,
+        pad: number,
+        cap: number,
+        dur: number,
+      ) => {
+        const w = x1 - x0 + pad * 2;
+        const h = y1 - y0 + pad * 2;
+        const k = Math.min(Math.min(W / w, H / h), cap);
+        const cx = (x0 + x1) / 2;
+        const cy = (y0 + y1) / 2;
+        applyZoom(k, W / 2 - cx * k, H / 2 - cy * k, dur);
+      };
       const zoomToFlight = (f: Flight, dur = 600) => {
         const key = "f:" + f.seq;
         if (currentZoomKey === key) return;
         currentZoomKey = key;
-        const pts: [number, number][] = [f.from, ...(f.via || []), f.to].map(
+        const pts = [f.from, ...(f.via || []), f.to].map(
           (c) => proj(ll(c)) as [number, number],
         );
         const xs = pts.map((p) => p[0]);
         const ys = pts.map((p) => p[1]);
-        const x0 = Math.min(...xs);
-        const x1 = Math.max(...xs);
-        const y0 = Math.min(...ys);
-        const y1 = Math.max(...ys);
-        const PAD = 20;
-        const w = (x1 - x0) + PAD * 2;
-        const h = (y1 - y0) + PAD * 2;
-        const k = Math.min(Math.min(W / w, H / h), 24);
-        const cx = (x0 + x1) / 2;
-        const cy = (y0 + y1) / 2;
-        const tx = W / 2 - cx * k;
-        const ty = H / 2 - cy * k;
-        applyZoom(k, tx, ty, dur);
+        zoomToExtent(
+          Math.min(...xs),
+          Math.min(...ys),
+          Math.max(...xs),
+          Math.max(...ys),
+          20,
+          24,
+          dur,
+        );
+      };
+      const zoomToTripCluster = (t: Trip, dur = 700) => {
+        const key = "t:" + t.id;
+        if (currentZoomKey === key) return;
+        currentZoomKey = key;
+        // Collect unique airports for the trip.
+        const codes = new Set<string>();
+        flights
+          .filter((f) => f.trip === t.id)
+          .forEach((f) =>
+            [f.from, ...(f.via || []), f.to].forEach((c) => codes.add(c)),
+          );
+        const pts = Array.from(codes).map(
+          (c) => proj(ll(c)) as [number, number],
+        );
+        // Keep only airports whose nearest neighbor is tight (≤ 2x median
+        // nearest-neighbor distance). That drops a BOS home-base from a
+        // Honduras cluster and keeps SAP/LCE/RTB; same for SE Asia.
+        let keep = pts;
+        if (pts.length >= 4) {
+          const nearest = pts.map((p) => {
+            let m = Infinity;
+            for (const q of pts) {
+              if (q === p) continue;
+              const d = Math.hypot(p[0] - q[0], p[1] - q[1]);
+              if (d < m) m = d;
+            }
+            return m;
+          });
+          const sorted = [...nearest].sort((a, b) => a - b);
+          const median = sorted[Math.floor(sorted.length / 2)];
+          const thr = median * 2.5;
+          keep = pts.filter((_, i) => nearest[i] <= thr);
+          if (keep.length < 2) keep = pts;
+        }
+        const xs = keep.map((p) => p[0]);
+        const ys = keep.map((p) => p[1]);
+        zoomToExtent(
+          Math.min(...xs),
+          Math.min(...ys),
+          Math.max(...xs),
+          Math.max(...ys),
+          30,
+          20,
+          dur,
+        );
       };
       const zoomToWorld = (dur = 700) => {
         if (currentZoomKey === null) return;
@@ -223,7 +281,7 @@ export default function FlightMap() {
         s.className = "fm-seg";
         s.style.flexGrow = String(t.flights);
         s.title = `${t.label} (${t.flights} flights)`;
-        s.onclick = () => set(t.last!);
+        s.onclick = () => set(t.last!, "trip");
         strip.appendChild(s);
         t.el = s;
       });
@@ -295,7 +353,7 @@ export default function FlightMap() {
         });
       }
 
-      function set(n: number) {
+      function set(n: number, zoomMode: "flight" | "trip" = "flight") {
         overview = false;
         n = Math.max(1, Math.min(flights.length, n));
         range.value = String(n);
@@ -328,6 +386,7 @@ export default function FlightMap() {
         );
 
         if (showAll) zoomToWorld();
+        else if (zoomMode === "trip") zoomToTripCluster(trip);
         else zoomToFlight(cur);
 
         const tripCount = trips.indexOf(trip) + 1;
@@ -455,12 +514,15 @@ export default function FlightMap() {
       ($("fm-prev") as HTMLButtonElement).onclick = () => {
         stopPlay();
         const i = trips.indexOf(curTrip());
-        set(i > 0 ? trips[i - 1].last! : 1);
+        set(i > 0 ? trips[i - 1].last! : 1, "trip");
       };
       ($("fm-next") as HTMLButtonElement).onclick = () => {
         stopPlay();
         const t = curTrip();
-        set(+range.value === t.last ? (trips[trips.indexOf(t) + 1] || t).last! : t.last!);
+        set(
+          +range.value === t.last ? (trips[trips.indexOf(t) + 1] || t).last! : t.last!,
+          "trip",
+        );
       };
       ($("fm-all") as HTMLButtonElement).onclick = () => {
         stopPlay();
