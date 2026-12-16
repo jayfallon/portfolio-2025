@@ -274,7 +274,43 @@ export default function FlightMap() {
       const range = $("fm-range") as HTMLInputElement;
       range.max = String(flights.length);
 
+      const allSeen = new Set<string>();
+      flights.forEach((f) =>
+        [f.from, ...(f.via || []), f.to].forEach((c) => allSeen.add(c)),
+      );
+      const totalMiles = flights.reduce((s, f) => s + f.miles, 0);
+      const totalCountries = new Set(
+        Array.from(allSeen).map((c) => airports[c].country),
+      ).size;
+
+      let overview = false;
+      function showOverview() {
+        overview = true;
+        arcs.style("display", "none").classed("fm-current", false);
+        hits.style("display", "none");
+        apDots.style("display", (c) => (allSeen.has(c) ? null : "none"));
+        apLabels.style("display", "none");
+        zoomToWorld();
+        $("fm-flights").textContent = fmt(flights.length);
+        $("fm-miles").textContent = fmt(totalMiles);
+        $("fm-trips").textContent = fmt(trips.length);
+        $("fm-airports").textContent = fmt(allSeen.size);
+        $("fm-countries").textContent = String(totalCountries);
+        $("fm-flights-label").textContent = "Flights";
+        $("fm-miles-label").textContent = "Miles";
+        $("fm-trips-label").textContent = "Trips";
+        $("fm-airports-label").textContent = "Airports";
+        $("fm-countries-label").textContent = "Countries";
+        $("fm-trip").textContent = "All destinations";
+        $("fm-when").textContent = "2001 – present";
+        trips.forEach((t) => {
+          t.el?.classList.remove("fm-active");
+          t.el?.classList.remove("fm-done");
+        });
+      }
+
       function set(n: number) {
+        overview = false;
         n = Math.max(1, Math.min(flights.length, n));
         range.value = String(n);
         const cur = flights[n - 1];
@@ -298,12 +334,12 @@ export default function FlightMap() {
           [f.from, ...(f.via || []), f.to].forEach((c) => seen.add(c));
         });
         apDots.style("display", (c) => (seen.has(c) ? null : "none"));
-        const tripCodes = new Set(
-          flights
-            .filter((f) => f.trip === trip.id && f.seq <= n)
-            .flatMap((f) => [f.from, ...(f.via || []), f.to]),
+        // Only label the current flight's endpoints — showing every trip
+        // airport at once was unreadable for dense SE Asia/Honduras trips.
+        const curCodes = new Set([cur.from, ...(cur.via || []), cur.to]);
+        apLabels.style("display", (c) =>
+          !showAll && curCodes.has(c) ? null : "none",
         );
-        apLabels.style("display", (c) => (!showAll && tripCodes.has(c) ? null : "none"));
 
         if (showAll) zoomToWorld();
         else zoomToTrip(trip);
@@ -330,23 +366,27 @@ export default function FlightMap() {
 
       const playBtn = $("fm-play") as HTMLButtonElement;
       const FLIGHT_MS = 900;
+      const ZOOM_MS = 500;
+      const WORLD_HOLD_MS = 300;
       let rafId: number | null = null;
+      let pendingTimeout: number | null = null;
+      const clearPending = () => {
+        if (pendingTimeout != null) {
+          clearTimeout(pendingTimeout);
+          pendingTimeout = null;
+        }
+      };
       const stopPlay = () => {
         playing = false;
         if (rafId != null) cancelAnimationFrame(rafId);
         rafId = null;
+        clearPending();
         plane.style("display", "none");
         playBtn.textContent = "▸ Play";
         playBtn.setAttribute("aria-label", "Play animation");
       };
-      const animateFlight = (n: number) => {
+      const doAnimateFlight = (n: number, f: Flight) => {
         if (!playing) return;
-        if (n > flights.length) {
-          stopPlay();
-          return;
-        }
-        const f = flights[n - 1];
-        set(n);
         const arcNode = arcs.filter((d) => d === f).node() as SVGPathElement | null;
         if (!arcNode) {
           animateFlight(n + 1);
@@ -367,11 +407,57 @@ export default function FlightMap() {
         };
         rafId = requestAnimationFrame(step);
       };
+      const animateFlight = (n: number) => {
+        if (!playing) return;
+        if (n > flights.length) {
+          // End of all flights — zoom out to world and stop.
+          plane.style("display", "none");
+          zoomToWorld(ZOOM_MS);
+          pendingTimeout = window.setTimeout(() => {
+            pendingTimeout = null;
+            stopPlay();
+          }, ZOOM_MS);
+          return;
+        }
+        const f = flights[n - 1];
+        const prev = n > 1 ? flights[n - 2] : null;
+        const isTripBoundary = prev && prev.trip !== f.trip;
+        if (isTripBoundary) {
+          // Zoom out to world between trips, hold briefly, then dive into
+          // the new trip before animating the first flight.
+          plane.style("display", "none");
+          zoomToWorld(ZOOM_MS);
+          pendingTimeout = window.setTimeout(() => {
+            pendingTimeout = null;
+            if (!playing) return;
+            set(n);
+            pendingTimeout = window.setTimeout(() => {
+              pendingTimeout = null;
+              if (!playing) return;
+              doAnimateFlight(n, f);
+            }, ZOOM_MS);
+          }, ZOOM_MS + WORLD_HOLD_MS);
+          return;
+        }
+        set(n);
+        doAnimateFlight(n, f);
+      };
       const startPlay = () => {
         playing = true;
         playBtn.textContent = "❚❚ Pause";
         playBtn.setAttribute("aria-label", "Pause animation");
-        const from = +range.value >= flights.length ? 1 : +range.value + 1;
+        const from =
+          overview || +range.value >= flights.length ? 1 : +range.value + 1;
+        if (overview) {
+          // From overview, give the first trip a moment to zoom in.
+          set(from);
+          pendingTimeout = window.setTimeout(() => {
+            pendingTimeout = null;
+            if (!playing) return;
+            doAnimateFlight(from, flights[from - 1]);
+          }, ZOOM_MS);
+          return;
+        }
         animateFlight(from);
       };
 
@@ -396,7 +482,7 @@ export default function FlightMap() {
       };
       playBtn.onclick = () => (playing ? stopPlay() : startPlay());
 
-      set(flights.length);
+      showOverview();
 
       cleanup = stopPlay;
     })();
