@@ -16,6 +16,8 @@ Then you fold or call. Feedback shows the right answer for each step, every out 
 
 **Play: a whole hand.** One hand from the blinds to the river against computer opponents. On every street you type your odds of winning first; the buttons unlock once you have. Then you fold, check, call, bet or raise in turn. After each choice you see your real odds, how close you were, your out cards, whether the play was right and why, and the next card is dealt for the same hand. The opponents are simple bots that play by hand strength with some randomness and the odd bluff. At the end, a table shows every street: what you said, your real odds, your play and the right play.
 
+**Table: a real-looking game.** A 6-max table drawn the way a player sees it: an oval felt, five computer opponents in their seats with face-down cards, bet chips in front of them, the pot and board in the middle and your cards at the bottom. The bots act one at a time, the button moves every hand, and stacks carry over (a busted player rebuys). You fold, call, check, bet or raise with Min, ½ pot, Pot, All-in presets or a slider. Your odds of winning sit by your cards on every street, from the blinds to the river, and update when someone folds. Nothing is graded: it's the step from the trainer to a real table.
+
 **Four levels:**
 
 | Level | How it works |
@@ -46,12 +48,12 @@ Each level mixes flop, turn and river hands, or you can pick one street. Alongsi
 - `lib/poker.ts` also counts river hands: every two-card hand an opponent could hold, how many beat you, and the groups they fall into.
 - `lib/game.ts` runs whole hands: blinds, betting rounds with raises and all-ins, showdowns and split pots, Monte Carlo equity, the bots, and the grading of each decision and each odds estimate.
 - `lib/levels.ts` describes each level as data: table sizes, streets, money units, hints, timer and grading tolerances.
-- React components render the table (seats, dealer button, board, pot, action log), the guided Beginner lesson, the quiz for the other levels, river hands, Play, the drills, the cheat sheet and the documentation. A small design-token stylesheet drives light and dark themes; fonts are self-hosted at build time.
+- React components render the table (seats, dealer button, board, pot, action log), the guided Beginner lesson, the quiz for the other levels, river hands, Play, the Table, the drills, the cheat sheet and the documentation. A small design-token stylesheet drives light and dark themes; fonts are self-hosted at build time.
 - Hosted as a free static Railway Website; every push to `main` deploys automatically.
 
 ## Testing
 
-An engine test script (`npm run test:engine`) runs 74 checks:
+An engine test script (`npm run test:engine`) runs 77 checks:
 
 - Hand rankings and the frequency of each 7-card hand category against known values.
 - Known draws give the right outs: flush draw 9, open-ended straight draw 8, pocket pair to a set 2, two overcards 6.
@@ -59,6 +61,7 @@ An engine test script (`npm run test:engine`) runs 74 checks:
 - Every level's generator: answers stay balanced between call and fold, the rule and exact answer agree on every decision, and the number of opponents in the hand matches the number picked.
 - River hands: a quads board ties all 990 hands, a royal flush beats them all, verdicts at the value, check and bluff lines, and group descriptions ("any 9" only when it's true).
 - Full hands: 400 simulated games with random choices all finish, chips always add up, no stack goes negative, and every street is reached; equity matches known results (AA vs KK ≈ 82%).
+- Table mode: names, button and stacks carry from hand to hand, a busted player rebuys, and 30 hands in a row at one table all finish with the chips adding up.
 
 ## What it enables
 

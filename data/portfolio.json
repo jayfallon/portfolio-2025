@@ -241,9 +241,9 @@
         },
         {
           "title": "Hold'em Odds Trainer",
-          "category": "In Development",
+          "category": "Active",
           "url": "/projects/holdem-odds-trainer",
-          "description": "Hold'em Odds Trainer is a web app that teaches the maths behind every call in Texas Hold'em. You sit at a table of up to seven players, the action comes round to you, and you decide what to do. On the flop and turn you count your outs, turn them into a chance of winning, and work out the equity the price of a call demands. On the river you count the hands that beat you and choose to check, bet for value or bluff. In Play mode you take one whole hand from the blinds to the river against computer opponents, working out your odds again on every street. The app grades each step against an exact calculation and shows which cards helped you and why. Four levels take a first-time learner from guided, step-by-step lessons with every card face-up to timed, multiway hands where opponents' cards stay hidden, as in a real game. It's built mobile-first, with a two-column layout on laptops and light and dark themes.",
+          "description": "Hold'em Odds Trainer is a web app that teaches the maths behind every call in Texas Hold'em. You sit at a table of up to seven players, the action comes round to you, and you decide what to do. On the flop and turn you count your outs, turn them into a chance of winning, and work out the equity the price of a call demands. On the river you count the hands that beat you and choose to check, bet for value or bluff. In Play mode you take one whole hand from the blinds to the river against computer opponents, working out your odds again on every street. In Table mode you sit at a 6-max table laid out like a real game and play hand after hand, with your odds shown as you go. The app grades each step against an exact calculation and shows which cards helped you and why. Four levels take a first-time learner from guided, step-by-step lessons with every card face-up to timed, multiway hands where opponents' cards stay hidden, as in a real game. It's built mobile-first, with a two-column layout on laptops and light and dark themes.",
           "technologies": [
             "Next.js",
             "React",
