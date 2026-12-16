@@ -10,7 +10,7 @@ export default function StatusPanel({
   rows: Row[];
 }) {
   return (
-    <aside className="w-full flex-1 overflow-hidden rounded-panel border border-line bg-surface-1 text-[14px] lg:max-w-[420px]">
+    <aside className="w-full flex-1 overflow-hidden rounded-panel border border-line bg-surface-1 text-[14px] min-[1100px]:max-w-[420px]">
       <div className="flex items-center justify-between border-b border-line bg-surface-2 px-3.5 py-2.5 font-mono text-mono-xs uppercase tracking-[.08em] text-fg-3">
         <span>{filename}</span>
         {available ? (
