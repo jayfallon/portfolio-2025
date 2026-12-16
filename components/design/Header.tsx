@@ -114,26 +114,30 @@ export default function Header({
               {item.label.toLowerCase()}
             </Link>
           ))}
-          <div className="flex gap-2 pt-4 text-[13px]">
+          <div className="flex items-center gap-2 pt-4 font-mono text-mono-sm">
             <Link
               href={resumeHref}
               onClick={() => setOpen(false)}
-              className="flex-1 rounded-btn border border-line-2 px-3 py-2.5 text-center text-fg"
+              className="shrink-0 whitespace-nowrap rounded-btn border border-line-2 px-2.5 py-1.5 text-fg transition-colors duration-150 hover:border-fg-3"
             >
               resume ↗
             </Link>
-            {socials.map((s) => (
-              <a
-                key={s.platform}
-                href={s.url}
-                target="_blank"
-                rel="noreferrer"
-                aria-label={s.platform}
-                className="rounded-btn border border-line px-3.5 py-2.5 text-fg-2"
-              >
-                {abbrFor(s.platform)}
-              </a>
-            ))}
+            <span aria-hidden className="mx-1.5 h-5 w-px bg-line" />
+            {socials.map((s) => {
+              const Icon = iconFor(s.platform);
+              return (
+                <a
+                  key={s.platform}
+                  href={s.url}
+                  target="_blank"
+                  rel="noreferrer"
+                  aria-label={s.platform}
+                  className="grid h-8 w-8 place-items-center rounded-btn text-fg-2 transition-colors duration-150 hover:bg-surface-2 hover:text-fg"
+                >
+                  {Icon ? <Icon className="h-4 w-4" aria-hidden /> : abbrFor(s.platform)}
+                </a>
+              );
+            })}
           </div>
         </nav>
       ) : null}
