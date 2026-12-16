@@ -184,10 +184,10 @@ export default function FlightMap() {
         const x1 = Math.max(...xs);
         const y0 = Math.min(...ys);
         const y1 = Math.max(...ys);
-        const PAD = 60;
-        const w = Math.max(40, x1 - x0) + PAD * 2;
-        const h = Math.max(40, y1 - y0) + PAD * 2;
-        const k = Math.min(Math.min(W / w, H / h), 14);
+        const PAD = 20;
+        const w = (x1 - x0) + PAD * 2;
+        const h = (y1 - y0) + PAD * 2;
+        const k = Math.min(Math.min(W / w, H / h), 24);
         const cx = (x0 + x1) / 2;
         const cy = (y0 + y1) / 2;
         const tx = W / 2 - cx * k;
