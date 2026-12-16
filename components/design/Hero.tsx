@@ -38,7 +38,7 @@ export default function Hero({
         }}
       />
       <div className="relative mx-auto flex max-w-container flex-col items-stretch gap-6 px-6 pb-8 pt-10 min-[1100px]:flex-row min-[1100px]:flex-wrap min-[1100px]:items-end min-[1100px]:gap-12 min-[1100px]:pb-[clamp(48px,6vw,88px)] min-[1100px]:pt-[clamp(56px,8vw,120px)]">
-        <div className="min-w-0 flex-[1_1_580px]">
+        <div className="w-full min-w-0 min-[1100px]:flex-[1_1_580px]">
           <div className="mb-3 font-mono text-mono-md text-fg-3 min-[1100px]:mb-5">
             <span className="text-accent-text">$</span> whoami
           </div>
