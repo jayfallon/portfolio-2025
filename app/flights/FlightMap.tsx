@@ -158,30 +158,7 @@ export default function FlightMap() {
           arcs.classed("fm-hover", false);
         });
 
-      const tripExtent = (t: Trip): [[number, number], [number, number]] => {
-        // Collect one projected point per airport appearance across the trip's
-        // flights, so hub/destination airports outweigh a single BOS round-trip.
-        const pts: [number, number][] = [];
-        flights
-          .filter((f) => f.trip === t.id)
-          .forEach((f) =>
-            [f.from, ...(f.via || []), f.to].forEach((c) => {
-              pts.push(proj(ll(c)) as [number, number]);
-            }),
-          );
-        const xs = pts.map((p) => p[0]).sort((a, b) => a - b);
-        const ys = pts.map((p) => p[1]).sort((a, b) => a - b);
-        // On trips with 5+ appearances, trim 20% off each end so a home
-        // airport visited only at the start/end doesn't drag the bbox.
-        const trim = pts.length >= 5 ? 0.2 : 0;
-        const q = (arr: number[], p: number) =>
-          arr[Math.min(arr.length - 1, Math.floor(arr.length * p))];
-        return [
-          [q(xs, trim), q(ys, trim)],
-          [q(xs, 1 - trim), q(ys, 1 - trim)],
-        ];
-      };
-      let currentZoomTrip: string | null = null;
+      let currentZoomKey: string | null = null;
       let currentK = 1;
       const applyZoom = (k: number, tx: number, ty: number, dur: number) => {
         currentK = k;
@@ -194,14 +171,23 @@ export default function FlightMap() {
         apLabels.transition().duration(dur).attr("font-size", 7 / k);
         plane.transition().duration(dur).attr("font-size", 18 / k);
       };
-      const zoomToTrip = (t: Trip, dur = 700) => {
-        if (currentZoomTrip === t.id) return;
-        currentZoomTrip = t.id;
-        const [[x0, y0], [x1, y1]] = tripExtent(t);
-        const PAD = 30;
+      const zoomToFlight = (f: Flight, dur = 600) => {
+        const key = "f:" + f.seq;
+        if (currentZoomKey === key) return;
+        currentZoomKey = key;
+        const pts: [number, number][] = [f.from, ...(f.via || []), f.to].map(
+          (c) => proj(ll(c)) as [number, number],
+        );
+        const xs = pts.map((p) => p[0]);
+        const ys = pts.map((p) => p[1]);
+        const x0 = Math.min(...xs);
+        const x1 = Math.max(...xs);
+        const y0 = Math.min(...ys);
+        const y1 = Math.max(...ys);
+        const PAD = 60;
         const w = Math.max(40, x1 - x0) + PAD * 2;
         const h = Math.max(40, y1 - y0) + PAD * 2;
-        const k = Math.min(Math.min(W / w, H / h), 10);
+        const k = Math.min(Math.min(W / w, H / h), 14);
         const cx = (x0 + x1) / 2;
         const cy = (y0 + y1) / 2;
         const tx = W / 2 - cx * k;
@@ -209,8 +195,8 @@ export default function FlightMap() {
         applyZoom(k, tx, ty, dur);
       };
       const zoomToWorld = (dur = 700) => {
-        if (currentZoomTrip === null) return;
-        currentZoomTrip = null;
+        if (currentZoomKey === null) return;
+        currentZoomKey = null;
         applyZoom(1, 0, 0, dur);
       };
 
@@ -342,7 +328,7 @@ export default function FlightMap() {
         );
 
         if (showAll) zoomToWorld();
-        else zoomToTrip(trip);
+        else zoomToFlight(cur);
 
         const tripCount = trips.indexOf(trip) + 1;
         const countryCount = new Set(Array.from(seen).map((c) => airports[c].country)).size;
