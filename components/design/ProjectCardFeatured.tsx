@@ -15,6 +15,7 @@ export default function ProjectCardFeatured({
   tags,
   image,
   stats,
+  imageRight = false,
 }: {
   title: string;
   url: string;
@@ -24,13 +25,14 @@ export default function ProjectCardFeatured({
   tags: string[];
   image?: { src: string; alt: string };
   stats?: FeaturedStat[];
+  imageRight?: boolean; // image on the right (still on top when the card stacks)
 }) {
   return (
     <Link
       href={url}
-      className="group flex flex-wrap overflow-hidden rounded-card border border-line bg-surface-1 transition-all duration-200 hover:-translate-y-0.5 hover:border-line-2"
+      className={`group flex ${imageRight ? "flex-row-reverse" : ""} flex-wrap overflow-hidden rounded-card border border-line bg-surface-1 transition-all duration-200 hover:-translate-y-0.5 hover:border-line-2`}
     >
-      <div className="min-w-0 flex-[1_1_560px] border-r border-line">
+      <div className={`min-w-0 flex-[1_1_560px] border-line ${imageRight ? "border-l" : "border-r"}`}>
         {image ? (
           <div className="relative w-full" style={{ aspectRatio: "1.6" }}>
             <Image

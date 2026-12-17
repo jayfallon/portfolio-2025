@@ -69,7 +69,7 @@ export default function Work({
           className="mb-4"
         />
         <div className="flex flex-col gap-4">
-          {featured.map((p) => (
+          {featured.map((p, i) => (
             <ProjectCardFeatured
               key={p.title}
               title={p.title}
@@ -80,6 +80,7 @@ export default function Work({
               tags={p.tags}
               image={p.image}
               stats={p.stats}
+              imageRight={i % 2 === 1} // 1st, 3rd… left; 2nd, 4th… right
             />
           ))}
         </div>
