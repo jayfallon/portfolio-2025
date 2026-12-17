@@ -102,7 +102,7 @@ export default function Home() {
     },
   ];
 
-  const activeTitles = ["Knokr Base", "Knokr Experiments"];
+  const activeTitles = ["Kinkajú Café & Crème", "Knokr Base", "Knokr Experiments"];
   const active: WorkProject[] = activeTitles
     .map((t) => findProject(t))
     .filter(Boolean)
@@ -114,7 +114,7 @@ export default function Home() {
       image: imageFor(p!),
     }));
 
-  const inDevelopmentTitles = ["Kinkajú Café & Crème"];
+  const inDevelopmentTitles: string[] = [];
   const inDevelopment: WorkProject[] = inDevelopmentTitles
     .map((t) => findProject(t))
     .filter(Boolean)
