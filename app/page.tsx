@@ -55,7 +55,7 @@ export default function Home() {
   const mus = findProject("Mus Trainer");
   const cribbage = findProject("Cribbage Trainer");
   const goosebumps = findProject("Goosebumps Airways");
-  const kinkaju = findProject("Kinkajú Café & Crème");
+  const kinkaju = findProject("Kinkajú Kiosk System");
 
   const toWorkProject = (title: string): WorkProject | null => {
     const p = findProject(title);
@@ -127,7 +127,7 @@ export default function Home() {
       ],
     },
     {
-      title: "Kinkajú Café & Crème",
+      title: "Kinkajú Kiosk System",
       url: kinkaju?.url ?? "/projects/kinkaju",
       dates: "2026 — present",
       live: true,

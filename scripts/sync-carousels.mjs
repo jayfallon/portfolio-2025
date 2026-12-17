@@ -29,7 +29,7 @@ const COVER_OUT = path.join(__dirname, "..", "lib", "covers.generated.json");
 
 // slug → { dir, title }. dir only differs from slug for legacy knokr-* folders.
 const PROJECTS = {
-  kinkaju: { dir: "kinkaju", title: "Kinkajú Café & Crème" },
+  kinkaju: { dir: "kinkaju", title: "Kinkajú Kiosk System" },
   goosebumps: { dir: "goosebumps", title: "Goosebumps Airways" },
   "mus-trainer": { dir: "mus-trainer", title: "Mus Trainer" },
   "cribbage-trainer": { dir: "cribbage", title: "Cribbage Trainer" },
