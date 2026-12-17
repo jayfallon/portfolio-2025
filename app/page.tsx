@@ -51,8 +51,9 @@ export default function Home() {
   const knokr = findProject("Knokr");
   const zaaber = findProject("Zaaber");
   const holdem = findProject("Hold'em Odds Trainer");
+  const mus = findProject("Mus Trainer");
   const kinkaju = findProject("Kinkajú Café & Crème");
-  const featured: FeaturedProject[] = [
+  const featured: (FeaturedProject | FeaturedProject[])[] = [
     {
       title: "Knokr",
       url: knokr?.url ?? "/projects/knokr",
@@ -85,22 +86,40 @@ export default function Home() {
         { value: "195", accent: "k", label: "lines TS" },
       ],
     },
-    {
-      title: "Hold'em Odds Trainer",
-      url: holdem?.url ?? "/projects/holdem-odds-trainer",
-      dates: "2026 — present",
-      live: true,
-      description:
-        "Teaches the maths behind every call in Texas Hold'em. Count outs, estimate equity and price every decision from the blinds to the river, across four levels and a 6-max table.",
-      tags: ["next.js", "typescript", "react", "css", "railway"],
-      image: holdem ? imageFor(holdem) : undefined,
-      stats: [
-        { value: "4", label: "levels" },
-        { value: "4", label: "play modes" },
-        { value: "1 vs many", label: "opponents" },
-        { value: "77", label: "tests" },
-      ],
-    },
+    [
+      {
+        title: "Hold'em Odds Trainer",
+        url: holdem?.url ?? "/projects/holdem-odds-trainer",
+        dates: "2026 — present",
+        live: true,
+        description:
+          "Teaches the maths behind every call in Texas Hold'em. Count outs, estimate equity and price every decision from the blinds to the river, across four levels and a 6-max table.",
+        tags: ["next.js", "typescript", "react", "css", "railway"],
+        image: holdem ? imageFor(holdem) : undefined,
+        stats: [
+          { value: "4", label: "levels" },
+          { value: "4", label: "play modes" },
+          { value: "1 vs many", label: "opponents" },
+          { value: "77", label: "tests" },
+        ],
+      },
+      {
+        title: "Mus Trainer",
+        url: mus?.url ?? "/projects/mus-trainer",
+        dates: "2026 — present",
+        live: true,
+        description:
+          "Teaches Mus, the Basque card game for two teams of two. Count your odds, price every bet, and play whole hands from mus and discards to the count, in both 8-king and 4-king rule sets.",
+        tags: ["next.js", "typescript", "react", "css"],
+        image: mus ? imageFor(mus) : undefined,
+        stats: [
+          { value: "4", label: "lances" },
+          { value: "2", label: "rule sets" },
+          { value: "40", label: "to win" },
+          { value: "98", label: "tests" },
+        ],
+      },
+    ],
     {
       title: "Kinkajú Café & Crème",
       url: kinkaju?.url ?? "/projects/kinkaju",
@@ -119,7 +138,7 @@ export default function Home() {
     },
   ];
 
-  const activeTitles = ["Mus Trainer", "Knokr Base", "Knokr Experiments"];
+  const activeTitles = ["Knokr Base", "Knokr Experiments"];
   const active: WorkProject[] = activeTitles
     .map((t) => findProject(t))
     .filter(Boolean)

@@ -45,18 +45,21 @@ export default function Work({
   inactive,
   pastClient,
 }: {
-  featured: FeaturedProject[];
+  featured: (FeaturedProject | FeaturedProject[])[];
   active: WorkProject[];
   inDevelopment: WorkProject[];
   inactive: InactiveProject[];
   pastClient: PastProject[];
 }) {
+  const featuredFlat = featured.flatMap((row) => (Array.isArray(row) ? row : [row]));
   const total =
-    featured.length +
+    featuredFlat.length +
     active.length +
     inDevelopment.length +
     inactive.length +
     pastClient.length;
+
+  let featuredIndex = 0;
 
   return (
     <Section id="work">
@@ -65,24 +68,53 @@ export default function Work({
       <div className="mb-4">
         <StatusDot
           status="active"
-          label={`active · ${featured.length + active.length}`}
+          label={`active · ${featuredFlat.length + active.length}`}
           className="mb-4"
         />
         <div className="flex flex-col gap-4">
-          {featured.map((p, i) => (
-            <ProjectCardFeatured
-              key={p.title}
-              title={p.title}
-              url={p.url}
-              dates={p.dates}
-              live={p.live}
-              description={p.description}
-              tags={p.tags}
-              image={p.image}
-              stats={p.stats}
-              imageRight={i % 2 === 1} // 1st, 3rd… left; 2nd, 4th… right
-            />
-          ))}
+          {featured.map((row, rowIndex) => {
+            if (Array.isArray(row)) {
+              return (
+                <div
+                  key={`row-${rowIndex}`}
+                  className="grid gap-4 md:grid-cols-2"
+                >
+                  {row.map((p) => {
+                    const i = featuredIndex++;
+                    return (
+                      <ProjectCardFeatured
+                        key={p.title}
+                        title={p.title}
+                        url={p.url}
+                        dates={p.dates}
+                        live={p.live}
+                        description={p.description}
+                        tags={p.tags}
+                        image={p.image}
+                        stats={p.stats}
+                        imageRight={i % 2 === 1}
+                      />
+                    );
+                  })}
+                </div>
+              );
+            }
+            const i = featuredIndex++;
+            return (
+              <ProjectCardFeatured
+                key={row.title}
+                title={row.title}
+                url={row.url}
+                dates={row.dates}
+                live={row.live}
+                description={row.description}
+                tags={row.tags}
+                image={row.image}
+                stats={row.stats}
+                imageRight={i % 2 === 1}
+              />
+            );
+          })}
         </div>
         {active.length > 0 ? (
           <div className="mt-4 grid gap-4 [grid-template-columns:repeat(auto-fit,minmax(300px,1fr))]">
