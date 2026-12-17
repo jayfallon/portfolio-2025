@@ -47,6 +47,11 @@ export const PROJECT_EXTRAS: Record<string, ProjectExtras> = {
     years: "2026 — present",
     carousel: carouselFor("mus-trainer", []),
   },
+  "cribbage-trainer": {
+    role: "Solo designer & engineer",
+    years: "2026 — present",
+    carousel: carouselFor("cribbage-trainer", []),
+  },
   "holdem-odds-trainer": {
     siteUrl: "https://hold-em.knokr.com/",
     role: "Solo designer & engineer",

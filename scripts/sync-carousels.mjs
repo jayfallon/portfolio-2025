@@ -32,6 +32,7 @@ const PROJECTS = {
   kinkaju: { dir: "kinkaju", title: "Kinkajú Café & Crème" },
   goosebumps: { dir: "goosebumps", title: "Goosebumps Airways" },
   "mus-trainer": { dir: "mus-trainer", title: "Mus Trainer" },
+  "cribbage-trainer": { dir: "cribbage", title: "Cribbage Trainer" },
   "holdem-odds-trainer": { dir: "hold-em", title: "Hold'em Odds Trainer" },
   zaaber: { dir: "zaaber", title: "Zaaber" },
   knokr: { dir: "knokr", title: "Knokr" },

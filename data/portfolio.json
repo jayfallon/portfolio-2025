@@ -241,6 +241,20 @@
           ]
         },
         {
+          "title": "Cribbage Trainer",
+          "category": "Active",
+          "url": "/projects/cribbage-trainer",
+          "description": "Cribbage Trainer is a web app that teaches the three skills that decide a game of cribbage: counting a hand, choosing what to throw to the crib, and pegging. A guided Beginner level teaches counting one part at a time (fifteens, pairs, runs, flush and nobs) and lights up each scoring combination on the cards. From Middler up, it deals discards, counts and pegging spots: you give the numbers a good player works out (the points you keep, their average with the starter, what your throw gives the crib), then decide, and every option is ranked so you can see why. Play mode is a whole game to 121 against the computer with every decision coached; Table mode is the same game on a pegboard. It is built mobile-first with a two-column layout on laptops, and has light and dark themes.",
+          "technologies": [
+            "Next.js",
+            "React",
+            "TypeScript",
+            "CSS",
+            "next/font",
+            "tsx"
+          ]
+        },
+        {
           "title": "Mus Trainer",
           "category": "Active",
           "url": "/projects/mus-trainer",

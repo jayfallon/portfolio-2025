@@ -53,6 +53,7 @@ export default function Home() {
   const zaaber = findProject("Zaaber");
   const holdem = findProject("Hold'em Odds Trainer");
   const mus = findProject("Mus Trainer");
+  const cribbage = findProject("Cribbage Trainer");
   const goosebumps = findProject("Goosebumps Airways");
   const kinkaju = findProject("Kinkajú Café & Crème");
 
@@ -174,6 +175,22 @@ export default function Home() {
         { value: "2", label: "rule sets" },
         { value: "40", label: "to win" },
         { value: "98", label: "tests" },
+      ],
+    },
+    {
+      title: "Cribbage Trainer",
+      url: cribbage?.url ?? "/projects/cribbage-trainer",
+      dates: "2026 — present",
+      live: false,
+      description:
+        "Teaches the three skills that decide cribbage: counting a hand, choosing what to throw to the crib, and pegging without giving points away. Every throw is ranked by exact math over all 46 starters.",
+      tags: ["next.js", "typescript", "react", "css"],
+      image: cribbage ? imageFor(cribbage) : undefined,
+      stats: [
+        { value: "3", label: "skills" },
+        { value: "15", label: "throws" },
+        { value: "46", label: "starters" },
+        { value: "121", label: "to win" },
       ],
     },
   ];
