@@ -111,7 +111,7 @@ export default function Home() {
       tags: ["next.js", "typescript", "postgres", "drizzle", "heroui"],
       image: kinkaju ? imageFor(kinkaju) : undefined,
       stats: [
-        { value: "580", accent: "Q", label: "combinations" },
+        { value: "580", label: "Quadrillion combinations" },
         { value: "30", label: "flavors" },
         { value: "25", label: "swirls" },
         { value: "56", label: "toppings" },
