@@ -51,6 +51,7 @@ export default function Home() {
   const knokr = findProject("Knokr");
   const zaaber = findProject("Zaaber");
   const holdem = findProject("Hold'em Odds Trainer");
+  const kinkaju = findProject("Kinkajú Café & Crème");
   const featured: FeaturedProject[] = [
     {
       title: "Knokr",
@@ -100,9 +101,25 @@ export default function Home() {
         { value: "77", label: "tests" },
       ],
     },
+    {
+      title: "Kinkajú Café & Crème",
+      url: kinkaju?.url ?? "/projects/kinkaju",
+      dates: "2026 — present",
+      live: true,
+      description:
+        "Self-order kiosk for a premium soft serve and espresso shop. Customers build a cup one choice at a time and watch it take shape; every combination becomes a creation that can be named, saved, shared and reordered.",
+      tags: ["next.js", "typescript", "postgres", "drizzle", "heroui"],
+      image: kinkaju ? imageFor(kinkaju) : undefined,
+      stats: [
+        { value: "580", accent: "Q", label: "possible cups" },
+        { value: "30", label: "flavors" },
+        { value: "25", label: "swirls" },
+        { value: "56", label: "toppings" },
+      ],
+    },
   ];
 
-  const activeTitles = ["Kinkajú Café & Crème", "Knokr Base", "Knokr Experiments"];
+  const activeTitles = ["Knokr Base", "Knokr Experiments"];
   const active: WorkProject[] = activeTitles
     .map((t) => findProject(t))
     .filter(Boolean)
