@@ -256,9 +256,9 @@
         },
         {
           "title": "Goosebumps Airways",
-          "category": "In Development",
+          "category": "Active",
           "url": "/projects/goosebumps",
-          "description": "Goosebumps Airways is a demo airline where seats trade like shares. Every fare is set live by a pricing engine that reads how full the plane is, how soon it leaves and the season, so the price moves as the plane fills. Passengers can buy a seat three ways: book it at today's fare, option it (pay a fee from $50 to lock today's fare and decide later) or bid on it (name a price for a range of days and let the airline answer). Search, fares by day, flights, tickets, extras and a side-by-side comparison of up to three trips all sit on one screen, and the airline suggests trips of its own beside yours. Checkout holds real seats while you pick yours on a seat map, and every passenger gets a boarding pass. A demo clock lets a presenter jump days ahead and watch planes fill and fares climb. The whole app is in English and Spanish, and every route, fare curve, tax and extra is data, not code.",
+          "description": "Goosebumps Airways is a demo airline where seats trade like shares. Every fare, room, airport ride and tour is priced live by one engine that reads how full the plane is, how soon it leaves and the season, so prices move as the plane fills. Passengers buy three ways: book at today's price, option it (pay a fee to lock today's fare and decide later) or bid (name a price for a range of days and let the airline answer). Options trade on the Pond, where holders sell them to each other at whatever price they agree. The airline flies two hubs and 16 Caribbean islands, with connections, customs and vacations of a flight, a hotel, rides and tours sold the same three ways. Its Control Tower answers bids, edits prices and watches takings live. A presenter can run the whole story in a few minutes from one panel: move the clock, send in simulated buyers and reset. Everything is in English and Spanish, and every route, curve, tax, hotel and menu item is data, not code.",
           "technologies": [
             "Next.js",
             "React",
@@ -270,7 +270,9 @@
             "ElectricSQL",
             "Better Auth",
             "next-intl",
+            "Resend",
             "Vitest",
+            "Playwright",
             "Docker",
             "Railway"
           ]
@@ -754,35 +756,6 @@
             "Claude AI API",
             "Framer Motion",
             "Vercel"
-          ]
-        },
-        {
-          "title": "Knokr — Earlier Iterations",
-          "category": "Inactive",
-          "url": "#",
-          "status": "No longer under active development",
-          "description": "The original Knokr platform: a frontend for social music discovery, a back office supporting festival scheduling from single-day showcases to multi-day, multi-city, multi-stage events with 100+ artists, and KnokrFetch — a Python-based scraping system that pulled event data from Bandsintown, Songkick, and Seated alongside custom parsers for Wix, WordPress, Squarespace, and bespoke sites. These earlier builds established the domain model, data acquisition patterns, and scheduling complexity that the current Knokr and Knokr Base architecture is built on.",
-          "image": {
-            "src": "/knokr/knokr-artists.png",
-            "alt": "Knokr v1 artists page preview"
-          },
-          "technologies": [
-            "Next.js",
-            "Python",
-            "FastAPI",
-            "Selenium",
-            "BeautifulSoup",
-            "PostgreSQL",
-            "Redis",
-            "TypeScript",
-            "Tailwind CSS",
-            "HeroUI",
-            "Supabase",
-            "Jest",
-            "AWS S3",
-            "CloudFront",
-            "Claude AI API",
-            "AWS Lambdas"
           ]
         },
         {

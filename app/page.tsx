@@ -52,6 +52,7 @@ export default function Home() {
   const zaaber = findProject("Zaaber");
   const holdem = findProject("Hold'em Odds Trainer");
   const mus = findProject("Mus Trainer");
+  const goosebumps = findProject("Goosebumps Airways");
   const kinkaju = findProject("Kinkajú Café & Crème");
   const featured: (FeaturedProject | FeaturedProject[])[] = [
     {
@@ -121,6 +122,22 @@ export default function Home() {
       },
     ],
     {
+      title: "Goosebumps Airways",
+      url: goosebumps?.url ?? "/projects/goosebumps",
+      dates: "2026 — present",
+      live: true,
+      description:
+        "Demo airline where seats trade like shares. One engine prices fares, rooms, airport rides and tours live as the plane fills. Passengers book, option or bid; options then trade on the Pond between customers.",
+      tags: ["next.js", "typescript", "postgres", "drizzle", "electric"],
+      image: goosebumps ? imageFor(goosebumps) : undefined,
+      stats: [
+        { value: "18", label: "destinations" },
+        { value: "3", label: "ways to buy" },
+        { value: "54", label: "hotels" },
+        { value: "23", label: "menu items" },
+      ],
+    },
+    {
       title: "Kinkajú Café & Crème",
       url: kinkaju?.url ?? "/projects/kinkaju",
       dates: "2026 — present",
@@ -150,7 +167,7 @@ export default function Home() {
       image: imageFor(p!),
     }));
 
-  const inDevelopmentTitles = ["Goosebumps Airways"];
+  const inDevelopmentTitles: string[] = [];
   const inDevelopment: WorkProject[] = inDevelopmentTitles
     .map((t) => findProject(t))
     .filter(Boolean)
@@ -171,7 +188,6 @@ export default function Home() {
     "Orchestra",
     "Nuncio",
     "Connections Plus",
-    "Knokr — Earlier Iterations",
   ];
   const yearByTitle: Record<string, string | undefined> = {
     "Knokr Predictor": "2025",
@@ -182,7 +198,6 @@ export default function Home() {
     Orchestra: "2024",
     Nuncio: "2024",
     "Connections Plus": "2024",
-    "Knokr — Earlier Iterations": "2023",
   };
   const inactive: InactiveProject[] = inactiveTitles
     .map((t) => findProject(t))
