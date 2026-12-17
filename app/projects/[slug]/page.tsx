@@ -23,6 +23,7 @@ type KeyDecision = { title: string; detail: string };
 const PROJECT_ORDER = [
   "kinkaju",
   "goosebumps",
+  "mus-trainer",
   "holdem-odds-trainer",
   "zaaber",
   "knokr",

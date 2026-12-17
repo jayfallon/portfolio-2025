@@ -119,7 +119,7 @@ export default function Home() {
     },
   ];
 
-  const activeTitles = ["Knokr Base", "Knokr Experiments"];
+  const activeTitles = ["Mus Trainer", "Knokr Base", "Knokr Experiments"];
   const active: WorkProject[] = activeTitles
     .map((t) => findProject(t))
     .filter(Boolean)

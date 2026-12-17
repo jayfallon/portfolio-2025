@@ -31,6 +31,7 @@ const COVER_OUT = path.join(__dirname, "..", "lib", "covers.generated.json");
 const PROJECTS = {
   kinkaju: { dir: "kinkaju", title: "Kinkajú Café & Crème" },
   goosebumps: { dir: "goosebumps", title: "Goosebumps Airways" },
+  "mus-trainer": { dir: "mus-trainer", title: "Mus Trainer" },
   "holdem-odds-trainer": { dir: "hold-em", title: "Hold'em Odds Trainer" },
   zaaber: { dir: "zaaber", title: "Zaaber" },
   knokr: { dir: "knokr", title: "Knokr" },

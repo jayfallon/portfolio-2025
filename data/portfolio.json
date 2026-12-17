@@ -241,6 +241,20 @@
           ]
         },
         {
+          "title": "Mus Trainer",
+          "category": "Active",
+          "url": "/projects/mus-trainer",
+          "description": "Mus Trainer is a web app that teaches Mus, the Basque card game for two teams of two, played with a Spanish deck. Every hand is four small contests, the lances: grande, chica, pares and juego, each with its own bets. The app teaches the rankings, the scoring and, above all, the decision a good player makes again and again: is my team's chance in this lance worth accepting the bet? A guided Beginner level puts all four hands face-up and walks through who wins each lance and how the points add up. From Middler up, the others' cards are hidden: an opponent bets, and you count, estimate your odds, work out the price and accept or decline. Play mode deals whole hands, from mus and discards to the count, against three bots, one of them your partner; Table mode lays out a game to 40 like a real table. It supports both rule sets (8 kings and 4 kings), is built mobile-first with a two-column layout on laptops, and has light and dark themes.",
+          "technologies": [
+            "Next.js",
+            "React",
+            "TypeScript",
+            "CSS",
+            "next/font",
+            "tsx"
+          ]
+        },
+        {
           "title": "Goosebumps Airways",
           "category": "In Development",
           "url": "/projects/goosebumps",

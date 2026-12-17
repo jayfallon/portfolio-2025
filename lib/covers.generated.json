@@ -7,6 +7,10 @@
     "src": "https://jf-portfolio-2025.s3.us-east-1.amazonaws.com/goosebumps/goosebumps-01-sm.webp",
     "alt": "Goosebumps Airways platform"
   },
+  "mus-trainer": {
+    "src": "https://jf-portfolio-2025.s3.us-east-1.amazonaws.com/mus-trainer/mus-trainer-01-sm.webp",
+    "alt": "Mus Trainer platform"
+  },
   "holdem-odds-trainer": {
     "src": "https://jf-portfolio-2025.s3.us-east-1.amazonaws.com/hold-em/hold-em-01-sm.webp",
     "alt": "Hold'em Odds Trainer platform"
