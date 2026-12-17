@@ -241,6 +241,27 @@
           ]
         },
         {
+          "title": "Goosebumps Airways",
+          "category": "In Development",
+          "url": "/projects/goosebumps",
+          "description": "Goosebumps Airways is a demo airline where seats trade like shares. Every fare is set live by a pricing engine that reads how full the plane is, how soon it leaves and the season, so the price moves as the plane fills. Passengers can buy a seat three ways: book it at today's fare, option it (pay a fee from $50 to lock today's fare and decide later) or bid on it (name a price for a range of days and let the airline answer). Search, fares by day, flights, tickets, extras and a side-by-side comparison of up to three trips all sit on one screen, and the airline suggests trips of its own beside yours. Checkout holds real seats while you pick yours on a seat map, and every passenger gets a boarding pass. A demo clock lets a presenter jump days ahead and watch planes fill and fares climb. The whole app is in English and Spanish, and every route, fare curve, tax and extra is data, not code.",
+          "technologies": [
+            "Next.js",
+            "React",
+            "TypeScript",
+            "HeroUI",
+            "Tailwind CSS",
+            "PostgreSQL",
+            "Drizzle ORM",
+            "ElectricSQL",
+            "Better Auth",
+            "next-intl",
+            "Vitest",
+            "Docker",
+            "Railway"
+          ]
+        },
+        {
           "title": "Hold'em Odds Trainer",
           "category": "Active",
           "url": "/projects/holdem-odds-trainer",

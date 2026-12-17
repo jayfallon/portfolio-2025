@@ -131,7 +131,7 @@ export default function Home() {
       image: imageFor(p!),
     }));
 
-  const inDevelopmentTitles: string[] = [];
+  const inDevelopmentTitles = ["Goosebumps Airways"];
   const inDevelopment: WorkProject[] = inDevelopmentTitles
     .map((t) => findProject(t))
     .filter(Boolean)

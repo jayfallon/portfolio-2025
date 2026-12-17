@@ -35,6 +35,12 @@ export const PROJECT_EXTRAS: Record<string, ProjectExtras> = {
     years: "2026 — present",
     carousel: [],
   },
+  goosebumps: {
+    siteUrl: "https://goosebumps.knokr.com/",
+    role: "Solo designer & engineer",
+    years: "2026 — present",
+    carousel: [],
+  },
   "holdem-odds-trainer": {
     siteUrl: "https://hold-em.knokr.com/",
     role: "Solo designer & engineer",
