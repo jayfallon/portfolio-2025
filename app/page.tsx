@@ -2,6 +2,7 @@ import Header from "@/components/design/Header";
 import Footer from "@/components/design/Footer";
 import Hero from "@/components/design/Hero";
 import Work, {
+  type FeaturedEntry,
   type FeaturedProject,
   type InactiveProject,
   type PastProject,
@@ -54,22 +55,43 @@ export default function Home() {
   const mus = findProject("Mus Trainer");
   const goosebumps = findProject("Goosebumps Airways");
   const kinkaju = findProject("Kinkajú Café & Crème");
-  const featured: (FeaturedProject | FeaturedProject[])[] = [
+
+  const toWorkProject = (title: string): WorkProject | null => {
+    const p = findProject(title);
+    if (!p) return null;
+    return {
+      title: p.title,
+      url: p.url,
+      description: firstSentence(p.description, 180),
+      tags: (p.technologies ?? []).slice(0, 4).map((t) => t.toLowerCase()),
+      image: imageFor(p),
+    };
+  };
+
+  const knokrChildren: WorkProject[] = [
+    toWorkProject("Knokr Base"),
+    toWorkProject("Knokr Experiments"),
+  ].filter(Boolean) as WorkProject[];
+
+  const featured: FeaturedEntry[] = [
     {
-      title: "Knokr",
-      url: knokr?.url ?? "/projects/knokr",
-      dates: "2024 — present",
-      live: true,
-      description:
-        "Music-industry discovery and social platform. 60,000+ artists, 1,500+ festivals, 1,000+ venues, and 25,000+ events in one searchable surface.",
-      tags: ["next.js", "postgres", "pgvector", "bullmq", "fastapi"],
-      image: knokr ? imageFor(knokr) : undefined,
-      stats: [
-        { value: "60,000", accent: "+", label: "artists" },
-        { value: "1,500", accent: "+", label: "festivals" },
-        { value: "3.3", accent: "M", label: "graph edges" },
-        { value: "2,800", accent: "~", label: "tests" },
-      ],
+      project: {
+        title: "Knokr",
+        url: knokr?.url ?? "/projects/knokr",
+        dates: "2024 — present",
+        live: true,
+        description:
+          "Music-industry discovery and social platform. 60,000+ artists, 1,500+ festivals, 1,000+ venues, and 25,000+ events in one searchable surface.",
+        tags: ["next.js", "postgres", "pgvector", "bullmq", "fastapi"],
+        image: knokr ? imageFor(knokr) : undefined,
+        stats: [
+          { value: "60,000", accent: "+", label: "artists" },
+          { value: "1,500", accent: "+", label: "festivals" },
+          { value: "3.3", accent: "M", label: "graph edges" },
+          { value: "2,800", accent: "~", label: "tests" },
+        ],
+      },
+      children: knokrChildren,
     },
     {
       title: "Zaaber",
@@ -87,40 +109,6 @@ export default function Home() {
         { value: "195", accent: "k", label: "lines TS" },
       ],
     },
-    [
-      {
-        title: "Hold'em Odds Trainer",
-        url: holdem?.url ?? "/projects/holdem-odds-trainer",
-        dates: "2026 — present",
-        live: true,
-        description:
-          "Teaches the maths behind every call in Texas Hold'em. Count outs, estimate equity and price every decision from the blinds to the river, across four levels and a 6-max table.",
-        tags: ["next.js", "typescript", "react", "css", "railway"],
-        image: holdem ? imageFor(holdem) : undefined,
-        stats: [
-          { value: "4", label: "levels" },
-          { value: "4", label: "play modes" },
-          { value: "1 vs many", label: "opponents" },
-          { value: "77", label: "tests" },
-        ],
-      },
-      {
-        title: "Mus Trainer",
-        url: mus?.url ?? "/projects/mus-trainer",
-        dates: "2026 — present",
-        live: true,
-        description:
-          "Teaches Mus, the Basque card game for two teams of two. Count your odds, price every bet, and play whole hands from mus and discards to the count, in both 8-king and 4-king rule sets.",
-        tags: ["next.js", "typescript", "react", "css"],
-        image: mus ? imageFor(mus) : undefined,
-        stats: [
-          { value: "4", label: "lances" },
-          { value: "2", label: "rule sets" },
-          { value: "40", label: "to win" },
-          { value: "98", label: "tests" },
-        ],
-      },
-    ],
     {
       title: "Goosebumps Airways",
       url: goosebumps?.url ?? "/projects/goosebumps",
@@ -155,17 +143,42 @@ export default function Home() {
     },
   ];
 
-  const activeTitles = ["Knokr Base", "Knokr Experiments"];
-  const active: WorkProject[] = activeTitles
-    .map((t) => findProject(t))
-    .filter(Boolean)
-    .map((p) => ({
-      title: p!.title,
-      url: p!.url,
-      description: firstSentence(p!.description, 180),
-      tags: (p!.technologies ?? []).slice(0, 4).map((t) => t.toLowerCase()),
-      image: imageFor(p!),
-    }));
+  const trainers: FeaturedProject[] = [
+    {
+      title: "Hold'em Odds Trainer",
+      url: holdem?.url ?? "/projects/holdem-odds-trainer",
+      dates: "2026 — present",
+      live: true,
+      description:
+        "Teaches the maths behind every call in Texas Hold'em. Count outs, estimate equity and price every decision from the blinds to the river, across four levels and a 6-max table.",
+      tags: ["next.js", "typescript", "react", "css", "railway"],
+      image: holdem ? imageFor(holdem) : undefined,
+      stats: [
+        { value: "4", label: "levels" },
+        { value: "4", label: "play modes" },
+        { value: "1 vs many", label: "opponents" },
+        { value: "77", label: "tests" },
+      ],
+    },
+    {
+      title: "Mus Trainer",
+      url: mus?.url ?? "/projects/mus-trainer",
+      dates: "2026 — present",
+      live: true,
+      description:
+        "Teaches Mus, the Basque card game for two teams of two. Count your odds, price every bet, and play whole hands from mus and discards to the count, in both 8-king and 4-king rule sets.",
+      tags: ["next.js", "typescript", "react", "css"],
+      image: mus ? imageFor(mus) : undefined,
+      stats: [
+        { value: "4", label: "lances" },
+        { value: "2", label: "rule sets" },
+        { value: "40", label: "to win" },
+        { value: "98", label: "tests" },
+      ],
+    },
+  ];
+
+  const active: WorkProject[] = [];
 
   const inDevelopmentTitles: string[] = [];
   const inDevelopment: WorkProject[] = inDevelopmentTitles
@@ -261,6 +274,7 @@ export default function Home() {
         <Work
           featured={featured}
           active={active}
+          trainers={trainers}
           inDevelopment={inDevelopment}
           inactive={inactive}
           pastClient={pastClient}

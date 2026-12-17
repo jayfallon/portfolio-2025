@@ -21,6 +21,13 @@ export type FeaturedProject = WorkProject & {
   stats?: FeaturedStat[];
 };
 
+export type FeaturedWithChildren = {
+  project: FeaturedProject;
+  children: WorkProject[];
+};
+
+export type FeaturedEntry = FeaturedProject | FeaturedWithChildren;
+
 export type InactiveProject = {
   title: string;
   url: string;
@@ -38,23 +45,42 @@ export type PastProject = {
   external?: boolean;
 };
 
+const hasChildren = (
+  entry: FeaturedEntry,
+): entry is FeaturedWithChildren =>
+  (entry as FeaturedWithChildren).project !== undefined;
+
 export default function Work({
   featured,
   active,
+  trainers,
   inDevelopment,
   inactive,
   pastClient,
 }: {
-  featured: (FeaturedProject | FeaturedProject[])[];
+  featured: FeaturedEntry[];
   active: WorkProject[];
+  trainers?: FeaturedProject[];
   inDevelopment: WorkProject[];
   inactive: InactiveProject[];
   pastClient: PastProject[];
 }) {
-  const featuredFlat = featured.flatMap((row) => (Array.isArray(row) ? row : [row]));
-  const total =
-    featuredFlat.length +
+  const featuredProjects = featured.map((e) =>
+    hasChildren(e) ? e.project : e,
+  );
+  const featuredChildren = featured.flatMap((e) =>
+    hasChildren(e) ? e.children : [],
+  );
+  const trainersList = trainers ?? [];
+
+  const activeCount =
+    featuredProjects.length +
+    featuredChildren.length +
     active.length +
+    trainersList.length;
+
+  const total =
+    activeCount +
     inDevelopment.length +
     inactive.length +
     pastClient.length;
@@ -68,51 +94,35 @@ export default function Work({
       <div className="mb-4">
         <StatusDot
           status="active"
-          label={`active · ${featuredFlat.length + active.length}`}
+          label={`active · ${activeCount}`}
           className="mb-4"
         />
         <div className="flex flex-col gap-4">
-          {featured.map((row, rowIndex) => {
-            if (Array.isArray(row)) {
-              return (
-                <div
-                  key={`row-${rowIndex}`}
-                  className="grid gap-4 md:grid-cols-2"
-                >
-                  {row.map((p) => {
-                    const i = featuredIndex++;
-                    return (
-                      <ProjectCardFeatured
-                        key={p.title}
-                        title={p.title}
-                        url={p.url}
-                        dates={p.dates}
-                        live={p.live}
-                        description={p.description}
-                        tags={p.tags}
-                        image={p.image}
-                        stats={p.stats}
-                        imageRight={i % 2 === 1}
-                      />
-                    );
-                  })}
-                </div>
-              );
-            }
+          {featured.map((entry) => {
+            const project = hasChildren(entry) ? entry.project : entry;
+            const children = hasChildren(entry) ? entry.children : [];
             const i = featuredIndex++;
             return (
-              <ProjectCardFeatured
-                key={row.title}
-                title={row.title}
-                url={row.url}
-                dates={row.dates}
-                live={row.live}
-                description={row.description}
-                tags={row.tags}
-                image={row.image}
-                stats={row.stats}
-                imageRight={i % 2 === 1}
-              />
+              <div key={project.title} className="flex flex-col gap-4">
+                <ProjectCardFeatured
+                  title={project.title}
+                  url={project.url}
+                  dates={project.dates}
+                  live={project.live}
+                  description={project.description}
+                  tags={project.tags}
+                  image={project.image}
+                  stats={project.stats}
+                  imageRight={i % 2 === 1}
+                />
+                {children.length > 0 ? (
+                  <div className="grid gap-4 [grid-template-columns:repeat(auto-fit,minmax(300px,1fr))]">
+                    {children.map((c) => (
+                      <ProjectCardActive key={c.title} {...c} />
+                    ))}
+                  </div>
+                ) : null}
+              </div>
             );
           })}
         </div>
@@ -121,6 +131,34 @@ export default function Work({
             {active.map((p) => (
               <ProjectCardActive key={p.title} {...p} />
             ))}
+          </div>
+        ) : null}
+        {trainersList.length > 0 ? (
+          <div className="mt-10">
+            <StatusDot
+              status="active"
+              label={`trainers · ${trainersList.length}`}
+              className="mb-4"
+            />
+            <div className="flex flex-col gap-4">
+              {trainersList.map((p) => {
+                const i = featuredIndex++;
+                return (
+                  <ProjectCardFeatured
+                    key={p.title}
+                    title={p.title}
+                    url={p.url}
+                    dates={p.dates}
+                    live={p.live}
+                    description={p.description}
+                    tags={p.tags}
+                    image={p.image}
+                    stats={p.stats}
+                    imageRight={i % 2 === 1}
+                  />
+                );
+              })}
+            </div>
           </div>
         ) : null}
       </div>
