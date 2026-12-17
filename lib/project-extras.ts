@@ -36,7 +36,7 @@ export const PROJECT_EXTRAS: Record<string, ProjectExtras> = {
     carousel: carouselFor("kinkaju", []),
   },
   goosebumps: {
-    siteUrl: "https://goosebumps.knokr.com/",
+    siteUrl: "https://goosebumps-airways.com/",
     role: "Solo designer & engineer",
     years: "2026 — present",
     carousel: carouselFor("goosebumps", []),
