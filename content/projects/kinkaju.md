@@ -20,7 +20,7 @@ A touchscreen kiosk, a staff screen and an admin, all in one Next.js app.
 | Pint | $8.99 | 1–4 | up to 2 | up to 2 |
 | Quart | $15.99 | 1–6 | up to 3 | up to 3 |
 
-**Creations.** Every distinct cup is stored once, keyed by its exact picks in order. Customers can name a creation, keep it private or share it on the menu under their name, and reorder it in one tap. Signed-in customers see their usual, something made for their taste (built from what they order most) and something new to try; guests see what's popular.
+**Creations.** Every distinct cup is stored once, keyed by its exact picks in order. Customers can name a creation, keep it private or share it on the menu under their name, and reorder it in one tap. Signed-in customers see their usual, something made for their taste (built from what they order most) and something new to try; guests see what's popular. A returning member who signs in with their PIN is welcomed back with their usual, ready to order in one tap.
 
 **Drinks.** Espresso drinks hot, iced and blended, Harney & Sons teas and house sodas, each with sizes, a milk choice and extras. Every espresso drink starts with a choice of three roasts, each from a named grower. Each drink is drawn in flat layers in the vessel it's served in, like a coffee poster: a small cup for one-shot drinks, a mug for milk drinks and teas, a tall glass with ice for iced drinks.
 
