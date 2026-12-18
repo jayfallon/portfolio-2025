@@ -120,9 +120,9 @@ export default function Home() {
       tags: ["next.js", "typescript", "postgres", "drizzle", "electric"],
       image: goosebumps ? imageFor(goosebumps) : undefined,
       stats: [
-        { value: "18", label: "destinations" },
+        { value: "28", label: "destinations" },
         { value: "3", label: "ways to buy" },
-        { value: "54", label: "hotels" },
+        { value: "84", label: "hotels" },
         { value: "23", label: "menu items" },
       ],
     },
