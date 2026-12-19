@@ -113,13 +113,13 @@ A full airline in one Next.js app: landing pages, booking, checkout, accounts, a
 ## Architecture
 
 - Next.js 16 App Router with Cache Components: pages are server components, with everything that reads the session behind its own Suspense boundary. Server actions do every write; the only route handlers are the live-data proxy, auth, email events, data downloads and the partner API.
-- PostgreSQL with Drizzle ORM: the network and every seat on every flight; the pricing catalog; checkouts, bookings and trip items (flights, hotel stays, rides, tours); options and the Pond's listings, bids and trades; bids and counteroffers; customers, the outbox and an account event log; the menu and food orders; The Flock's members, Feathers ledger, upgrades, and partners' links, holds, requests and notices; the demo clock and story. Migrations and the seed run on every deploy.
-- The pricing engine (`src/lib/pricing`) is pure TypeScript with no database calls: fares, option fees, taxes, vacation parts and itemised quotes.
+- PostgreSQL with Drizzle ORM, the booking tables owned by the engine and the sign-ins by the website: the network and every seat on every flight; the pricing catalog; checkouts, bookings and trip items (flights, hotel stays, rides, tours); options and the Pond's listings, bids and trades; bids and counteroffers; customers, the outbox and an account event log; the menu and food orders; The Flock's members, Feathers ledger, upgrades, and partners' links, holds, requests and notices; the demo clock and story. Migrations and the seed run on every deploy.
+- The booking and pricing engine is its own application in its own private repo, a TypeScript service on Node that runs as a separate Railway service. It owns every booking and pricing table, and the website calls it over the private network with a signed key, sending and receiving only plain data, so the Expo app, the partner API and a second airline can use the same engine. Its pricing rules are pure TypeScript with no database calls: fares, option fees, taxes, vacation parts and itemised quotes.
 - Better Auth for emailed sign-in links, guest sessions that carry their trips over, roles, and the Control Tower acting as a passenger.
 - next-intl for routing and messages in English and Spanish; database text is stored in both languages and picked per request.
 - Styling is HeroUI with Tailwind CSS and the brand's tokens (Goose Blue, Thin Air, Feather, Night and Beak orange), with the route globe, the map, the fare strip and the charts drawn in SVG.
 - Tests: Vitest unit tests for the pricing engine, schedules, connections, food rules and trip state; end-to-end suites run against the local database and in headless Chromium for every phase's milestone, including the full demo story in both languages.
-- Postgres, Electric and a mail catcher run in Docker locally. The app, database and Electric are hosted on Railway, and every push to `main` deploys.
+- Postgres, Electric and a mail catcher run in Docker locally. The website, the engine, the database and Electric are hosted on Railway, and every push to `main` deploys.
 
 ## What it enables
 
