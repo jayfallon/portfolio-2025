@@ -137,9 +137,9 @@ export default function Home() {
       tags: ["next.js", "typescript", "postgres", "drizzle", "railway"],
       image: airbandon ? imageFor(airbandon) : undefined,
       stats: [
-        { value: "12", label: "airports" },
-        { value: "22", label: "routes" },
-        { value: "4", label: "turboprops" },
+        { value: "14", label: "airports" },
+        { value: "26", label: "routes" },
+        { value: "38", label: "flights a day" },
         { value: "2", label: "languages" },
       ],
     },
