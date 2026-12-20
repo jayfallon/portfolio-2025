@@ -4,7 +4,7 @@ Goosebumps Airways was built as one airline, but it was meant to be more: a book
 
 ## What I built
 
-AIRBANDON (แอร์บ้านดอน, after Ban Don, Surat Thani's old name) is a complete airline site at airbandon.com. Its four ATR 72-600s fly 22 routes between 12 airports, 36 flights a day, with fares from ฿890. It took five days and 159 commits, against a first plan of six to eight weeks.
+AIRBANDON (แอร์บ้านดอน, after Ban Don, Surat Thani's old name) is a complete airline site at airbandon.com. Its four ATR 72-600s fly 22 routes between 12 airports, 36 flights a day, with fares from ฿890.
 
 **Everything Goosebumps does, carried over.** Book it, Option it and Bid on it; The Market, where customers sell options to each other; vacations with hotels, rides and tours; flash sales, Last call and Beat our price!; trips, boarding passes, food ordered ahead, messages and alerts; the chat assistant; the Control Tower and the presenter's panel. None of it was rebuilt. It reads AIRBANDON's data and wears AIRBANDON's brand.
 
@@ -42,4 +42,4 @@ AIRBANDON (แอร์บ้านดอน, after Ban Don, Surat Thani's old n
 
 ## What it enables
 
-The theory held. A new airline in a new country took five days, cost one more site, one more database and one more Electric service, and changed nothing about how Goosebumps runs. The engine, the database server, the mail and the hosting are shared, and every engine improvement AIRBANDON needed (Thai, baht, through flights, islands) is now there for Goosebumps too. A third airline would start where AIRBANDON did: copy the site, write the data, choose the look.
+The theory held. A new airline in a new country cost one more site, one more database and one more Electric service, and changed nothing about how Goosebumps runs. The engine, the database server, the mail and the hosting are shared, and every engine improvement AIRBANDON needed (Thai, baht, through flights, islands) is now there for Goosebumps too. A third airline would start where AIRBANDON did: copy the site, write the data, choose the look.
