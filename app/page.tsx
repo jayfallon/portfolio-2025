@@ -133,14 +133,14 @@ export default function Home() {
       dates: "2026 — present",
       live: true,
       description:
-        "A second airline built from Goosebumps Airways to prove the architecture: a Thai regional airline on the same engine, database server and hosting, with its own data, language, currency and brand. Built in five days.",
+        "A second airline built from Goosebumps Airways to prove the architecture: a Thai regional airline on the same engine, database server and hosting, with its own data, language, currency and brand.",
       tags: ["next.js", "typescript", "postgres", "drizzle", "railway"],
       image: airbandon ? imageFor(airbandon) : undefined,
       stats: [
         { value: "12", label: "airports" },
         { value: "22", label: "routes" },
         { value: "4", label: "turboprops" },
-        { value: "5", label: "days to build" },
+        { value: "2", label: "languages" },
       ],
     },
     {
