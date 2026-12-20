@@ -4,7 +4,7 @@ Goosebumps Airways was built as one airline, but it was meant to be more: a book
 
 ## What I built
 
-AIRBANDON (แอร์บ้านดอน, after Ban Don, Surat Thani's old name) is a complete airline site at airbandon.com. Its four ATR 72-600s fly 22 routes between 12 airports, 36 flights a day, with fares from ฿890.
+AIRBANDON (แอร์บ้านดอน, after Ban Don, Surat Thani's old name) is a complete airline site at airbandon.com. Its four ATR 72-600s fly 26 routes between 14 airports in Thailand and Malaysia, 38 flights a day, with fares from ฿890. Its coach line, BUSBANDON, runs to the Koh Phangan ferry.
 
 **Everything Goosebumps does, carried over.** Book it, Option it and Bid on it; The Market, where customers sell options to each other; vacations with hotels, rides and tours; flash sales, Last call and Beat our price!; trips, boarding passes, food ordered ahead, messages and alerts; the chat assistant; the Control Tower and the presenter's panel. None of it was rebuilt. It reads AIRBANDON's data and wears AIRBANDON's brand.
 
@@ -17,6 +17,10 @@ AIRBANDON (แอร์บ้านดอน, after Ban Don, Surat Thani's old n
 **The Samui triangle as one flight.** BD301 and BD311 fly Surat Thani, Koh Samui, Krabi and back to Surat Thani on the same plane. The engine keeps each leg, and one setting groups the legs under one flight number. Customers see that number on every page, email and boarding pass. A stop reads "stay on board", nobody is offered a change of planes they don't need, and a late leg makes the later legs late too.
 
 **Islands without airports.** Koh Phangan, Koh Tao and Koh Phi Phi are places in their own right, with hotels, tours and rides at three levels: a van or car, then the ferry or a speedboat, timed to each pier's sailings. An island can be reached from more than one airport: Koh Tao from Chumphon or Koh Samui, Koh Phi Phi from Phuket or Krabi. The Vacations page flies to whichever is the shorter trip. When a flight runs late, the engine moves the passenger's boat to the next sailing and tells them.
+
+**Full Moon packages.** One page compares every way to the Full Moon Party on Koh Phangan from Phuket, Krabi and Koh Phi Phi: by air to Surat Thani, or on BUSBANDON, AIRBANDON's own coach line, to Donsak pier. Each way is a boarding pass, with or without a hotel on Haad Rin, for one or two people, there and back or one way. Each pass opens the whole package: a description, a day-by-day timetable of estimated times, the hotel, an optional ฿300 hotel pickup with its pickup window, and the full price before you book. BUSBANDON is a second carrier on the same engine, with its own coaches and logo. The bus pays no airport taxes, and one-way trips are offered only while flights have seats.
+
+**Across the border.** BD191 flies Surat Thani to Betong every morning and on to Penang or Langkawi on alternate days, stopping in Betong for immigration. Malaysia brought its own airport charges and no Thai VAT, all of it settings in the engine.
 
 **The demo story.** The presenter plays seven steps from one panel. Anong in Ranong locks a fare home for Songkran. Benjarat bids on the Samui triangle and takes the airline's counteroffer. The clock jumps, and Anong's option sells on The Market at a profit. A couple book a stay on Koh Phangan on the morning flight to Samui, and a 60-minute delay moves their boat from 10:30 to 1:00 and tells them. The whole run takes a few minutes, and Start again wipes it.
 
