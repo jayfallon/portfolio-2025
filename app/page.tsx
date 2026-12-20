@@ -55,7 +55,7 @@ export default function Home() {
   const mus = findProject("Mus Trainer");
   const cribbage = findProject("Cribbage Trainer");
   const goosebumps = findProject("Goosebumps Airways");
-  const airbandon = findProject("Airbandon");
+  const airbandon = findProject("AIRBANDON");
   const kinkaju = findProject("Kinkajú Kiosk System");
 
   const toWorkProject = (title: string): WorkProject | null => {
@@ -128,19 +128,19 @@ export default function Home() {
       ],
     },
     {
-      title: "Airbandon",
+      title: "AIRBANDON",
       url: airbandon?.url ?? "/projects/airbandon",
       dates: "2026 — present",
       live: true,
       description:
-        "Regional airline in southern Thailand where every seat is priced in the open. Little hops out of Surat Thani on 4 turboprops to 12 airports, with fares that move live, options that lock today's price and bids the airline can accept or counter.",
+        "A second airline built from Goosebumps Airways to prove the architecture: a Thai regional airline on the same engine, database server and hosting, with its own data, language, currency and brand. Built in five days.",
       tags: ["next.js", "typescript", "postgres", "drizzle", "railway"],
       image: airbandon ? imageFor(airbandon) : undefined,
       stats: [
         { value: "12", label: "airports" },
         { value: "22", label: "routes" },
         { value: "4", label: "turboprops" },
-        { value: "45", label: "hotels" },
+        { value: "5", label: "days to build" },
       ],
     },
     {

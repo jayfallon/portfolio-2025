@@ -7,7 +7,10 @@
     "src": "https://jf-portfolio-2025.s3.us-east-1.amazonaws.com/goosebumps/goosebumps-01-sm.webp",
     "alt": "Goosebumps Airways platform"
   },
-  "airbandon": null,
+  "airbandon": {
+    "src": "https://jf-portfolio-2025.s3.us-east-1.amazonaws.com/airbandon/airbandon-01-sm.webp",
+    "alt": "AIRBANDON platform"
+  },
   "mus-trainer": {
     "src": "https://jf-portfolio-2025.s3.us-east-1.amazonaws.com/mus-trainer/mus-trainer-01-sm.webp",
     "alt": "Mus Trainer platform"
