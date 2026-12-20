@@ -42,4 +42,4 @@ AIRBANDON (แอร์บ้านดอน, after Ban Don, Surat Thani's old n
 
 ## What it enables
 
-The theory held. A new airline in a new country cost one more site, one more database and one more Electric service, and changed nothing about how Goosebumps runs. The engine, the database server, the mail and the hosting are shared, and every engine improvement AIRBANDON needed (Thai, baht, through flights, islands) is now there for Goosebumps too. A third airline would start where AIRBANDON did: copy the site, write the data, choose the look.
+The theory held. A new airline in a new country spun up quickly, cost one more site, one more database and one more Electric service, and changed nothing about how Goosebumps runs. The engine, the database server, the mail and the hosting are shared, and every engine improvement AIRBANDON needed (Thai, baht, through flights, islands) is now there for Goosebumps too. A third airline would start where AIRBANDON did: copy the site, write the data, choose the look.
