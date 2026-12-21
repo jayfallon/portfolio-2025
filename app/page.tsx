@@ -133,13 +133,13 @@ export default function Home() {
       dates: "2026 — present",
       live: true,
       description:
-        "A second airline built from Goosebumps Airways to prove the architecture: a Thai regional airline on the same engine, database server and hosting, with its own data, language, currency and brand.",
+        "An air, road and sea travel network for southern Thailand: its own planes and coaches, partner airlines and ferries on one ticket, with connections that hold when a flight is late. Built on the Goosebumps Airways engine.",
       tags: ["next.js", "typescript", "postgres", "drizzle", "railway"],
       image: airbandon ? imageFor(airbandon) : undefined,
       stats: [
-        { value: "14", label: "airports" },
-        { value: "26", label: "routes" },
-        { value: "38", label: "flights a day" },
+        { value: "18", label: "airports" },
+        { value: "5", label: "coach lines" },
+        { value: "One ticket", label: "by air, road and sea" },
         { value: "2", label: "languages" },
       ],
     },
