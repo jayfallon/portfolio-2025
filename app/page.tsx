@@ -121,10 +121,10 @@ export default function Home() {
       tags: ["next.js", "typescript", "postgres", "drizzle", "electric"],
       image: goosebumps ? imageFor(goosebumps) : undefined,
       stats: [
-        { value: "1.5", accent: "M+", label: "seat rows" },
-        { value: "77", label: "tables" },
-        { value: "201", label: "tests" },
-        { value: "56", accent: "k", label: "lines TS" },
+        { value: "4 apps", label: "on one booking engine" },
+        { value: "Row locks", label: "on every seat trade" },
+        { value: "WAL to UI", label: "live seats and bids" },
+        { value: "Two-phase", label: "partner payments" },
       ],
     },
     {
