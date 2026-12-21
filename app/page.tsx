@@ -117,14 +117,14 @@ export default function Home() {
       dates: "2026 — present",
       live: true,
       description:
-        "Demo airline where seats trade like shares. One engine prices fares, rooms, airport rides and tours live as the plane fills. Passengers book, option or bid; options then trade on the Pond between customers.",
+        "An airline built as a trading system. A standalone pricing and booking engine serves a website, an iPhone app, a signed partner API and a second airline, with row-locked seat inventory, options that trade between customers, and live updates streamed from the Postgres log.",
       tags: ["next.js", "typescript", "postgres", "drizzle", "electric"],
       image: goosebumps ? imageFor(goosebumps) : undefined,
       stats: [
-        { value: "28", label: "destinations" },
-        { value: "3", label: "ways to buy" },
-        { value: "84", label: "hotels" },
-        { value: "23", label: "menu items" },
+        { value: "1.5", accent: "M+", label: "seat rows" },
+        { value: "77", label: "tables" },
+        { value: "201", label: "tests" },
+        { value: "56", accent: "k", label: "lines TS" },
       ],
     },
     {
