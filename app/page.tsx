@@ -77,6 +77,22 @@ export default function Home() {
 
   const featured: FeaturedEntry[] = [
     {
+      title: "AIRBANDON",
+      url: airbandon?.url ?? "/projects/airbandon",
+      dates: "2026 — present",
+      live: true,
+      description:
+        "An air, road and sea travel network for southern Thailand: its own planes and coaches, partner airlines and ferries on one ticket, with connections that hold when a flight is late. Built on the Goosebumps Airways engine.",
+      tags: ["next.js", "typescript", "postgres", "drizzle", "railway"],
+      image: airbandon ? imageFor(airbandon) : undefined,
+      stats: [
+        { value: "18", label: "airports" },
+        { value: "5", label: "coach lines" },
+        { value: "One ticket", label: "by air, road and sea" },
+        { value: "2", label: "languages" },
+      ],
+    },
+    {
       project: {
         title: "Knokr",
         url: knokr?.url ?? "/projects/knokr",
@@ -125,22 +141,6 @@ export default function Home() {
         { value: "Row locks", label: "on every seat trade" },
         { value: "WAL to UI", label: "live seats and bids" },
         { value: "Two-phase", label: "partner payments" },
-      ],
-    },
-    {
-      title: "AIRBANDON",
-      url: airbandon?.url ?? "/projects/airbandon",
-      dates: "2026 — present",
-      live: true,
-      description:
-        "An air, road and sea travel network for southern Thailand: its own planes and coaches, partner airlines and ferries on one ticket, with connections that hold when a flight is late. Built on the Goosebumps Airways engine.",
-      tags: ["next.js", "typescript", "postgres", "drizzle", "railway"],
-      image: airbandon ? imageFor(airbandon) : undefined,
-      stats: [
-        { value: "18", label: "airports" },
-        { value: "5", label: "coach lines" },
-        { value: "One ticket", label: "by air, road and sea" },
-        { value: "2", label: "languages" },
       ],
     },
     {
