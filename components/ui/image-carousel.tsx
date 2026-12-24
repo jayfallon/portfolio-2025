@@ -139,7 +139,7 @@ function Carousel({
         onClick={scrollPrev}
         disabled={!canScrollPrev}
         className={cn(
-          "absolute left-3 top-1/2 -translate-y-1/2 rounded-full bg-surface-1/80 border border-line p-2 text-fg transition hover:bg-surface-1 hover:text-accent-text",
+          "absolute left-3 top-1/2 -translate-y-1/2 rounded-full bg-surface-1 border border-line-2 shadow-lg ring-1 ring-black/10 p-2 text-fg transition hover:bg-surface-2 hover:text-accent-text",
           !canScrollPrev && "opacity-0 pointer-events-none"
         )}
         aria-label="Previous image"
@@ -151,7 +151,7 @@ function Carousel({
         onClick={scrollNext}
         disabled={!canScrollNext}
         className={cn(
-          "absolute right-3 top-1/2 -translate-y-1/2 rounded-full bg-surface-1/80 border border-line p-2 text-fg transition hover:bg-surface-1 hover:text-accent-text",
+          "absolute right-3 top-1/2 -translate-y-1/2 rounded-full bg-surface-1 border border-line-2 shadow-lg ring-1 ring-black/10 p-2 text-fg transition hover:bg-surface-2 hover:text-accent-text",
           !canScrollNext && "opacity-0 pointer-events-none"
         )}
         aria-label="Next image"

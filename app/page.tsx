@@ -19,9 +19,12 @@ import coversData from "@/lib/covers.generated.json";
 const firstSentence = (text: string, max = 220) => {
   const trimmed = text.trim();
   const dot = trimmed.indexOf(". ");
-  const stop = dot > -1 && dot < max ? dot + 1 : Math.min(trimmed.length, max);
-  const slice = trimmed.slice(0, stop);
-  return slice.length < trimmed.length ? slice.replace(/[,;:\s]*$/, "") + "." : slice;
+  if (dot > -1 && dot < max) return trimmed.slice(0, dot + 1);
+  if (trimmed.length <= max) return trimmed;
+  let slice = trimmed.slice(0, max);
+  const lastSpace = slice.lastIndexOf(" ");
+  if (lastSpace > 0) slice = slice.slice(0, lastSpace);
+  return slice.replace(/[,;:.\s]+$/, "") + "…";
 };
 
 type Cover = { src: string; alt: string };
@@ -78,6 +81,22 @@ export default function Home() {
 
   const featured: FeaturedEntry[] = [
     {
+      title: "Seljord",
+      url: seljord?.url ?? "/projects/seljord",
+      dates: "2026 — present",
+      live: true,
+      description:
+        "A design studio for made-to-measure shelving, kitchens, baths and desks. Draw a piece with your client on an iPad, or ask a Claude assistant to change it in plain words; one engine refuses what can't be built, prices it from the cutting and packing, and makes the cut sheet.",
+      tags: ["next.js", "typescript", "three.js", "postgres", "claude"],
+      image: seljord ? imageFor(seljord) : undefined,
+      stats: [
+        { value: "One engine", label: "for drawing, price and cut sheet" },
+        { value: "Claude", label: "edits the design in plain words" },
+        { value: "0.1 µm", label: "exact in mm and inches" },
+        { value: "2", label: "languages" },
+      ],
+    },
+    {
       title: "AIRBANDON",
       url: airbandon?.url ?? "/projects/airbandon",
       dates: "2026 — present",
@@ -88,24 +107,8 @@ export default function Home() {
       image: airbandon ? imageFor(airbandon) : undefined,
       stats: [
         { value: "18", label: "airports" },
-        { value: "5", label: "coach lines" },
+        { value: "17", label: "bus lines" },
         { value: "One ticket", label: "by air, road and sea" },
-        { value: "2", label: "languages" },
-      ],
-    },
-    {
-      title: "Seljord",
-      url: seljord?.url ?? "/projects/seljord",
-      dates: "2026 — present",
-      live: true,
-      description:
-        "A design studio for made-to-measure shelving, kitchens, baths and desks. Draw a piece with your client on an iPad; one engine refuses what can't be built, prices it from the cutting and packing, and makes the cut sheet.",
-      tags: ["next.js", "typescript", "three.js", "postgres", "claude"],
-      image: seljord ? imageFor(seljord) : undefined,
-      stats: [
-        { value: "One engine", label: "for drawing, price and cut sheet" },
-        { value: "0.1 µm", label: "exact in mm and inches" },
-        { value: "500", label: "random designs tested" },
         { value: "2", label: "languages" },
       ],
     },
@@ -123,7 +126,7 @@ export default function Home() {
           { value: "60,000", accent: "+", label: "artists" },
           { value: "1,500", accent: "+", label: "festivals" },
           { value: "3.3", accent: "M", label: "graph edges" },
-          { value: "2,800", accent: "~", label: "tests" },
+          { value: "2,800", accent: "~", accentBefore: true, label: "tests" },
         ],
       },
       children: knokrChildren,

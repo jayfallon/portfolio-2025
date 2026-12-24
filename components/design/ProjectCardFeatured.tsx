@@ -4,7 +4,12 @@ import Tag from "./Tag";
 import Placeholder from "./Placeholder";
 import { resolveImageSrc } from "@/lib/images";
 
-export type FeaturedStat = { value: string; label: string; accent?: string };
+export type FeaturedStat = {
+  value: string;
+  label: string;
+  accent?: string;
+  accentBefore?: boolean;
+};
 
 export default function ProjectCardFeatured({
   title,
@@ -81,8 +86,11 @@ export default function ProjectCardFeatured({
           {stats.map((s) => (
             <div key={s.label} className="bg-surface-1 px-5 py-4">
               <div className="font-mono text-mono-num-sm text-fg">
+                {s.accent && s.accentBefore ? (
+                  <span className="text-accent-text">{s.accent}</span>
+                ) : null}
                 {s.value.replace(/[+M~]/g, "")}
-                {s.accent ? (
+                {s.accent && !s.accentBefore ? (
                   <span className="text-accent-text">{s.accent}</span>
                 ) : null}
               </div>

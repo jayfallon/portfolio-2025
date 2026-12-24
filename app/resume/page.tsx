@@ -84,7 +84,7 @@ type Experience = {
 
 const experiences: Experience[] = [
   {
-    role: "Senior Software Engineer, In-Product Messaging",
+    role: "Senior Software Engineer, In-Product Messaging (Contract)",
     company: "GitHub",
     dates: "May 2026 – Sep 2026",
     paragraphs: [
@@ -190,8 +190,8 @@ export default function ResumePage() {
             front-end track record that informs how I build APIs and design systems.
           </p>
           <p className="italic text-fg">
-            Seeking founding engineer, principal IC, or staff backend roles where one engineer can
-            own architecture and ship across the stack.
+            Seeking founding engineer or principal IC roles where one engineer can own architecture
+            and ship across the stack.
           </p>
         </div>
       </section>

@@ -47,17 +47,17 @@
     "about": {
       "title": "About",
       "content": [
-        "I'm a principal-level engineer who designs and operates multi-service production platforms end-to-end. Twenty-plus years of engineering experience across enterprise ([Dassault Systèmes](https://www.3ds.com), [Bose](https://www.bose.com), [State Street](https://www.statestreet.com), [Cengage](https://www.cengagegroup.com), [GitHub](https://github.com)) and consumer health ([Form Health](https://www.formhealth.co)), with interdisciplinary education — a [BS in Business Administration](https://www.northeastern.edu/) (International Business, Finance) from Northeastern and an [MLA in Digital Media Design](https://extension.harvard.edu/academics/programs/digital-media-design-graduate-program/) from Harvard Extension School.",
-        "Currently building [Knokr](https://knokr.com), a music-industry platform managing 60,000+ artists, 1,500+ festivals, 1,000+ venues, and 25,000+ events. Federated architecture from day one: three Next.js apps (admin CMS, public site, media library) and a Python/FastAPI prediction service, all backed by four BullMQ workers sharing a single Postgres/Redis/S3 backbone. Solo architect and engineer — sole owner of schema, services, infrastructure, and the ~2,800 tests that hold it all together.",
+        "I'm a principal-level engineer who designs and operates multi-service production platforms end-to-end. Twenty-plus years of engineering experience across enterprise ([Dassault Systèmes](https://www.3ds.com), [Bose](https://www.bose.com), [State Street](https://www.statestreet.com), [Cengage](https://www.cengagegroup.com), [GitHub](https://github.com)) and consumer health ([Form Health](https://www.formhealth.co)), with interdisciplinary education — a [BS in Business Administration](https://www.northeastern.edu/) (International Business, Finance) from Northeastern and an [ALM in Digital Media Design](https://extension.harvard.edu/academics/programs/digital-media-design-graduate-program/) from Harvard Extension School.",
+        "Architected and built [Knokr](https://knokr.com), a music-industry platform managing 60,000+ artists, 1,500+ festivals, 1,000+ venues, and 25,000+ events. Federated architecture from day one: three Next.js apps (admin CMS, public site, media library) and a Python/FastAPI prediction service, all backed by five BullMQ workers sharing a single Postgres/Redis/S3 backbone. Solo architect and engineer — sole owner of schema, services, infrastructure, and the ~2,800 tests that hold it all together.",
         "Deep on backend architecture, data modeling, and applied ML. pgvector with HNSW indexes power sub-100ms semantic search, CLIP image search, and \"more like this\" recommendations across the platform. A graph engine over 3.3M festival co-occurrence edges runs Node2Vec embeddings and Louvain community detection to surface emerging artists. Database-driven routing (URLs defined in the database, not the filesystem), six-tier RBAC with Redis-cached permissions delivering 90–95% latency reduction, and a multi-strategy data ingestion pipeline aggregating festival, venue, and event data from dozens of sources.",
-        "A long front-end track record informs how I build APIs and design systems — but the work I'm doing now is engineering at the foundation: schema design, service boundaries, queue topology, vector indexes, graph algorithms, and operational ergonomics. I'm seeking founding engineer, principal IC, or staff backend roles where one engineer can own architecture and ship across the stack."
+        "A long front-end track record informs how I build APIs and design systems — but the work I'm doing now is engineering at the foundation: schema design, service boundaries, queue topology, vector indexes, graph algorithms, and operational ergonomics. I'm seeking founding engineer or principal IC roles where one engineer can own architecture and ship across the stack."
       ]
     },
     "experience": {
       "title": "Experience",
       "items": [
         {
-          "title": "Senior Software Engineer, In-Product Messaging",
+          "title": "Senior Software Engineer, In-Product Messaging (Contract)",
           "company": "GitHub",
           "url": "https://github.com",
           "dateRange": "May 2026 – Sep 2026",

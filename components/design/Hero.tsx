@@ -73,7 +73,7 @@ export default function Hero({
           rows={[
             {
               key: "open_to",
-              value: "Founding engineer, principal IC, and staff backend roles",
+              value: "Founding engineer or principal IC",
             },
             {
               key: "building",
