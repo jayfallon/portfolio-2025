@@ -56,6 +56,7 @@ export default function Home() {
   const cribbage = findProject("Cribbage Trainer");
   const goosebumps = findProject("Goosebumps Airways");
   const airbandon = findProject("AIRBANDON");
+  const seljord = findProject("Seljord");
   const kinkaju = findProject("Kinkajú Kiosk System");
 
   const toWorkProject = (title: string): WorkProject | null => {
@@ -89,6 +90,22 @@ export default function Home() {
         { value: "18", label: "airports" },
         { value: "5", label: "coach lines" },
         { value: "One ticket", label: "by air, road and sea" },
+        { value: "2", label: "languages" },
+      ],
+    },
+    {
+      title: "Seljord",
+      url: seljord?.url ?? "/projects/seljord",
+      dates: "2026 — present",
+      live: true,
+      description:
+        "A design studio for made-to-measure shelving, kitchens, baths and desks. Draw a piece with your client on an iPad; one engine refuses what can't be built, prices it from the cutting and packing, and makes the cut sheet.",
+      tags: ["next.js", "typescript", "three.js", "postgres", "claude"],
+      image: seljord ? imageFor(seljord) : undefined,
+      stats: [
+        { value: "One engine", label: "for drawing, price and cut sheet" },
+        { value: "0.1 µm", label: "exact in mm and inches" },
+        { value: "500", label: "random designs tested" },
         { value: "2", label: "languages" },
       ],
     },

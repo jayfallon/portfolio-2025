@@ -313,6 +313,28 @@
           ]
         },
         {
+          "title": "Seljord",
+          "category": "Active",
+          "url": "/projects/seljord",
+          "description": "Seljord is a design studio for made-to-measure shelving, kitchens, baths and desks, where an interior designer and a client draw a piece for one wall on an iPad and everything they see can be built. Tap or drag any part of the drawing, type an exact size in millimeters or inches, turn it in 3D, and compare up to four options side by side. One engine, in plain TypeScript, sits behind all of it: it refuses a change that can't be built and says why, lays the parts out on full sheets, and works out the price from the cutting, hardware, packing and shipping. The same parts list makes the cut sheet and the box labels. Designers keep projects and clients; a client opens a link, comments and approves an exact version, and any later change needs a new approval. A Claude assistant can change the open design in plain words, through the same rules as everyone else. The company is fictional and no money is taken. Everything is in English and Spanish.",
+          "technologies": [
+            "Next.js",
+            "React",
+            "TypeScript",
+            "HeroUI",
+            "Tailwind CSS",
+            "Three.js",
+            "React Three Fiber",
+            "PostgreSQL",
+            "Drizzle ORM",
+            "Better Auth",
+            "Claude API",
+            "Resend",
+            "Playwright",
+            "Railway"
+          ]
+        },
+        {
           "title": "Hold'em Odds Trainer",
           "category": "Active",
           "url": "/projects/holdem-odds-trainer",

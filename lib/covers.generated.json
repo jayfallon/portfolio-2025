@@ -11,6 +11,10 @@
     "src": "https://jf-portfolio-2025.s3.us-east-1.amazonaws.com/airbandon/airbandon-01-sm.webp",
     "alt": "AIRBANDON platform"
   },
+  "seljord": {
+    "src": "https://jf-portfolio-2025.s3.us-east-1.amazonaws.com/seljord/seljord-01-sm.webp",
+    "alt": "Seljord platform"
+  },
   "mus-trainer": {
     "src": "https://jf-portfolio-2025.s3.us-east-1.amazonaws.com/mus-trainer/mus-trainer-01-sm.webp",
     "alt": "Mus Trainer platform"

@@ -24,6 +24,7 @@ const PROJECT_ORDER = [
   "kinkaju",
   "goosebumps",
   "airbandon",
+  "seljord",
   "cribbage-trainer",
   "mus-trainer",
   "holdem-odds-trainer",
