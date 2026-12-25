@@ -86,7 +86,7 @@ export default function Home() {
       dates: "2026 — present",
       live: true,
       description:
-        "A design studio for made-to-measure shelving, kitchens, baths and desks. Draw a piece with your client on an iPad, or ask a Claude assistant to change it in plain words; one engine refuses what can't be built, prices it from the cutting and packing, and makes the cut sheet.",
+        "A design studio for made-to-measure shelving, whole kitchens, baths and desks. Draw a piece with your client on an iPad, or ask a Claude assistant to change it in plain words; one engine refuses what can't be built, prices it from the cutting and packing, and makes the cut sheet.",
       tags: ["next.js", "typescript", "three.js", "postgres", "claude"],
       image: seljord ? imageFor(seljord) : undefined,
       stats: [

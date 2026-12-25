@@ -6,15 +6,21 @@ Configurators don't help much. Most of them offer a catalog of fixed units, show
 
 ## What I built
 
-Seljord is a design studio for made-to-measure shelving, kitchens, baths and desks, at seljord.knokr.com. The company is fictional and no money is taken, but the studio, the prices, the cut sheets and the box labels all work.
+Seljord is a design studio for made-to-measure shelving, benches, whole kitchens, baths and desks, at seljord.knokr.com. The company is fictional and no money is taken, but the studio, the prices, the cut sheets and the box labels all work. Anyone can open it and start drawing. Only saving, chatting, ordering, or opening a design someone sent takes a sign-in.
 
 **One drawing you can touch.** A design opens as a drawing with its measurements, not a form. Tap a shelf, a side, a front or an opening to change it, or drag a shelf or a side to move it. Type a size and it's exact, in millimeters or inches. A piece can be up to seven bays and six meters wide, in five woods. 3D shows the same piece from any side, and **Watch it go together** takes it apart and builds it again.
 
-**Nothing on screen that can't be built.** A change that breaks a rule is refused, with the reason and the limit: a drawer too narrow, a door too heavy, a desk with no room to work above it. A shelf being dragged simply stops at the last place it can go.
+**Nothing ordered that can't be built.** A change that breaks a rule is refused, with the reason and the limit: a drawer too narrow, a door too heavy, a desk with no room to work above it. A shelf being dragged simply stops at the last place it can go.
 
 **A price built from the work.** Every change lays the parts out on full sheets, counts the cuts, edge banding, hinges and handles, packs the boxes and adds shipping. The price drawer shows all of it, including how much of the sheets is left over, and suggests a cheaper depth when there is one.
 
-**Kitchens and baths.** These add a worktop, a sink or one or two basins, wall shelves, a wall-hung base and space for an oven. Each room offers only what belongs in it. A worktop is never joined through a sink, and two basins stay the same distance from each end.
+**Whole kitchens, from the room in.** A kitchen starts with its walls: one, an L, a U, or two that face each other, with the windows, doors and water where they really are. Pick the appliances, in standard sizes, and the studio places them and fills what's left with cabinets, corners and worktop. Drag one along its wall and the cabinets close up around it.
+
+**An island.** Set its length, how deep the worktop is, how far it stands from the counter and how many stools go along it. The sink or the stove can move there, and the dishwasher follows the sink. The studio says when there's too little room to walk, or too little counter beside the stove, and when the appliances don't fit it offers ways to make them fit.
+
+**Fitted to a person.** Put someone in the drawing, standing, seated or in a wheelchair, at their own height. The studio shows where their eyes and elbows are, so a counter, a desk or a top shelf is set for the person who'll use it.
+
+**Baths and benches.** A bath piece hangs on the wall with a worktop and one or two basins, which stay the same distance from each end. A bench is an opening with cushions, with drawers under the seat and shelves that step back above it. Each room offers only what belongs in it.
 
 **Shelving around a desk, or a TV.** Any bay can open down to the floor for a built-in desk, or be left empty for a free-standing one. Pick a TV size from 32 to 85 inches and the piece makes room for it: the bay widens, and the shelves above move up or go.
 
@@ -28,7 +34,8 @@ Seljord is a design studio for made-to-measure shelving, kitchens, baths and des
 
 ## Key decisions
 
-- **One way to change a design.** A tap, a drag, a typed size and the assistant all go through the same function, which returns either a new design that passes every rule or the reasons it doesn't. There's no invalid state to clean up later, and nothing to keep in step.
+- **One way to change a design.** A tap, a drag, a typed size and the assistant all go through the same function, which returns either a new design that passes every rule or the reasons it doesn't. There's no broken state to clean up later, and nothing to keep in step.
+- **Kitchens can be unfinished.** Choosing appliances is a conversation, and refusing the big refrigerator halfway through would end it. So a kitchen can hold more than fits while it's being planned, with the reason on screen, but it can't be ordered until everything does.
 - **One parts list.** The price, the cut sheet, the box labels and the parts in 3D are all worked out from the design by the same engine. Every part on an order appears once on the cut sheet and once on a label, and a test checks it.
 - **Lengths are whole numbers.** Every length is an integer count of a tenth of a micron, so millimeters and sixteenths of an inch are both exact. The same size typed in either gives the same parts and the same price.
 - **Refuse, and say why.** Quietly correcting a size is easier, but a designer has to be able to trust the number they typed. The studio keeps what was there and gives the limit.
@@ -51,4 +58,4 @@ Seljord is a design studio for made-to-measure shelving, kitchens, baths and des
 
 The designer and the client can finish the conversation in one sitting. They leave with a drawing, a price and an approval of the same thing, and the workshop gets its cut sheet from that, not from somebody's interpretation of it.
 
-The engine doesn't know it's making shelves. Kitchens, baths and desks were added as new rules, parts and drawings, on the same path from a tap to a cut sheet, and the studio, the client link and checkout carried on as they were.
+The engine doesn't know it's making shelves. Baths, benches and desks were added as new rules, parts and drawings. Whole kitchens, with their walls, corners and islands, are a different kind of design altogether, and they still end in the same parts list. The price, the cut sheet, the client link and checkout come from that, so they carried on as they were.
