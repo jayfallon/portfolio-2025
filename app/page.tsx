@@ -74,31 +74,41 @@ export default function Home() {
     };
   };
 
-  const knokrChildren: WorkProject[] = [
-    toWorkProject("Knokr Base"),
-  ].filter(Boolean) as WorkProject[];
-
+  const knokrBase = findProject("Knokr Base");
   const knokrExperiments = findProject("Knokr Experiments");
 
   const featured: FeaturedEntry[] = [
     {
-      project: {
-        title: "Knokr",
-        url: knokr?.url ?? "/projects/knokr",
-        dates: "2024 — present",
-        live: true,
-        description:
-          "Music-industry discovery and social platform. 60,000+ artists, 1,500+ festivals, 1,000+ venues, and 25,000+ events in one searchable surface.",
-        tags: ["next.js", "postgres", "pgvector", "bullmq", "fastapi"],
-        image: knokr ? imageFor(knokr) : undefined,
-        stats: [
-          { value: "60,000", accent: "+", label: "artists" },
-          { value: "1,500", accent: "+", label: "festivals" },
-          { value: "3.3", accent: "M", label: "graph edges" },
-          { value: "2,800", accent: "~", accentBefore: true, label: "tests" },
-        ],
-      },
-      children: knokrChildren,
+      title: "Knokr",
+      url: knokr?.url ?? "/projects/knokr",
+      dates: "2024 — present",
+      live: true,
+      description:
+        "Music-industry discovery and social platform. 60,000+ artists, 1,500+ festivals, 1,000+ venues, and 25,000+ events in one searchable surface.",
+      tags: ["next.js", "postgres", "pgvector", "bullmq", "fastapi"],
+      image: knokr ? imageFor(knokr) : undefined,
+      stats: [
+        { value: "60,000", accent: "+", label: "artists" },
+        { value: "1,500", accent: "+", label: "festivals" },
+        { value: "3.3", accent: "M", label: "graph edges" },
+        { value: "2,800", accent: "~", accentBefore: true, label: "tests" },
+      ],
+    },
+    {
+      title: "Knokr Base",
+      url: knokrBase?.url ?? "/projects/knokr-base",
+      dates: "2024 — present",
+      live: true,
+      description:
+        "The administrative backbone of the Knokr ecosystem — a multi-tenant back office managing the full lifecycle of artists, festivals, venues and events. Six-tier RBAC with three-layer route protection, four BullMQ workers, Redis-cached permissions, and a page builder with draft/publish.",
+      tags: ["next.js", "postgres", "redis", "bullmq", "clerk"],
+      image: knokrBase ? imageFor(knokrBase) : undefined,
+      stats: [
+        { value: "6", label: "RBAC tiers" },
+        { value: "3", label: "route layers" },
+        { value: "4", label: "BullMQ workers" },
+        { value: "90–95%", label: "latency reduction" },
+      ],
     },
     {
       title: "Zaaber",
