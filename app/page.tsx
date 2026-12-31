@@ -74,9 +74,16 @@ export default function Home() {
     };
   };
 
-  const knokrChildren: WorkProject[] = [
-    toWorkProject("Knokr Base"),
-  ].filter(Boolean) as WorkProject[];
+  const knokrBaseCard = toWorkProject("Knokr Base");
+  if (knokrBaseCard) {
+    knokrBaseCard.image = {
+      src: "https://jf-portfolio-2025.s3.us-east-1.amazonaws.com/base/carousel/base-02.webp",
+      alt: "Knokr Base admin",
+    };
+  }
+  const knokrChildren: WorkProject[] = [knokrBaseCard].filter(
+    Boolean,
+  ) as WorkProject[];
 
   const knokrExperiments = findProject("Knokr Experiments");
 
