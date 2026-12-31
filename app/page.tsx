@@ -76,42 +76,11 @@ export default function Home() {
 
   const knokrChildren: WorkProject[] = [
     toWorkProject("Knokr Base"),
-    toWorkProject("Knokr Experiments"),
   ].filter(Boolean) as WorkProject[];
 
+  const knokrExperiments = findProject("Knokr Experiments");
+
   const featured: FeaturedEntry[] = [
-    {
-      title: "Seljord",
-      url: seljord?.url ?? "/projects/seljord",
-      dates: "2026 — present",
-      live: true,
-      description:
-        "A design studio for made-to-measure shelving, whole kitchens, baths and desks. Draw a piece with your client on an iPad, or ask a Claude assistant to change it in plain words; one engine refuses what can't be built, prices it from the cutting and packing, and makes the cut sheet.",
-      tags: ["next.js", "typescript", "three.js", "postgres", "claude"],
-      image: seljord ? imageFor(seljord) : undefined,
-      stats: [
-        { value: "One engine", label: "for drawing, price and cut sheet" },
-        { value: "Claude", label: "edits the design in plain words" },
-        { value: "0.1 µm", label: "exact in mm and inches" },
-        { value: "2", label: "languages" },
-      ],
-    },
-    {
-      title: "AIRBANDON",
-      url: airbandon?.url ?? "/projects/airbandon",
-      dates: "2026 — present",
-      live: true,
-      description:
-        "An air, road and sea travel network for southern Thailand: its own planes and coaches, partner airlines and ferries on one ticket, with connections that hold when a flight is late. Built on the Goosebumps Airways engine.",
-      tags: ["next.js", "typescript", "postgres", "drizzle", "railway"],
-      image: airbandon ? imageFor(airbandon) : undefined,
-      stats: [
-        { value: "18", label: "airports" },
-        { value: "17", label: "bus lines" },
-        { value: "One ticket", label: "by air, road and sea" },
-        { value: "2", label: "languages" },
-      ],
-    },
     {
       project: {
         title: "Knokr",
@@ -147,6 +116,41 @@ export default function Home() {
         { value: "195", accent: "k", label: "lines TS" },
       ],
     },
+  ];
+
+  const experiments: FeaturedProject[] = [
+    {
+      title: "Seljord",
+      url: seljord?.url ?? "/projects/seljord",
+      dates: "2026 — present",
+      live: true,
+      description:
+        "A design studio for made-to-measure shelving, whole kitchens, baths and desks. Draw a piece with your client on an iPad, or ask a Claude assistant to change it in plain words; one engine refuses what can't be built, prices it from the cutting and packing, and makes the cut sheet.",
+      tags: ["next.js", "typescript", "three.js", "postgres", "claude"],
+      image: seljord ? imageFor(seljord) : undefined,
+      stats: [
+        { value: "One engine", label: "for drawing, price and cut sheet" },
+        { value: "Claude", label: "edits the design in plain words" },
+        { value: "0.1 µm", label: "exact in mm and inches" },
+        { value: "2", label: "languages" },
+      ],
+    },
+    {
+      title: "AIRBANDON",
+      url: airbandon?.url ?? "/projects/airbandon",
+      dates: "2026 — present",
+      live: true,
+      description:
+        "An air, road and sea travel network for southern Thailand: its own planes and coaches, partner airlines and ferries on one ticket, with connections that hold when a flight is late. Built on the Goosebumps Airways engine.",
+      tags: ["next.js", "typescript", "postgres", "drizzle", "railway"],
+      image: airbandon ? imageFor(airbandon) : undefined,
+      stats: [
+        { value: "18", label: "airports" },
+        { value: "17", label: "bus lines" },
+        { value: "One ticket", label: "by air, road and sea" },
+        { value: "2", label: "languages" },
+      ],
+    },
     {
       title: "Goosebumps Airways",
       url: goosebumps?.url ?? "/projects/goosebumps",
@@ -179,23 +183,20 @@ export default function Home() {
         { value: "56", label: "toppings" },
       ],
     },
-  ];
-
-  const trainers: FeaturedProject[] = [
     {
-      title: "Hold'em Odds Trainer",
-      url: holdem?.url ?? "/projects/holdem-odds-trainer",
+      title: "Cribbage Trainer",
+      url: cribbage?.url ?? "/projects/cribbage-trainer",
       dates: "2026 — present",
-      live: true,
+      live: false,
       description:
-        "Teaches the maths behind every call in Texas Hold'em. Count outs, estimate equity and price every decision from the blinds to the river, across four levels and a 6-max table.",
-      tags: ["next.js", "typescript", "react", "css", "railway"],
-      image: holdem ? imageFor(holdem) : undefined,
+        "Teaches the three skills that decide cribbage: counting a hand, choosing what to throw to the crib, and pegging without giving points away. Every throw is ranked by exact math over all 46 starters.",
+      tags: ["next.js", "typescript", "react", "css"],
+      image: cribbage ? imageFor(cribbage) : undefined,
       stats: [
-        { value: "4", label: "levels" },
-        { value: "4", label: "play modes" },
-        { value: "1 vs many", label: "opponents" },
-        { value: "77", label: "tests" },
+        { value: "3", label: "skills" },
+        { value: "15", label: "throws" },
+        { value: "46", label: "starters" },
+        { value: "121", label: "to win" },
       ],
     },
     {
@@ -215,20 +216,30 @@ export default function Home() {
       ],
     },
     {
-      title: "Cribbage Trainer",
-      url: cribbage?.url ?? "/projects/cribbage-trainer",
+      title: "Hold'em Odds Trainer",
+      url: holdem?.url ?? "/projects/holdem-odds-trainer",
       dates: "2026 — present",
-      live: false,
+      live: true,
       description:
-        "Teaches the three skills that decide cribbage: counting a hand, choosing what to throw to the crib, and pegging without giving points away. Every throw is ranked by exact math over all 46 starters.",
-      tags: ["next.js", "typescript", "react", "css"],
-      image: cribbage ? imageFor(cribbage) : undefined,
+        "Teaches the maths behind every call in Texas Hold'em. Count outs, estimate equity and price every decision from the blinds to the river, across four levels and a 6-max table.",
+      tags: ["next.js", "typescript", "react", "css", "railway"],
+      image: holdem ? imageFor(holdem) : undefined,
       stats: [
-        { value: "3", label: "skills" },
-        { value: "15", label: "throws" },
-        { value: "46", label: "starters" },
-        { value: "121", label: "to win" },
+        { value: "4", label: "levels" },
+        { value: "4", label: "play modes" },
+        { value: "1 vs many", label: "opponents" },
+        { value: "77", label: "tests" },
       ],
+    },
+    {
+      title: "Knokr Experiments",
+      url: knokrExperiments?.url ?? "/projects/knokr-experiments",
+      dates: "2024 — present",
+      live: true,
+      description:
+        "Standalone applications built to test emerging technologies and validate ideas before integrating them into the Knokr platform. Each experiment is scoped to a specific problem, built fast, and deployed independently.",
+      tags: ["next.js", "typescript", "redis", "css", "canvas"],
+      image: knokrExperiments ? imageFor(knokrExperiments) : undefined,
     },
   ];
 
@@ -328,7 +339,7 @@ export default function Home() {
         <Work
           featured={featured}
           active={active}
-          trainers={trainers}
+          experiments={experiments}
           inDevelopment={inDevelopment}
           inactive={inactive}
           pastClient={pastClient}

@@ -53,14 +53,14 @@ const hasChildren = (
 export default function Work({
   featured,
   active,
-  trainers,
+  experiments,
   inDevelopment,
   inactive,
   pastClient,
 }: {
   featured: FeaturedEntry[];
   active: WorkProject[];
-  trainers?: FeaturedProject[];
+  experiments?: FeaturedProject[];
   inDevelopment: WorkProject[];
   inactive: InactiveProject[];
   pastClient: PastProject[];
@@ -71,13 +71,13 @@ export default function Work({
   const featuredChildren = featured.flatMap((e) =>
     hasChildren(e) ? e.children : [],
   );
-  const trainersList = trainers ?? [];
+  const experimentsList = experiments ?? [];
 
   const activeCount =
     featuredProjects.length +
     featuredChildren.length +
     active.length +
-    trainersList.length;
+    experimentsList.length;
 
   const total =
     activeCount +
@@ -133,15 +133,15 @@ export default function Work({
             ))}
           </div>
         ) : null}
-        {trainersList.length > 0 ? (
+        {experimentsList.length > 0 ? (
           <div className="mt-10">
             <StatusDot
               status="active"
-              label={`trainers · ${trainersList.length}`}
+              label={`experiments · ${experimentsList.length}`}
               className="mb-4"
             />
             <div className="flex flex-col gap-4">
-              {trainersList.map((p) => {
+              {experimentsList.map((p) => {
                 const i = featuredIndex++;
                 return (
                   <ProjectCardFeatured
