@@ -116,7 +116,7 @@ export default function Work({
                   imageRight={i % 2 === 1}
                 />
                 {children.length > 0 ? (
-                  <div className="grid gap-4 [grid-template-columns:repeat(auto-fit,minmax(300px,1fr))]">
+                  <div className="grid gap-4 [grid-template-columns:repeat(auto-fit,minmax(300px,480px))]">
                     {children.map((c) => (
                       <ProjectCardActive key={c.title} {...c} />
                     ))}
